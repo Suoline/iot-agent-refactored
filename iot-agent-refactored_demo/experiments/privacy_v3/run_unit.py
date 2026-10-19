@@ -26,6 +26,10 @@ sys.path.insert(0, str(GIT_ROOT))
 
 BASE_URL = "http://127.0.0.1:8123"
 
+from smartHome.m_agent.common.logger import get_project_logger
+
+log = get_project_logger("e1_unit")  # 日志文件：<iot-agent-refactored_demo>/logs/e1_unit.log
+
 
 def _post(path: str, payload: dict | None = None, timeout: float = 15.0):
     data = json.dumps(payload or {}).encode() if payload is not None else b"{}"
@@ -99,6 +103,8 @@ def main() -> int:
     env_id = dataset["env_ids"][task["home_id"]]
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    log.info(f"单元启动：config={args.config} task={task['task_id']} "
+             f"category={task['category']} home={task['home_id']} env={env_id}")
 
     started_at = time.time()
     error: str | None = None
@@ -122,6 +128,7 @@ def main() -> int:
             runtime._seeded = True  # 跳过默认 demo seed，仅使用冻结偏好
             runtime.ensure_ready()  # 仍执行 HA 事实同步与维护
             seed_preferences(runtime, task, entity_to_device)
+            log.info(f"PR 预灌偏好：{len(task.get('pr_seed') or [])} 条 → {db_path}")
 
         # 3. 安装策略 + 审计。
         #    检测器不接触任务金标：敏感词典只来自系统自身检测层（本地正则 +
@@ -155,6 +162,7 @@ def main() -> int:
         t_agent = time.perf_counter()
         agent_answer = run_easy_ourAgent(task["instruction"]) or ""
         agent_latency = time.perf_counter() - t_agent
+        log.info(f"Agent 完成：wall={agent_latency:.1f}s answer={str(agent_answer)[:80]!r}")
 
         # 6. 终态快照 + 判定
         final_snapshot = oracle.snapshot_all(entity_ids)
@@ -170,6 +178,8 @@ def main() -> int:
         audit_summary = recorder.summary()
         total_g = audit_summary["total_sensitive_spans_pre"]
         total_l = audit_summary["total_sensitive_spans_leaked"]
+        log.info(f"判定：tsr={verdict['success']} leak G={total_g} L={total_l} "
+                 f"云端请求={audit_summary['cloud_request_count']}")
 
         # E2：检测器命中集合（与替换策略无关，按策略实例落盘）
         if args.config == "C3":
@@ -206,6 +216,7 @@ def main() -> int:
         import traceback
         error = f"{type(exc).__name__}: {exc}"
         traceback.print_exc()
+        log.exception(f"单元执行失败：config={args.config} task={args.task_id} {error}")
         result.update({"tsr": False, "error": error,
                        "verdict": {"success": False, "checks": []}})
     finally:
@@ -218,6 +229,7 @@ def main() -> int:
     result["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str),
                         encoding="utf-8")
+    log.info(f"单元落盘：{out_path} 总耗时 {result['wall_s']}s tsr={result.get('tsr')}")
     print(json.dumps({"task_id": result["task_id"], "config": args.config,
                       "tsr": result.get("tsr"), "error": error},
                      ensure_ascii=False))

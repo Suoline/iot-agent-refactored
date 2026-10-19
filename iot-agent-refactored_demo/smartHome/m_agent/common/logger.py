@@ -1,6 +1,7 @@
 import logging
 from logging.handlers import RotatingFileHandler
 import os
+from pathlib import Path
 
 
 def get_logger(logger_name: str, log_file_path: str):
@@ -144,6 +145,37 @@ def setup_dynamic_indent_logger(logger_name: str, log_file_path: str):
     logger.addHandler(file_handler)
 
     return logger
+
+
+# ---------------------- 项目统一日志入口 ----------------------
+# 新接入的日志统一落到 <iot-agent-refactored_demo>/logs/<logger_name>.log
+# 查看位置：iot-agent-refactored_demo/logs/ 目录
+# 环境变量 IOT_AGENT_LOG_DIR 可覆盖日志根目录（便于按实验 run 分目录）
+def get_project_logger(
+        logger_name: str,  # 必传：logger 名，同时决定日志文件名（如 "e1_runner" → logs/e1_runner.log）
+        log_subdir: str = "",  # 可选：logs/ 下的子目录（如 "privacy_v3"），禁止绝对路径/上级路径
+        console_level: int = logging.INFO,  # 可选：控制台日志级别，默认INFO
+        file_level: int = logging.DEBUG,  # 可选：文件日志级别，默认DEBUG
+):
+    """项目统一日志入口：日志集中写到项目根 logs/ 目录，控制台+文件双输出、按大小轮转。
+
+    与 get_logger 的区别：get_logger 强制日志落在 common/ 目录下（旧调用点保持不动），
+    本函数统一写到 <iot-agent-refactored_demo>/logs/，方便集中查看。
+    """
+    project_root = Path(__file__).resolve().parents[3]  # iot-agent-refactored_demo
+    log_root = Path(os.environ.get("IOT_AGENT_LOG_DIR") or (project_root / "logs"))
+
+    # 校验子目录：禁止绝对路径、禁止上级目录（与 get_logger 同样的防护）
+    if os.path.isabs(log_subdir):
+        raise ValueError(f"禁止传入绝对路径！请传入相对路径（基于{log_root}）")
+    if ".." in log_subdir:
+        raise ValueError(f"禁止传入包含'../'的路径！日志必须放在{log_root}目录内")
+
+    log_file_path = log_root / log_subdir / f"{logger_name}.log"
+    return setup_logger(logger_name=logger_name,
+                        log_file_path=str(log_file_path),
+                        console_level=console_level,
+                        file_level=file_level)
 
 
 # ---------------------- 测试示例 ----------------------

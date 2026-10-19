@@ -56,6 +56,26 @@ python smartHome/m_agent/test/test_home_agent_v2/test_runner.py
 
 ---
 
+## 日志
+
+统一日志入口：`smartHome/m_agent/common/logger.py` 的 `get_project_logger(name)`，所有新日志集中写到 **`iot-agent-refactored_demo/logs/<name>.log`**（控制台 + 文件双输出、按 50MB 轮转、utf-8），目录已被 gitignore 覆盖。
+
+- **在哪看**：`iot-agent-refactored_demo/logs/` 目录
+  - `e1_runner.log`：E1 实验调度（启动参数、每个单元 done/FAIL/TIMEOUT、汇总）
+  - `e1_unit.log`：单个实验单元（环境初始化、PR 预灌、Agent 耗时、判定结果、异常堆栈）
+  - `agent_runtime.log`：Agent 主链路（任务开始/结束/异常）
+- **手动使用**：
+  ```python
+  from smartHome.m_agent.common.logger import get_project_logger
+
+  log = get_project_logger("my_module")  # → logs/my_module.log
+  log.info("..."); log.exception("失败上下文")  # exception 自动带堆栈
+  ```
+- 环境变量 `IOT_AGENT_LOG_DIR` 可覆盖日志根目录（便于按实验 run 分目录）
+- 旧日志（memory_init / memory_update / nested_agent 等）仍在 `smartHome/m_agent/common/logs/`，由 `get_logger` 管理，位置不变
+
+---
+
 ## 隐私处理机制
 
 ### 概述

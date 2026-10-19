@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from typing import TypedDict, Literal
 
 from langchain.agents import create_agent
@@ -26,6 +27,11 @@ from typing import List  # 推荐导入List，规范类型注解
 
 from smartHome.m_agent.memory.fake_api_tool.fake_api_func import tool_get_all_entities_states, \
     tool_get_states_by_entity_id
+from smartHome.m_agent.common.logger import get_project_logger
+
+# 主链路运行日志：<iot-agent-refactored_demo>/logs/agent_runtime.log
+# 注意：日志仅落本地文件，内容截断前 80 字，避免与结果 json 重复存全量
+_agent_log = get_project_logger("agent_runtime")
 
 
 class EntityInfo(BaseModel):
@@ -416,6 +422,8 @@ def node_deliver(state:SmartHomeAgentState)-> Command[Literal[END]]:
     )
 
 def run_ourAgent_for_full_result(task:str):
+    _agent_log.info(f"Agent 任务开始（full_result）：{task[:80]!r}")
+    t0 = time.perf_counter()
     agent_builder = StateGraph(SmartHomeAgentState)
     # Add nodes
     agent_builder.add_node("router_node", node_router)
@@ -434,12 +442,19 @@ def run_ourAgent_for_full_result(task:str):
         "command": task,
         "messages": [HumanMessage(content=task)]
     }
-    result = agent.invoke(initial_state)
+    try:
+        result = agent.invoke(initial_state)
+    except Exception:
+        _agent_log.exception(f"Agent 任务异常（full_result）：{task[:80]!r}")
+        raise
     # for m in result["messages"]:
     #     m.pretty_print()
 
+    _agent_log.info(f"Agent 任务完成（full_result）：耗时 {time.perf_counter()-t0:.1f}s")
     return result
 def run_easy_ourAgent(task:str):
+    _agent_log.info(f"Agent 任务开始：{task[:80]!r}")
+    t0 = time.perf_counter()
     agent_builder = StateGraph(SmartHomeAgentState)
     # Add nodes
     agent_builder.add_node("router_node", node_router)
@@ -458,11 +473,18 @@ def run_easy_ourAgent(task:str):
         "command": task,
         "messages": [HumanMessage(content=task)]
     }
-    result = agent.invoke(initial_state)
+    try:
+        result = agent.invoke(initial_state)
+    except Exception:
+        _agent_log.exception(f"Agent 任务异常：{task[:80]!r}")
+        raise
     # for m in result["messages"]:
     #     m.pretty_print()
 
-    return result["messages"][-1].content
+    answer = result["messages"][-1].content
+    _agent_log.info(f"Agent 任务完成：耗时 {time.perf_counter()-t0:.1f}s "
+                    f"answer={str(answer)[:80]!r}")
+    return answer
 
 
 def temp_test(task:str):

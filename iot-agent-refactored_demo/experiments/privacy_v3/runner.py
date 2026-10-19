@@ -20,6 +20,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 UNIT_TIMEOUT_S = 600
 
+sys.path.insert(0, str(HERE.parents[1]))  # 直接以脚本方式运行时也能 import smartHome
+from smartHome.m_agent.common.logger import get_project_logger
+
+log = get_project_logger("e1_runner")  # 日志文件：<iot-agent-refactored_demo>/logs/e1_runner.log
+
 
 def build_units(dataset: dict, split: str, configs: list[str], repeats: int) -> list[dict]:
     tasks = dataset[f"{split}_tasks"]
@@ -68,6 +73,9 @@ def main() -> int:
     pending = [u for u in units if not is_complete(unit_path(out_dir, u))]
     print(f"矩阵 {len(units)} 单元（{args.split} × {configs} × r{args.repeats}），"
           f"已完成 {len(units) - len(pending)}，待跑 {len(pending)}")
+    log.info(f"E1 启动：split={args.split} configs={configs} repeats={args.repeats} "
+             f"limit={args.limit} out_dir={out_dir}")
+    log.info(f"矩阵 {len(units)} 单元，已完成 {len(units) - len(pending)}，待跑 {len(pending)}")
 
     failures: list[str] = []
     t0 = time.time()
@@ -85,6 +93,9 @@ def main() -> int:
                 failures.append(f"{unit['task_id']}|{unit['config']}|r{unit['repeat']}: rc={proc.returncode}")
                 tail = (proc.stderr or proc.stdout or "")[-300:]
                 print(f"[{i}/{len(pending)}] FAIL {unit['task_id']} {unit['config']} r{unit['repeat']}\n  {tail}")
+                log.error(f"[{i}/{len(pending)}] FAIL {unit['task_id']} {unit['config']} "
+                          f"r{unit['repeat']} rc={proc.returncode}")
+                log.debug(f"FAIL 子进程输出尾部：\n{tail}")
             else:
                 # 读取单元结论
                 verdict = ""
@@ -94,13 +105,19 @@ def main() -> int:
                     pass
                 print(f"[{i}/{len(pending)}] done {unit['task_id']} {unit['config']} "
                       f"r{unit['repeat']} tsr={verdict} ({time.time()-started:.0f}s)")
+                log.info(f"[{i}/{len(pending)}] done {unit['task_id']} {unit['config']} "
+                         f"r{unit['repeat']} tsr={verdict} ({time.time()-started:.0f}s)")
         except subprocess.TimeoutExpired:
             failures.append(f"{unit['task_id']}|{unit['config']}|r{unit['repeat']}: timeout")
             out.with_suffix(".timeout").write_text("timeout", encoding="utf-8")
             print(f"[{i}/{len(pending)}] TIMEOUT {unit['task_id']} {unit['config']} r{unit['repeat']}")
+            log.warning(f"[{i}/{len(pending)}] TIMEOUT(>{UNIT_TIMEOUT_S}s) {unit['task_id']} "
+                        f"{unit['config']} r{unit['repeat']}")
 
     print(f"\n完成：{len(pending) - len(failures)}/{len(pending)}，失败 {len(failures)}，"
           f"总耗时 {(time.time()-t0)/60:.1f} min")
+    log.info(f"完成：{len(pending) - len(failures)}/{len(pending)}，失败 {len(failures)}，"
+             f"总耗时 {(time.time()-t0)/60:.1f} min")
     if failures:
         (out_dir / "_failures.json").write_text(json.dumps(failures, ensure_ascii=False, indent=2),
                                                 encoding="utf-8")
