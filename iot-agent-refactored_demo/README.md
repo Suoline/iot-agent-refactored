@@ -64,6 +64,7 @@ python smartHome/m_agent/test/test_home_agent_v2/test_runner.py
   - `e1_runner.log`：E1 实验调度（启动参数、每个单元 done/FAIL/TIMEOUT、汇总）
   - `e1_unit.log`：单个实验单元（环境初始化、PR 预灌、Agent 耗时、判定结果、异常堆栈）
   - `agent_runtime.log`：Agent 主链路（任务开始/结束/异常）
+  - `llm_egress.log`：云端出入站审计（DEBUG 级）：每次发给云端模型的 payload 隐私替换**前后**成对记录，以及云端响应解码后的内容，用于请求级泄漏回溯；仅落盘不打终端（控制台为 INFO 级）
 - **手动使用**：
   ```python
   from smartHome.m_agent.common.logger import get_project_logger

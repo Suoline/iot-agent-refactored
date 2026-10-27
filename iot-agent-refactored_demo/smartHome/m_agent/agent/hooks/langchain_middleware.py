@@ -2,6 +2,16 @@ from dataclasses import dataclass
 
 from smartHome.m_agent.agent.utils.privacy_codex import transform_messages, encode_messages, decode_text
 from smartHome.m_agent.common.global_config import GLOBALCONFIG
+from smartHome.m_agent.common.logger import get_project_logger
+
+# 云端出入站审计日志（DEBUG 级）：记录每次发给云端模型的完整 payload
+# （隐私替换前原文与替换后出站文），仅落盘 logs/llm_egress.log，
+# 控制台级别为 INFO，因此敏感明文不会刷到终端，只在本地日志文件可查。
+_egress_log = get_project_logger("llm_egress")
+
+
+def _fmt_messages(messages) -> str:
+    return "\n".join(repr(m) for m in messages)
 from langchain.agents.middleware import before_model, after_model, AgentState, before_agent, after_agent, wrap_model_call
 from langchain_core.messages import HumanMessage
 from langgraph.runtime import Runtime
@@ -82,12 +92,11 @@ def log_before(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
         GLOBALCONFIG.print_nested_log("已补充 user 消息以满足 provider 的 messages 校验")
 
     if(GLOBALCONFIG.privacy_protection_enabled):
+        _egress_log.debug("[出站-替换前] 发送给云端模型的原始 payload（含敏感明文，仅本地落盘）:\n%s",
+                          _fmt_messages(messages))
         encoded_messages = encode_messages(messages)
-
-        print("进入模型前（编码后）======================")
-        for m in encoded_messages:
-            print(repr(m))
-        print("======================")
+        _egress_log.debug("[出站-替换后] 实际出站 payload（敏感值已替换为占位符）:\n%s",
+                          _fmt_messages(encoded_messages))
         # 关键：返回更新后的 state
         return {"messages": encoded_messages}
     if needs_user_padding:
@@ -122,9 +131,7 @@ def log_response(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
 
         decoded_messages = transform_messages(messages, decode_text)
 
-        print("模型输出后（解码后）======================")
-        for m in decoded_messages:
-            print(repr(m))
-        print("======================")
+        _egress_log.debug("[入站-解码后] 云端模型响应（占位符已还原）:\n%s",
+                          _fmt_messages(decoded_messages))
         return {"messages": decoded_messages}
     return None
