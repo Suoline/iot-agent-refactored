@@ -15,6 +15,9 @@ from langchain_core.messages import (
 from smartHome.m_agent.agent.utils.llm_privacy_handler import LLMPrivacyHandler
 from smartHome.m_agent.common.get_llm import create_custom_llm
 from smartHome.m_agent.common.global_config import GLOBALCONFIG
+from smartHome.m_agent.common.logger import get_project_logger
+
+_CODEC_LOG = get_project_logger("privacy_codex")
 
 # =========================
 # 1) 你的编码 / 解码规则
@@ -178,6 +181,12 @@ def _build_local_mapping(text: str) -> dict[str, str]:
         for match in pattern.finditer(text):
             original = match.group(0)
             if original and not LLMPrivacyHandler._TOKEN_PATTERN.fullmatch(original):
+                # 实体 ID 采用"域前缀"命名占位符（switch.h0_humidifier →
+                # @switch@ / @switch_02@）：域是功能类别（最小披露），设备
+                # 身份仍被抹除。云端模型可借类别词与任务描述对上目标实体，
+                # 避免因占位符完全无语义而弃用占位符、按命名惯例猜 ID。
+                if semantic_name == "entity_id" and "." in original:
+                    semantic_name = original.split(".", 1)[0]
                 mapping[original] = _normalize_token_name(semantic_name)
     for value, semantic_name in _EXTRA_SENSITIVE.items():
         if value and value in text:
@@ -226,6 +235,9 @@ def _build_batch_encode_prompt(texts: list[str]) -> list[dict[str, str]]:
 以下内容默认不视为隐私，除非上下文明确要求：
 - friendly_name
 - 普通描述性文本
+- 设备类别词（如：加湿器、灯、窗帘、空调、音箱、传感器、开关、门锁等功能类别名）——
+  它们是任务意图的必要语义，替换掉会导致云端模型无法理解任务目标；设备身份
+  （谁的、哪个房间的、entity_id 全名）才是替换对象
 """.strip()
     user_payload = {
         "texts": [
@@ -243,11 +255,19 @@ def _llm_mapping_for_texts(texts: list[str]) -> dict[str, str]:
     if not texts:
         return {}
 
-    handler = _get_privacy_handler()
-    messages = _build_batch_encode_prompt(texts)
-    response = handler.llm.invoke(messages)
-    response_text = getattr(response, "content", response)
-    new_mapping = handler._parse_llm_mapping(str(response_text))
+    # 兜底 LLM 失败（超时/不可达/返回非法 JSON——本地小模型常见）时降级为
+    # 空映射：本轮只用本地正则编码结果，不阻断 Agent 主链路。
+    try:
+        handler = _get_privacy_handler()
+        messages = _build_batch_encode_prompt(texts)
+        response = handler.llm.invoke(messages)
+        response_text = getattr(response, "content", response)
+        new_mapping = handler._parse_llm_mapping(str(response_text))
+    except Exception as exc:  # noqa: BLE001
+        _CODEC_LOG.warning(f"隐私 LLM 兜底失败，本轮降级为纯本地正则编码: "
+                           f"{type(exc).__name__}: {str(exc)[:200]}")
+        return {}
+
     effective_mapping = _merge_mapping(new_mapping)
     _sync_handler_maps(handler)
     return effective_mapping

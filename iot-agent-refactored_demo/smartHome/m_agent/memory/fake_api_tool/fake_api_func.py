@@ -9,10 +9,19 @@ def get_device_all_entities_states():
 
 
 import json
+import time
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+
+# 模拟 HA API 单次调用耗时埋点：run_unit 在单元开始前 reset、结束后
+# 收集落盘（api_calls 字段），生产链路仅追加数据、不影响行为。
+_api_timings: list[dict[str, Any]] = []
+
+
+def reset_api_timings() -> None:
+    _api_timings.clear()
 
 
 # 模拟 Home Assistant API 的默认地址。
@@ -35,6 +44,19 @@ def _build_headers() -> dict[str, str]:
 
 
 def _request_json(method: str, path: str, payload: Any | None = None) -> Any | str | None:
+    """发送 HTTP 请求（含耗时埋点），失败时降级为可读文本而不是抛出异常。"""
+    t0 = time.perf_counter()
+    try:
+        return _request_json_inner(method, path, payload)
+    finally:
+        _api_timings.append({
+            "method": method.upper(),
+            "path": path,
+            "s": round(time.perf_counter() - t0, 4),
+        })
+
+
+def _request_json_inner(method: str, path: str, payload: Any | None = None) -> Any | str | None:
     """发送 HTTP 请求，并在失败时降级为可读文本而不是抛出异常。
 
     Args:
@@ -57,9 +79,18 @@ def _request_json(method: str, path: str, payload: Any | None = None) -> Any | s
             raw = response.read().decode("utf-8")
     except HTTPError as exc:
         error_body = exc.read().decode("utf-8", errors="replace")
+        hint = ""
+        if exc.code == 404:
+            # 引导模型停止按命名惯例猜名循环：改用实体列表原样引用
+            # （含 @xxx@ 占位符形式，入站解码会自动还原），而非泄露真实名称。
+            hint = (
+                "。该实体不存在，请勿按命名惯例猜测 entity_id：应改用 "
+                "tool_get_all_entities_states 获取实体列表后原样引用其中的 "
+                "entity_id（包括 @xxx@ 占位符形式，系统会自动解析），不要继续尝试新的猜测，也禁止自行构造占位符编号（自编编号不在系统映射表中）"
+            )
         return (
             f"调用模拟 Home Assistant API 失败: {normalized_method} {path} "
-            f"返回 HTTP {exc.code}，响应内容: {error_body}"
+            f"返回 HTTP {exc.code}，响应内容: {error_body}{hint}"
         )
     except URLError as exc:
         reason_text = str(exc.reason)
@@ -100,7 +131,7 @@ def tool_get_states_by_entity_id(entity_id: str) -> dict[str, Any] | str | None:
         GET /api/states/{entity_id}
 
     Args:
-        entity_id: 实体 ID，例如 light.philips_cn_1061200910_lite_s_2。
+        entity_id: 实体 ID（占位符形式如 @entity_id@，实际以工具返回结果为准）。
             也兼容只传 object_id（无 domain 前缀）的引用：查不到时按后缀
             在全部实体中做唯一匹配（模型在多轮文本传递中偶尔丢失 domain）。
 
@@ -148,6 +179,14 @@ def tool_get_services_by_domain(domain: str) -> dict[str, Any] | str:
         return {}
     for domain_entry in all_services:
         if domain_entry.get("domain") == domain:
+            # handler 是模拟器内部注册字段（值含真实实体 ID），对任务无用：
+            # 保留会被隐私编码替换成无语义占位符，给模型注入可误引的编号噪音。
+            services = domain_entry.get("services") or {}
+            domain_entry = dict(domain_entry)
+            domain_entry["services"] = {
+                name: {k: v for k, v in spec.items() if k != "handler"}
+                for name, spec in services.items()
+            }
             return domain_entry
     return {}
 
@@ -227,7 +266,7 @@ def tool_get_entity_definition(entity_id: str) -> dict[str, Any] | str | None:
         GET /api/entities/{entity_id}
 
     Args:
-        entity_id: 实体 ID，例如 light.philips_cn_1061200910_lite_s_2。
+        entity_id: 实体 ID（占位符形式如 @entity_id@，实际以工具返回结果为准）。
 
     Returns:
         成功时返回实体的完整定义，包含 device_id、domain、device_class、actions 等字段。
@@ -248,8 +287,11 @@ def tool_execute_action_by_entity_id(domain: str, service: str, body: str) -> di
         domain: 服务所属 domain，例如 light、switch、media_player。
         service: 要执行的服务名，例如 turn_on、toggle、media_next_track。
         body: JSON 字符串格式的请求体，至少需要包含 entity_id 字段。
+            entity_id 的值必须原样使用实体列表中 entity_id 字段的占位符
+            （域类别形式，如 "@switch@"、"@light_02@"）；
+            禁止使用 @device_name@ 等设备名占位符、中文设备名或自编 ID。
             示例:
-            {"entity_id": "light.philips_cn_1061200910_lite_s_2", "brightness": 50}
+            {"entity_id": "@switch@", "brightness": 50}
 
     Returns:
         成功时返回结构化成功结果；远端 HA/网络错误或非 JSON 响应时返回文本说明。
@@ -263,7 +305,7 @@ def tool_execute_action_by_entity_id(domain: str, service: str, body: str) -> di
         raise ValueError(f"body 必须是合法的 JSON 字符串: {body}") from exc
 
     if not isinstance(payload, dict):
-        raise ValueError("body 必须是 JSON 对象，例如 {'entity_id': 'light.demo'}。")
+        raise ValueError("body 必须是 JSON 对象，且 entity_id 使用实体列表返回的占位符（如 {'entity_id': '@switch@}）。")
     if "entity_id" not in payload:
         raise ValueError("body 至少需要包含 entity_id 字段。")
 

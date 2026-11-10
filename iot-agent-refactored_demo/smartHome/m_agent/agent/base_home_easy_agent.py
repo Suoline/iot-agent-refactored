@@ -13,7 +13,7 @@ from typing_extensions import TypedDict, Annotated
 import operator
 
 from smartHome.m_agent.agent.hooks.langchain_middleware import log_before, log_before_agent, log_response, \
-    log_after_agent, AgentContext
+    log_after_agent, decode_tool_args, AgentContext
 from smartHome.m_agent.agent.tools.executor_entity_agent import executor_planning
 from smartHome.m_agent.agent.tools.query_tool_func import query_tool
 from smartHome.m_agent.agent.utils.structured_output_fallback import (
@@ -38,7 +38,7 @@ class EntityInfo(BaseModel):
     """单个智能家居实体的完整信息模型（包含ID、名称、选择理由）"""
     entity_id: str = Field(
         description="实体唯一标识ID",
-        examples=["light.philips_cn_1061200910_lite_s_2"]
+        examples=["@entity_id@"]
     )
     entity_name: str = Field(
         description="实体名称",
@@ -57,12 +57,12 @@ class EntityIdList(BaseModel):
         examples=[
             [
                 {
-                    "entity_id": "light.philips_cn_1061200910_lite_s_2",
+                    "entity_id": "@entity_id@",
                     "entity_name": "客厅智能吸顶灯",
                     "entity_reason": "亮度可调节，能匹配客厅日常照明和观影场景需求"
                 },
                 {
-                    "entity_id": "cover.demo_bedroom_curtain",
+                    "entity_id": "@entity_id@",
                     "entity_name": "卧室智能窗帘",
                     "entity_reason": "支持定时开合，能配合作息自动调节卧室采光"
                 }
@@ -76,12 +76,12 @@ class EntityIdList(BaseModel):
                 {
                     "entities": [
                         {
-                            "entity_id": "light.philips_cn_1061200910_lite_s_2",
+                            "entity_id": "@entity_id@",
                             "entity_name": "客厅智能吸顶灯",
                             "entity_reason": "亮度可调节，能匹配客厅日常照明和观影场景需求"
                         },
                         {
-                            "entity_id": "cover.demo_bedroom_curtain",
+                            "entity_id": "@entity_id@",
                             "entity_name": "卧室智能窗帘",
                             "entity_reason": "支持定时开合，能配合作息自动调节卧室采光"
                         }
@@ -176,7 +176,7 @@ def node_router(state:SmartHomeAgentState)-> Command[Literal["deliver_node"]]:
                       "entities": {{
                         "entities": [
                           {{
-                            "entity_id": "binary_sensor.demo_smoke_sensor",
+                            "entity_id": "@entity_id@",
                             "entity_name": "烟雾传感器",
                             "entity_reason": "可以确认家中是否发生火灾"
                           }}
@@ -187,9 +187,15 @@ def node_router(state:SmartHomeAgentState)-> Command[Literal["deliver_node"]]:
                   }}
                 ]
 
-            tips: 
+            tips:
             - **如果任务不是调用或者可能涉及到调用智能家居的任务，直接结束。并简短说明原因即可。但需谨慎，因为有些看似不会涉及智能家居，但可能属于用户的场景设定，比如“天气很糟”，对应提醒我关窗**
             - 最好是通过@tool tool_filter尝试得到实体ID列表，如果为空，说明用户确实没有这类场景设定
+            - 上下文中以 @xxx@ 形式出现的实体占位符（如 @entity_id_17@）是系统分配的合法实体引用：可以直接原样作为 entity_id 调用工具，系统会自动解析执行
+            - 用户无法回复你：缺少实体信息时先调用工具获取实体列表，不要向用户反问
+            - 不要按命名惯例猜测 entity_id（如自编 binary_sensor.front_door）——猜测的 ID 不存在，只会反复失败
+            - 工具返回的实体列表（@xxx@ 占位符）就是当前环境的全部真实实体，你要找的设备一定在其中；占位符之外的任何 ID（包括 humidifier.humidifier、light.bedroom 等 HomeAssistant 惯例名）在当前环境都不存在，使用必然 404；示例中的 ID 仅为格式演示，不可直接使用
+            - 只能原样使用工具结果或上游节点已给出的占位符：禁止自己构造或修改占位符及其编号（自编编号不在系统映射表中，必然 404）；占位符中的类别词（如 @switch_02@ 中的 switch）表示设备类型，可据此与任务描述对应
+            - 记忆库（query_tool）不存放实体 ID/设备注册信息：tool_filter 已返回候选实体后，禁止再调用 query_tool 查询实体 ID——查不到是正常现象，直接基于候选实体集规划执行
             """
     agent = create_agent(model=get_llm(),
                          tools=[
@@ -198,7 +204,7 @@ def node_router(state:SmartHomeAgentState)-> Command[Literal["deliver_node"]]:
                              tool_planner
                                 ],
                          # response_format=EntityIdList,
-                         middleware=[log_before, log_response, log_before_agent, log_after_agent],
+                         middleware=[log_before, log_response, decode_tool_args, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
@@ -225,6 +231,7 @@ def tool_filter(task:str):
         调用 tool_get_all_entities_states 获取当前全部实体状态，再筛选出完成该任务所需的实体IDs。
         当前实验环境不依赖设备注册表，也不要先找设备再拆实体，而是直接围绕实体来筛选。
         最后保留实体ID，和简单说明理由。如果没有任何实体满足约束条件，说明原因。
+        - 实体列表中的 @xxx@ 占位符（如 @entity_id_17@）是系统分配的合法实体引用，输出时原样保留，不要还原或改写。
         """
     # prompt = f"""
     #     【任务】：{task}
@@ -242,7 +249,7 @@ def tool_filter(task:str):
                                 tool_get_all_entities_states
                                 ],
                          response_format=EntityIdList,
-                         middleware=[log_before, log_response, log_before_agent, log_after_agent],
+                         middleware=[log_before, log_response, decode_tool_args, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
@@ -260,8 +267,13 @@ def tool_filter(task:str):
         if fallback_ids:
             GLOBALCONFIG.print_nested_log(
                 f"过滤节点未返回结构化输出，从文本回退提取到 {len(fallback_ids)} 个实体")
+            # 回退提取只有裸 ID（可能是占位符）：统一解码为真名，并本地回填
+            # friendly_name，避免规划端因缺名字无法关联任务目标而放弃执行。
+            name_by_id = _entity_friendly_names()
             entity_info_list = EntityIdList(entities=[
-                EntityInfo(entity_id=eid, entity_name="", entity_reason="文本回退提取")
+                EntityInfo(entity_id=decode_value(eid),
+                           entity_name=name_by_id.get(decode_value(eid)) or "",
+                           entity_reason="文本回退提取")
                 for eid in fallback_ids
             ])
         else:
@@ -287,6 +299,26 @@ def tool_filter(task:str):
     return entity_info_list
 
 
+def _entity_friendly_names() -> dict[str, str]:
+    """本地拉取全部实体状态，返回 entity_id → friendly_name 映射。
+
+    供过滤节点「文本回退提取」补全实体名：回退只有裸 ID 时，规划端无法
+    把实体与任务目标对应（如 switch.h0_humidifier ↔ 加湿器）而放弃执行。
+    本地调用不经过云端，friendly_name 不出网（出站仍按实体 ID 编码）。
+    """
+    try:
+        from smartHome.m_agent.memory.fake_api_tool.fake_api_func import _request_json
+        states = _request_json("GET", "/api/states")
+        if not isinstance(states, list):
+            return {}
+        return {
+            s.get("entity_id", ""): str(s.get("attributes", {}).get("friendly_name") or "")
+            for s in states if isinstance(s, dict) and s.get("entity_id")
+        }
+    except Exception:
+        return {}
+
+
 def entity_id_list_to_ids(entity_id_list_obj: EntityIdList) -> List[str]:
     """
     将EntityIdList对象转换为纯实体ID列表
@@ -298,9 +330,9 @@ def entity_id_list_to_ids(entity_id_list_obj: EntityIdList) -> List[str]:
         仅包含实体ID的字符串列表，若entities为空则返回空列表
 
     Example:
-        >>> obj = EntityIdList(entities=[EntityInfo(entity_id="light.demo", entity_name="灯", entity_reason="理由")])
+        >>> obj = EntityIdList(entities=[EntityInfo(entity_id="@entity_id@", entity_name="灯", entity_reason="理由")])
         >>> entity_id_list_to_ids(obj)
-        ["light.demo"]
+        ["@entity_id@"]
     """
     entity_ids = [entity_info.entity_id for entity_info in entity_id_list_obj.entities]
     return entity_ids
@@ -308,10 +340,18 @@ def _normalize_entity_id_list(entities) -> EntityIdList:
     """把模型传入的 entities 参数变体归一为 EntityIdList。
 
     兼容：EntityIdList / {"entities": [...]} / [{"entities": [...]}] /
-    [EntityInfo dict...]。模型偶发把整体对象再包一层列表导致校验失败。
+    [EntityInfo dict...]。模型偶发把整体对象再包一层列表导致校验失败；
+    也偶发把参数整体编码为 JSON 字符串而非对象（2026-11-10 r5 实测连续
+    4 次传字符串）——不先反序列化会静默返回空候选集，规划端随即放弃。
     """
     if isinstance(entities, EntityIdList):
         return entities
+    if isinstance(entities, str):
+        try:
+            import json as _json
+            entities = _json.loads(entities)
+        except Exception:
+            return EntityIdList(entities=[])
     def _to_info(item) -> EntityInfo | None:
         if isinstance(item, EntityInfo):
             return item
@@ -328,6 +368,9 @@ def _normalize_entity_id_list(entities) -> EntityIdList:
         entities = [entities]
     if isinstance(entities, list) and entities and isinstance(entities[0], dict) and "entities" in entities[0]:
         entities = entities[0]["entities"]
+    if isinstance(entities, list) and entities and all(isinstance(x, str) for x in entities):
+        # 模型偶发只传裸 ID 列表（如 ["switch.h0_humidifier"]）
+        entities = [{"entity_id": x} for x in entities]
     if isinstance(entities, list):
         infos = [x for x in (_to_info(item) for item in entities) if x]
         return EntityIdList(entities=infos)
@@ -342,6 +385,10 @@ def tool_planner(task:str,entities):
     :return:
     """
     entities = _normalize_entity_id_list(entities)
+    # 候选实体集下传 executor 子链路（executor_planning 等注入各自 prompt）：
+    # 规划文本丢失实体 ID 时，执行器曾按 HA 惯例自编 ID → 404/400 循环。
+    # 值为本地真名 JSON，executor 子 agent 出站时由隐私编码统一替换为占位符。
+    GLOBALCONFIG.planner_candidate_entities = entities.model_dump_json()
     # todo 补充可以根据实体ID获取实体能力、实体状态类型
     # entity_info=DEVICEBASECONST.get_entity_states_capabilities(entity_id_list_to_ids(entities))
     entity_info=""
@@ -358,6 +405,8 @@ def tool_planner(task:str,entities):
     - 如果需要知晓某个实体的使用偏好，请使用@tool query_tool查询对应实体ID的偏好
     - 如果需要知晓某个实体ID的实时状态来制定计划，请使用@tool tool_get_states_by_entity_id。例如类似调亮灯光这类任务，需要先知道当前亮度值，才能确定要调整后亮度值。
     - 当前环境中直接基于候选实体集规划，不要假设存在设备注册表，也不要再拆分“设备下有哪些实体”。
+    - 记忆库（query_tool）不存放实体 ID/设备注册信息：候选实体集已是任务的全部可用实体，禁止再调用 query_tool 查询实体 ID，也禁止按“域+设备名”拼接新 ID（如 switch.humidifier）——候选集之外的 ID 一律不存在。
+    - 上下文或候选实体集中的 @xxx@ 占位符（如 @entity_id_17@）是系统分配的合法实体引用：调用工具时原样传入即可，系统会自动解析，不要猜测或改写实体ID。
     """
     # prompt=f"""
     # 【任务】：{task}
@@ -383,7 +432,7 @@ def tool_planner(task:str,entities):
                 query_tool,
                 tool_get_states_by_entity_id,
                 executor_planning],
-        middleware=[log_before, log_response, log_before_agent, log_after_agent],
+        middleware=[log_before, log_response, decode_tool_args, log_before_agent, log_after_agent],
         context_schema=AgentContext
     )
     result = agent.invoke(
@@ -503,7 +552,7 @@ def temp_test(task:str):
                              # ask_human
                          ],
                          response_format=EntityIdList,
-                         middleware=[log_before, log_response, log_before_agent, log_after_agent],
+                         middleware=[log_before, log_response, decode_tool_args, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
@@ -521,8 +570,13 @@ def temp_test(task:str):
         if fallback_ids:
             GLOBALCONFIG.print_nested_log(
                 f"过滤节点未返回结构化输出，从文本回退提取到 {len(fallback_ids)} 个实体")
+            # 回退提取只有裸 ID（可能是占位符）：统一解码为真名，并本地回填
+            # friendly_name，避免规划端因缺名字无法关联任务目标而放弃执行。
+            name_by_id = _entity_friendly_names()
             entity_info_list = EntityIdList(entities=[
-                EntityInfo(entity_id=eid, entity_name="", entity_reason="文本回退提取")
+                EntityInfo(entity_id=decode_value(eid),
+                           entity_name=name_by_id.get(decode_value(eid)) or "",
+                           entity_reason="文本回退提取")
                 for eid in fallback_ids
             ])
         else:

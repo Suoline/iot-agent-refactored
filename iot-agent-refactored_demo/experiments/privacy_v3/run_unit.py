@@ -158,6 +158,12 @@ def main() -> int:
 
         mw.encode_messages = timed_encode
 
+        # 阶段耗时埋点：每轮云端往返（model_round）与轮间隙（gap），以及
+        # 模拟 HA API 单次调用耗时；单元开始前清零，结束后随结果落盘。
+        mw.reset_stage_timings()
+        from smartHome.m_agent.memory.fake_api_tool import fake_api_func as _fapi
+        _fapi.reset_api_timings()
+
         from smartHome.m_agent.agent.base_home_easy_agent import run_easy_ourAgent
         t_agent = time.perf_counter()
         agent_answer = run_easy_ourAgent(task["instruction"]) or ""
@@ -209,6 +215,8 @@ def main() -> int:
             "encode_latencies": encode_latencies,
             "sanitize_total_s": round(sum(encode_latencies), 4),
             "agent_wall_s": round(agent_latency, 2),
+            "llm_rounds": list(mw.stage_timings),
+            "api_calls": list(_fapi._api_timings),
             "tokens": token_summary,
             "tool_calls": recorder.tool_calls,
         })

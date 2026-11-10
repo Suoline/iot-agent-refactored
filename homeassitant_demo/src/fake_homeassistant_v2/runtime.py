@@ -7,12 +7,14 @@ import shutil
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, Literal
+from typing import Any, Callable, Literal, TypeVar
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 import yaml
 from pydantic import BaseModel, Field
+
+T = TypeVar("T", bound=BaseModel)
 
 from .config import Settings
 from .legacy_parser import parse_legacy_data
@@ -422,11 +424,11 @@ class TestEnvManager:
         self.reload_definitions()
 
     @staticmethod
-    def _copy_map[T: BaseModel](items: dict[str, T]) -> dict[str, T]:
+    def _copy_map(items: dict[str, T]) -> dict[str, T]:
         return {key: value.model_copy(deep=True) for key, value in items.items()}
 
     @staticmethod
-    def _copy_list[T: BaseModel](items: list[T]) -> list[T]:
+    def _copy_list(items: list[T]) -> list[T]:
         return [item.model_copy(deep=True) for item in items]
 
     def _register_environment(self, env: TestEnvironmentDefinition) -> None:
@@ -1315,11 +1317,11 @@ class FakeHomeAssistantRuntime:
             self.registry.save_service(service.model_copy(update={"handler": builtin_handler}))
 
     @staticmethod
-    def _copy_model_map[T: BaseModel](items: dict[str, T]) -> dict[str, T]:
+    def _copy_model_map(items: dict[str, T]) -> dict[str, T]:
         return {key: value.model_copy(deep=True) for key, value in items.items()}
 
     @staticmethod
-    def _copy_model_list[T: BaseModel](items: list[T]) -> list[T]:
+    def _copy_model_list(items: list[T]) -> list[T]:
         return [item.model_copy(deep=True) for item in items]
 
     def _reset_runtime_data(self, *, clear_services: bool) -> None:

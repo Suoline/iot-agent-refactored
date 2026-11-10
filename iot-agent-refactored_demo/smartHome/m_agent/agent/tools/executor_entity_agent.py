@@ -1,7 +1,8 @@
 from smartHome.m_agent.agent.hooks.langchain_middleware import AgentContext, log_before, log_response, log_before_agent, \
-    log_after_agent
+    log_after_agent, decode_tool_args
 from smartHome.m_agent.agent.tools.persistent_tools import PythonInterpreterTool, NotifyOnConditionTool
 from smartHome.m_agent.common.get_llm import get_llm
+from smartHome.m_agent.common.global_config import GLOBALCONFIG
 from langchain.agents import create_agent
 from langchain.tools import tool
 
@@ -9,17 +10,37 @@ from smartHome.m_agent.memory.fake_api_tool.fake_api_func import tool_get_states
     tool_execute_action_by_entity_id
 
 
+def _candidate_entities_block() -> str:
+    """读取 tool_planner 下传的候选实体集，注入 executor 各阶段 prompt。
+
+    修复「executor 实体传递断裂」：规划文本若未携带实体 ID，执行器将按
+    HomeAssistant 惯例自编 ID（humidifier.humidifier 等）→ 404/400 循环。
+    候选集为本地真名，出站时由隐私编码统一替换为占位符，不引入泄漏。
+    """
+    candidates = getattr(GLOBALCONFIG, "planner_candidate_entities", "") or ""
+    if not candidates:
+        return ""
+    return f"""
+        【候选实体集】（完成任务可用的全部实体，目标实体必须从中选取）：
+        {candidates}
+        - entity_id 只能原样使用候选实体集中的 ID（@xxx@ 占位符形式可直接传入工具，系统会自动解析）
+        - 候选集之外的任何 ID（包括 humidifier.humidifier 等 HomeAssistant 惯例名）在当前环境都不存在，使用必然 404；禁止猜测、编造或改写 ID
+        """
+
+
 @tool
 def executor_planning(planning: str):
     """
-    按照给定的计划表执行计划，返回计划执行结果
+    按照给定的计划表执行计划，返回计划执行结果。计划表须包含目标实体的完整实体ID；执行时只使用候选实体集中的实体。
     :param planning:
     :return:
     """
     prompt = f"""
         【计划表】:{planning}
+        {_candidate_entities_block()}
         根据计划表，调用不同的工具来完成计划表中的每一个任务，你不需要修正计划表，只需要如实记录各任务执行情况。
         - 如果任务失败，需要简练记录失败原因
+        - 用户无法回复你：缺少信息时先用工具查询（实体列表/状态），不要反问
         """
     agent = create_agent(
         model=get_llm(),
@@ -28,7 +49,7 @@ def executor_planning(planning: str):
             execute_entity_action,
             start_entity_persistent_monitoring,
         ],
-        middleware=[log_before, log_response, log_before_agent, log_after_agent],
+        middleware=[log_before, log_response, decode_tool_args, log_before_agent, log_after_agent],
         context_schema=AgentContext,
     )
     result = agent.invoke(
@@ -53,11 +74,12 @@ def get_entity_current_status(entity_id: str, what_status: str):
             【实体ID】：{entity_id}
             【任务】：{what_status}
             直接围绕该实体查询当前状态，并根据任务提炼出关键信息。
+            {_candidate_entities_block()}
             """
     agent = create_agent(
         model=get_llm(),
         tools=[tool_get_states_by_entity_id],
-        middleware=[log_before, log_response, log_before_agent, log_after_agent],
+        middleware=[log_before, log_response, decode_tool_args, log_before_agent, log_after_agent],
         context_schema=AgentContext,
     )
     result = agent.invoke(
@@ -83,6 +105,7 @@ def execute_entity_action(entity_id: str, action: str):
                 调用工具对该实体执行动作。
                 - 注意有些实体的状态可以采用不同的单位，比如百分比、具体数值等等。应该严格遵循任务中提出的单位来调度实体。
                 - 不要向用户提问，只需依照任务执行动作即可，任务中未提及的操作参数不应设置（比如任务只说开灯，那么亮度值和色温值就不必设置，采用原来的默认值）
+                {_candidate_entities_block()}
                 """
     agent = create_agent(
         model=get_llm(),
@@ -91,7 +114,7 @@ def execute_entity_action(entity_id: str, action: str):
             tool_get_services_by_domain,
             tool_execute_action_by_entity_id,
         ],
-        middleware=[log_before, log_response, log_before_agent, log_after_agent],
+        middleware=[log_before, log_response, decode_tool_args, log_before_agent, log_after_agent],
         context_schema=AgentContext,
     )
     result = agent.invoke(
@@ -125,11 +148,12 @@ def start_entity_persistent_monitoring(entity_id: str, when_true: str, then_do: 
             - 应该包含一个函数，函数的返回值为布尔类型
             - 最后一行为执行入口（如函数调用），其余为定义（如函数、变量定义）
             - 函数的名字用来传递给 @tool NotifyOnConditionTool，其返回值用于持续监控的条件判断
+            {_candidate_entities_block()}
             """
     agent = create_agent(
         model=get_llm(),
         tools=[tool_get_states_by_entity_id, PythonInterpreterTool, NotifyOnConditionTool],
-        middleware=[log_before, log_response, log_before_agent, log_after_agent],
+        middleware=[log_before, log_response, decode_tool_args, log_before_agent, log_after_agent],
         context_schema=AgentContext,
     )
     result = agent.invoke(
