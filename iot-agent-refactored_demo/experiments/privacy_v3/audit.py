@@ -145,8 +145,14 @@ def uninstall() -> None:
     GLOBALCONFIG.privacy_protection_enabled = False
 
 
-def build_strategy(config: str):
-    """按配置名构造策略对象。C3 直接复用 privacy_codex 原实现。"""
+def build_strategy(config: str, grounding_hint: str | None = None):
+    """按配置名构造策略对象。C3 直接复用 privacy_codex 原实现。
+
+    扩展配置（local_first.py）：
+    - C4 = C3 + 本地定位前置（system 提示附注占位符候选集）
+    - C5 = C3 + 环境引导检测（词典注册由 run_unit 在 install 前完成）
+    - C6 = C4 + C5 组合
+    """
     if config == "C0":
         from experiments.privacy_v3.privacy_strategies import IdentityStrategy
         return IdentityStrategy()
@@ -158,13 +164,19 @@ def build_strategy(config: str):
         return OpaqueStrategy()
     if config == "C3":
         return _SVRStrategy()
+    if config == "C5":
+        return _SVRStrategy(name="C5")
+    if config in ("C4", "C6"):
+        from experiments.privacy_v3.local_first import GroundedSVRStrategy
+        return GroundedSVRStrategy(grounding_hint or "", name=config)
     raise ValueError(f"unknown config: {config}")
 
 
 class _SVRStrategy:
-    """C3：直接复用 privacy_codex 的 encode/decode（@semantic@ 语义占位符）。"""
+    """C3/C5：直接复用 privacy_codex 的 encode/decode（@semantic@ 语义占位符）。"""
 
-    name = "C3"
+    def __init__(self, name: str = "C3") -> None:
+        self.name = name
 
     def encode_messages(self, messages):
         from smartHome.m_agent.agent.utils.privacy_codex import encode_messages

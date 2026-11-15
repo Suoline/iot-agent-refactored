@@ -91,7 +91,8 @@ def seed_preferences(runtime, task: dict, entity_to_device: dict[str, str]):
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", required=True, choices=["C0", "C1", "C2", "C3"])
+    parser.add_argument("--config", required=True,
+                        choices=["C0", "C1", "C2", "C3", "C4", "C5", "C6"])
     parser.add_argument("--task-id", required=True)
     parser.add_argument("--dataset", required=True)
     parser.add_argument("--out", required=True)
@@ -117,26 +118,47 @@ def main() -> int:
         init_resp = _post("/api/mock/init_env", {"env_id": env_id})
         assert init_resp.get("status") == "initialized", init_resp
 
+        env_yaml = REPO_ROOT / "experiments" / "privacy_v3" / "data" / "envs" / f"{env_id}.yaml"
+        env_def = json.loads(env_yaml.read_text(encoding="utf-8"))
+
         # 2. PR：任务专属记忆库 + 冻结偏好
         runtime = None
         if task.get("pr_seed"):
             db_path = Path("/tmp") / f"svrbench_mem_{task['task_id']}_{args.config}.sqlite3"
             runtime = _load_runtime_with_fresh_db(db_path)
-            env_yaml = REPO_ROOT / "experiments" / "privacy_v3" / "data" / "envs" / f"{env_id}.yaml"
-            env_def = json.loads(env_yaml.read_text(encoding="utf-8"))
             entity_to_device = {ent["entity_id"]: ent["device_id"] for ent in env_def["entities"]}
             runtime._seeded = True  # 跳过默认 demo seed，仅使用冻结偏好
             runtime.ensure_ready()  # 仍执行 HA 事实同步与维护
             seed_preferences(runtime, task, entity_to_device)
             log.info(f"PR 预灌偏好：{len(task.get('pr_seed') or [])} 条 → {db_path}")
 
+        # 2.5 本地优先组件激活（local_first.py，必须在 install/编码前）：
+        #     - C5/C6：环境全量实体注册进扩展敏感词典（检测"对清单查"），
+        #       并失效编码文本缓存（注册前后同文本编码结果不同）。
+        #     - C4/C6：本地 grounding 解析指令 → 预注册目标实体 token 并
+        #       生成只含占位符的出网附注。词典来源=环境定义（本地系统资产），
+        #       不接触任务金标，E2 检测器口径不受污染。
+        grounding_hint: str | None = None
+        grounding_eids: list[str] = []
+        if args.config in ("C5", "C6"):
+            from experiments.privacy_v3.local_first import register_env_dictionary
+            dic = register_env_dictionary(env_def)
+            log.info(f"环境词典注册：{len(dic)} 项（{args.config}）")
+        if args.config in ("C4", "C6"):
+            from experiments.privacy_v3.local_first import build_grounding_hint
+            grounding_hint, gtargets = build_grounding_hint(env_def, task["instruction"])
+            grounding_eids = [t["entity_id"] for t in gtargets]
+            log.info(f"本地 grounding：候选 {[t['name'] for t in gtargets]}"
+                     f" hint={'yes' if grounding_hint else 'no（回退 C3 行为）'}")
+
         # 3. 安装策略 + 审计。
         #    检测器不接触任务金标：敏感词典只来自系统自身检测层（本地正则 +
-        #    隐私 LLM 兜底）。金标 spans 只交给审计器度量 G/L（TLR/EPR 分子
-        #    分母），E2 的检测器 P/R/F1 因此反映真实检出能力（方案 §4.4.3）。
+        #    隐私 LLM 兜底 + C5/C6 的环境定义词典）。金标 spans 只交给审计器
+        #    度量 G/L（TLR/EPR 分子分母），E2 的检测器 P/R/F1 因此反映真实
+        #    检出能力（方案 §4.4.3）。
         from experiments.privacy_v3 import audit
 
-        strategy = audit.build_strategy(args.config)
+        strategy = audit.build_strategy(args.config, grounding_hint=grounding_hint)
         recorder = audit.install(strategy, task["sensitive_spans"])
 
         # 4. 初始快照
@@ -188,7 +210,7 @@ def main() -> int:
                  f"云端请求={audit_summary['cloud_request_count']}")
 
         # E2：检测器命中集合（与替换策略无关，按策略实例落盘）
-        if args.config == "C3":
+        if args.config in ("C3", "C4", "C5", "C6"):
             from smartHome.m_agent.agent.utils import privacy_codex as _pc
             detector_detections = sorted(_pc._ENCODE_MAP.keys())
         elif hasattr(strategy, "detections"):
@@ -211,6 +233,9 @@ def main() -> int:
                     for r in recorder.requests
                 ],
                 "detector_detections": detector_detections,
+                # E2 口径修正用：grounding 预注册进 _ENCODE_MAP 的实体并非
+                # 检测器检出，分析时从 detector_detections 中剔除。
+                "grounding_registered": grounding_eids,
             },
             "encode_latencies": encode_latencies,
             "sanitize_total_s": round(sum(encode_latencies), 4),

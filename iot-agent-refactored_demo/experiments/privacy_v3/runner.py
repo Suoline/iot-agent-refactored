@@ -52,6 +52,14 @@ def is_complete(path: Path) -> bool:
         return False
 
 
+def _is_rate_limited(output_tail: str) -> bool:
+    """识别限流类失败（429 / RateLimit / quota），用于触发指数退避重试。"""
+    markers = ("429", "rate limit", "ratelimit", "rate_limit",
+               "too many requests", "quota exceeded", "限流")
+    lowered = output_tail.lower()
+    return any(m in lowered for m in markers)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
@@ -86,9 +94,31 @@ def main() -> int:
                "--dataset", str(HERE / "data" / "svrbench_dataset.json"),
                "--out", str(out)]
         started = time.time()
+        # 限流退避：429/RateLimit 类失败指数退避重跑（E1 v1.2 全量重跑中断教训：
+        # 11/320 单元后因 429 连片失败）。超时不算限流，不重试。
+        proc = None
+        for attempt in range(1, 4):
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True,
+                                      timeout=UNIT_TIMEOUT_S, cwd=str(HERE.parents[1]))
+            except subprocess.TimeoutExpired:
+                proc = None
+                break
+            if proc.returncode == 0:
+                break
+            tail_full = (proc.stderr or proc.stdout or "")[-2000:]
+            if attempt < 3 and _is_rate_limited(tail_full):
+                wait_s = min(120, 20 * (2 ** (attempt - 1)))  # 20s → 40s
+                print(f"[{i}/{len(pending)}] 限流 {unit['task_id']} {unit['config']}"
+                      f" r{unit['repeat']}，退避 {wait_s}s 重试（{attempt}/3）")
+                log.warning(f"限流退避：{unit['task_id']} {unit['config']} "
+                            f"r{unit['repeat']} 第 {attempt} 次失败，等 {wait_s}s 重试")
+                time.sleep(wait_s)
+                continue
+            break
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True,
-                                  timeout=UNIT_TIMEOUT_S, cwd=str(HERE.parents[1]))
+            if proc is None:
+                raise subprocess.TimeoutExpired(cmd, UNIT_TIMEOUT_S)
             if proc.returncode != 0:
                 failures.append(f"{unit['task_id']}|{unit['config']}|r{unit['repeat']}: rc={proc.returncode}")
                 tail = (proc.stderr or proc.stdout or "")[-300:]

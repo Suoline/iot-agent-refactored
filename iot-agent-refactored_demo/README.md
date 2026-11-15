@@ -77,6 +77,26 @@ python smartHome/m_agent/test/test_home_agent_v2/test_runner.py
 
 ---
 
+## 本地优先代理实验（C4/C5/C6，2026-11-15 起）
+
+小论文创新实验：把隐私代理从"过滤器"重构为"本地优先代理"——本地先完成实体定位与环境引导检测，再出网。详见 `docs/实验方案v3.md` 与 `归档文档/论文实验-本地优先代理-2026-11/`。
+
+- **C4 本地定位前置（grounding）**：出网前本地明文域解析指令指称，目标实体以占位符候选集附注 system 提示（打掉 C3 63% 反问失败源）；实现于 `experiments/privacy_v3/local_first.py`
+- **C5 环境引导检测**：环境 YAML 全量实体（entity_id/设备名/房间名）注册进扩展敏感词典，检测"对本地清单查"而非"看内容猜"（词典来源=环境系统资产，不接触判卷金标）
+- **C6**：A+B 组合；消融矩阵 C0/C3/C4/C5/C6 × dev 20 任务
+- 运行与出图：
+
+  ```bash
+  python -m experiments.privacy_v3.runner --split dev --configs C0,C3,C4,C5,C6 \
+      --repeats 1 --out-dir experiments/privacy_v3/results/e1_dev_localfirst_v1
+  python -m experiments.privacy_v3.plot_localfirst \
+      --results experiments/privacy_v3/results/e1_dev_localfirst_v1 --out-dir <归档>/figures
+  ```
+
+- `runner.py` 已内置 429/RateLimit 指数退避重试；`run_unit.py` 落盘 `grounding_registered` 供 E2 检测器口径剔除
+
+---
+
 ## 隐私处理机制
 
 ### 概述
