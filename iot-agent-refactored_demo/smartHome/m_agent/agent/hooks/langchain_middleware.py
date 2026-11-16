@@ -22,10 +22,13 @@ _last_model_end: float | None = None
 # 引导文案，截断"抄示例名/猜惯例名 → 404 → 原参数重试"的空转循环。
 # 第二层按「工具×目标实体」计数（ENTITY_REPEAT_TOOL_LIMIT）：堵参数轮换
 # 绕过——同一实体换着 service/entity 写法轮换调用（turn_off↔toggle ×
-# humidifier↔humidifier.turn_off）同样是空转。豁免幂等的全量列表工具。
+# humidifier↔humidifier.turn_off）同样是空转。豁免幂等的只读查询工具：
+# 状态查询重复无害（PT/PR 任务复查是合理行为，C0-C6 皆有误伤实测），
+# 熔断它们反而截断查询类任务；实体层阈值 4→8（场景任务对同一实体
+# 开→调音量→暂停等多步不同操作是正常序列，4 次太紧）。
 REPEAT_TOOL_CALL_LIMIT = 3
-ENTITY_REPEAT_TOOL_LIMIT = 4
-_REPEAT_EXEMPT_TOOLS = {"tool_get_all_entities_states"}
+ENTITY_REPEAT_TOOL_LIMIT = 8
+_REPEAT_EXEMPT_TOOLS = {"tool_get_all_entities_states", "tool_get_states_by_entity_id"}
 _tool_call_counts: dict[tuple, int] = {}
 
 import json
