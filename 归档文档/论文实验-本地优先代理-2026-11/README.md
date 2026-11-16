@@ -29,6 +29,13 @@
 - 出图命令：`cd iot-agent-refactored_demo && python -m experiments.privacy_v3.plot_localfirst --results experiments/privacy_v3/results/e1_dev_localfirst_v1 --out-dir "../归档文档/论文实验-本地优先代理-2026-11/figures"`
 - 出图后把 `summary.json` 数字填入《实验方案》§四 的表格空位，并检查 fig4 权衡散点中 C6 是否优于 C3 且远离 C0（论文核心主张的图形证据）
 
+## 熔断误伤修复预案（2026-11-16 已执行，commit 25a9e49）
+
+- 现象：①`tool_get_states_by_entity_id`（只读）重复 3 次被熔断——PT/PR 查询类任务复查是合理行为，C0-C6 皆有误伤实测（pr3 连 C0 都中招）；②实体层阈值 4 太紧——场景任务对同一实体"开→调音量→暂停"多步正常序列被拦（pr4×C3）
+- 修复（已应用）：`_REPEAT_EXEMPT_TOOLS` 加 `tool_get_states_by_entity_id`；`ENTITY_REPEAT_TOOL_LIMIT` 4→8
+- **统一基线重跑**（2026-11-16 18:58 启动）：79 单元跑完后污染面=23 个 429（zhipu 17 点后限流风暴）+7 熔断+3 超时+6 预算超时+11 真实失败 → 保留 50 个成功单元，其余 50 个全部在熔断修复后代码基线重跑（避免混合基线口径问题）
+- 注意：LLM 固有方差下重跑结果可能与首跑不同，以最终全量（统一基线）为准
+
 ## 中期快照（2026-11-15 21:50，10/100 单元）
 
 消融逻辑已在数据中显形：
