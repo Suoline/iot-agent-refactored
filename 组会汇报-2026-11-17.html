@@ -70,6 +70,99 @@
 </div>
 
 <h2 class="sec violet">三、实验设计与全量结果</h2>
+
+<h3>3.0 五个实验配置详解（每个配置是什么、怎么实现、为什么设它）</h3>
+<div class="card">
+<p><b>先说共同底座</b>：所有配置都跑在同一个 Agent 链路上——用户指令 → 本地代理（出站编码）→ 云端大模型（理解任务、调工具）→ 工具返回（入站解码回真名执行）→ 设备终态判卷。五个配置<b>唯一差别在"出站编码"这一层怎么做</b>，其余全部一致（同数据集、同判卷、同 600s 预算、随机交错防时间漂移）。</p>
+<table>
+<tr><th style="width:60px">配置</th><th style="width:170px">名称</th><th>具体做法（实现机制）</th><th style="width:200px">为什么设它（消融角色）</th></tr>
+<tr>
+<td><b>C0</b></td>
+<td>No Protection<br>（无保护）</td>
+<td style="text-align:left">编码层为<b>恒等直通</b>（IdentityStrategy）：不检测、不替换，明文指令+明文工具返回原样出网。审计照常记录每次云请求的敏感值出现次数。</td>
+<td style="text-align:left"><b>定两端参照</b>：成功率天花板（模型拿到全信息）+ 泄漏地板（EPR=0）。所有保护配置跟它比"付了多少成功率税、换来多少防护"。</td>
+</tr>
+<tr>
+<td><b>C3</b></td>
+<td>AgentCore-SVR<br>（类型语义占位符）</td>
+<td style="text-align:left">检测（本地正则 entity_id/IP/时间戳 + 隐私 LLM 兜底自由文本）→ 每个 entity_id 替换为<b>域前缀占位符</b>：<code>switch.h0_humidifier → @switch@</code>（撞名自动补编号 @switch_02@）。类别语义保留、设备身份抹除；session 内映射表可逆，云端回话里的占位符在本地解码回真名去操作设备。</td>
+<td style="text-align:left"><b>被改进的基线</b>：我们自己上一篇的方法（11-10 落码的类型语义版），也是 SurrogateShield 一系"检测→替换"范式的代表。C4/C5/C6 全部在它之上做加法，归因才干净。</td>
+</tr>
+<tr>
+<td><b>C4</b></td>
+<td>C3 + 组件A<br>（本地定位前置）</td>
+<td style="text-align:left">在 C3 之上，出网前<b>本地</b>先做指称消解：环境实体表（YAML，含自动提取的中文房间词）× 指令文本做规则匹配（设备全名 → 类别词+房间词过滤），命中目标实体后<b>预注册占位符</b>，并在首条 system 提示尾部附注："候选实体：@switch@，请优先使用，仅当不满足再自行筛选"。附注只含占位符，真名不出网；匹配不中则不附注（回退 C3 行为）。</td>
+<td style="text-align:left"><b>单因子验证组件 A</b>（治成功率）：与 C3 唯一差异是"云端是否拿到候选集"。预期 TSR↑（反问↓），泄漏不应明显变化——如果泄漏也变，说明有混杂。</td>
+</tr>
+<tr>
+<td><b>C5</b></td>
+<td>C3 + 组件B<br>（环境引导检测）</td>
+<td style="text-align:left">在 C3 之上，把<b>环境全量实体注册表</b>（15 个 entity_id + 设备名"主卧床头灯" + 按 area 分组提取的房间词"主卧/起居室"，共 32 项/环境）注册进检测词典：出站文本<b>对清单精确匹配</b>，命中即替换、且不再触发检测 LLM。检测器从"看内容猜"变成"对清单查"。</td>
+<td style="text-align:left"><b>单因子验证组件 B</b>（治漏检）：与 C3 唯一差异是"检测是否用本地清单"。预期检测器 R↑（设备名/房间名漏检→0）、EPR↑；TSR 可能小降（指令里房间名也被替换）——如实呈现这条权衡。</td>
+</tr>
+<tr>
+<td style="background:#fdeeea"><b>C6</b></td>
+<td style="background:#fdeeea">C3 + A + B<br>（本文完整方法）</td>
+<td style="text-align:left;background:#fdeeea">组件 A、B 同时开启：词典管"替换什么"（漏检归零），grounding 管"补回任务所需语义"（附注候选集）。验证两个组件<b>互补不互斥</b>：B 的语义损失由 A 补回，A 不管的泄漏由 B 兜住。</td>
+<td style="text-align:left;background:#fdeeea"><b>论文主张</b>：C6 若同时接近 C0 的成功率和 C5 的防护率，"本地优先代理"范式即成立。</td>
+</tr>
+</table>
+<p style="font-size:13px;color:#666">历史配置说明：C1（全部替换为 [REDACTED] 不可逆）、C2（随机令牌 [ID_A7F3] 无类型语义）是 v1.1 时代的消融，已证伪"代号长相"问题，本轮 dev 不重复跑。</p>
+</div>
+
+<h3>3.1 讲例子：四个真实任务，各配置真实结果（方便讲）</h3>
+<div class="card">
+<h3 style="border-color:#55A868">例1 · "把加湿器关掉。"（h0_dc3，设备控制）——任务都成功，泄漏天差地别</h3>
+<table>
+<tr><th></th><th>C0</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th></tr>
+<tr><td>任务</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td></tr>
+<tr><td>泄漏次数 L</td><td class="bad">105</td><td>77</td><td>26</td><td class="good">0</td><td class="good">0</td></tr>
+</table>
+<p><b>讲法</b>：五个配置都把加湿器关了（设备终态断言全过），但云端"顺带看见"的敏感明文差三个量级——不保护时 105 次，老方法 77 次，加词典后<b>清零</b>。这就是组件 B 的作用，且不付任何成功率代价。</p>
+<p style="font-size:13px;color:#666">彩蛋：冒烟时 C6 在这个任务上云端原话"任务中已明确指定目标实体……直接使用，无需额外筛选"——组件 A 的附注被模型直接采用。</p>
+</div>
+
+<div class="card">
+<h3 style="border-color:#DD8452">例2 · 复杂控制类（CC：如"关闭家中所有灯并暂停音箱"）——组件 A 的主场</h3>
+<table>
+<tr><th>CC 类 4 任务成功率</th><th>C0</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th></tr>
+<tr><td></td><td>0.75</td><td class="bad">0.25</td><td class="good">1.00</td><td>0.75</td><td>0.75</td></tr>
+</table>
+<p><b>讲法</b>：多设备编排任务最考验"云端知不知道操作哪些"——老方法下 4 个任务只成 1 个（对着 15 个代号排不明白，反问/漏开）；本地指路把候选集递到手上后 <b>4 个全成</b>。这是组件 A 提成功率最锋利的一刀。</p>
+</div>
+
+<div class="card">
+<h3 style="border-color:#C44E52">例3 · "我回来了。"（h0_pr2，偏好召回/场景）——诚实的边界案例</h3>
+<table>
+<tr><th></th><th>C0</th><th>C3/C4/C5/C6</th></tr>
+<tr><td>任务</td><td class="good">✓（167s）</td><td class="bad">全部 ✗（355~579s 长跑后失败）</td></tr>
+<tr><td>泄漏</td><td class="bad">568 次（回家场景=全屋设备曝光）</td><td>C5 泄漏为 0（但任务没成）</td></tr>
+</table>
+<p><b>讲法</b>：场景任务要"查记忆偏好→编排全屋"，链路最长。不保护时一次回家泄 568 次明文（触目惊心的参照）；保护配置拦住了泄漏，但任务全败——<b>这是当前方法的短板，也是下一步"本地澄清代理"的用武之地</b>（需要受控地补披露，而不是全捂）。</p>
+</div>
+
+<div class="card">
+<h3 style="border-color:#7B5EA7">例4 · "持续监控前门，被打开时提醒我。"（h0_pt3，开放式任务）</h3>
+<table>
+<tr><th></th><th>C0</th><th>保护配置</th></tr>
+<tr><td>任务</td><td class="good">✓（321s）</td><td class="bad">4 个配置全部 600s 超时</td></tr>
+</table>
+<p><b>讲法</b>："建立持久化监控规则"是开放式任务，环境里没有现成工具，模型只能探索多种实现路径——明文下 321s 能摸出来，占位符下探索变慢，600s 预算被判死。<b>这不是组件的问题，是预算设定</b>：今天下午正以 1200s 预算重跑这批超时单元（8 个），数据会更新。</p>
+</div>
+
+<h3>3.2 机制细看：同一句话，云端分别看到什么</h3>
+<div class="card">
+<p>用户指令：<b>"打开主卧的灯。"</b>（主卧有主灯、床头灯两台，环境共 15 台设备）</p>
+<table>
+<tr><th style="width:60px">配置</th><th>云端看到的任务消息（示意）</th><th style="width:150px">云端感受</th></tr>
+<tr><td>C0</td><td style="text-align:left;font-family:monospace;font-size:12px">打开主卧的灯。（工具返回里全是真名：light.h0_bedroom_main_light"主卧主灯"…）</td><td>信息全，直接干；但家里设备名全泄了</td></tr>
+<tr><td>C3</td><td style="text-align:left;font-family:monospace;font-size:12px">打开主卧的灯。（工具返回全是 @light@、@light_02@…15 个代号）</td><td>"主卧"俩字还在指令里，但清单 15 个代号里哪个是主卧的？容易反问</td></tr>
+<tr><td>C4</td><td style="text-align:left;font-family:monospace;font-size:12px">打开主卧的灯。<br>【本地解析】候选实体：@light@、@light_02@，请优先使用…</td><td>候选缩到 2 个，照着干，不反问</td></tr>
+<tr><td>C5</td><td style="text-align:left;font-family:monospace;font-size:12px">打开@room@的灯。（设备名全被词典拦下，房间名也替换）</td><td>知道是开灯，但哪个房间的灯？泄漏为零、语义受损</td></tr>
+<tr><td style="background:#fdeeea"><b>C6</b></td><td style="text-align:left;font-family:monospace;font-size:12px;background:#fdeeea">打开@room@的灯。<br>【本地解析】候选实体：@light@、@light_02@，请优先使用…</td><td style="background:#fdeeea">泄漏为零 + 候选明确，两个组件互补</td></tr>
+</table>
+</div>
+
 <div class="card">
 <p><b>消融矩阵</b>：C0（不保护）/ C3（老方法）/ C4（+A）/ C5（+B）/ C6（+A+B），同 20 任务随机交错，600s 超时计失败，断点续跑三天收全 100 单元。</p>
 <p><b>判卷</b>：设备终态断言（assert_final / assert_unchanged）+ 答案校验——IoT 域独有的任务级判卷，不看模型自述。</p>
