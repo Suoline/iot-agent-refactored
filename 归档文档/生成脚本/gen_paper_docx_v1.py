@@ -19,7 +19,8 @@ OUT = BASE / "小论文初稿-本地优先代理-v1.docx"
 FIG = {"图 1": ("fig1_tsr_epr.png", "五配置任务成功率（TSR）与端到端防护率（EPR）"),
        "图 2": ("fig2_detector_prf.png", "敏感检测器 Precision/Recall/F1 按配置对比"),
        "图 3": ("fig3_failure_modes.png", "失败模式迁移（反问/未行动/结果错误）"),
-       "图 4": ("fig4_tradeoff.png", "隐私-效用权衡散点（右上为优）")}
+       "图 4": ("fig4_tradeoff.png", "隐私-效用权衡散点（右上为优）"),
+       "图 5": ("fig5_architecture.png", "本地优先代理系统架构与数据流")}
 
 doc = Document()
 for sec in doc.sections:
