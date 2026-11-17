@@ -1,80 +1,119 @@
 # -*- coding: utf-8 -*-
-"""小论文初稿 v1 → Word 文档（解析 md 结构：标题/段落/表格/代码块/图片就近嵌入）。"""
+"""小论文 docx 生成器 v3：中文期刊标准排版。
+规范：正文小四宋体/两端对齐/1.5倍行距/首行缩进2字符(字符单位)；
+一级标题黑体四号、二级黑体小四；表题居中表上方、图注居中图下方；
+参考文献五号悬挂缩进；摘要段"摘要："引导。
+"""
 import re
 from pathlib import Path
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
 
 BASE = Path("/mnt/d/project/iot-agent-refactored/归档文档/论文实验-本地优先代理-2026-11")
 MD = BASE / "小论文初稿-本地优先代理-v1.md"
 OUT = BASE / "小论文初稿-本地优先代理-v1.docx"
-FIG = {"图 1": "fig1_tsr_epr.png", "图 2": "fig2_detector_prf.png",
-       "图 3": "fig3_failure_modes.png", "图 4": "fig4_tradeoff.png"}
+FIG = {"图 1": ("fig1_tsr_epr.png", "五配置任务成功率（TSR）与端到端防护率（EPR）"),
+       "图 2": ("fig2_detector_prf.png", "敏感检测器 Precision/Recall/F1 按配置对比"),
+       "图 3": ("fig3_failure_modes.png", "失败模式迁移（反问/未行动/结果错误）"),
+       "图 4": ("fig4_tradeoff.png", "隐私-效用权衡散点（右上为优）")}
 
 doc = Document()
-# 全局字体：中文宋体、西文 Times New Roman
-style = doc.styles["Normal"]
-style.font.name = "Times New Roman"
-style.font.size = Pt(10.5)
-style.element.rPr.rFonts.set(qn("w:eastAsia"), "宋体")
-for i, sz in [(1, 14), (2, 12), (3, 11)]:
-    hs = doc.styles[f"Heading {i}"]
-    hs.font.name = "Times New Roman"
-    hs.font.size = Pt(sz)
-    hs.font.bold = True
-    hs.font.color.rgb = RGBColor(0, 0, 0)
-    if hs.element.rPr is not None and hs.element.rPr.rFonts is not None:
-        hs.element.rPr.rFonts.set(qn("w:eastAsia"), "黑体")
+for sec in doc.sections:
+    sec.left_margin = sec.right_margin = Cm(2.6)
+    sec.top_margin = sec.bottom_margin = Cm(2.8)
 
-def add_runs(p, text):
-    """处理 **bold** 与 `code` 内联标记。"""
+def set_font(run, cn="宋体", en="Times New Roman", size=12, bold=None, italic=None):
+    run.font.name = en
+    run._element.rPr.rFonts.set(qn("w:eastAsia"), cn)
+    run.font.size = Pt(size)
+    run.font.color.rgb = RGBColor(0, 0, 0)  # 覆盖 Heading 样式的默认蓝色
+    if bold is not None: run.font.bold = bold
+    if italic is not None: run.font.italic = italic
+
+def indent_chars(p, first=200, left=0, hanging=0):
+    """按字符单位设置缩进（中文标准）。"""
+    pPr = p._p.get_or_add_pPr()
+    ind = pPr.find(qn("w:ind"))
+    if ind is None:
+        ind = OxmlElement("w:ind"); pPr.append(ind)
+    if first: ind.set(qn("w:firstLineChars"), str(first))
+    if left: ind.set(qn("w:leftChars"), str(left))
+    if hanging: ind.set(qn("w:hangingChars"), str(hanging))
+
+def body_para():
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    pf.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
+    pf.space_before = Pt(0); pf.space_after = Pt(3)
+    indent_chars(p, first=200)
+    return p
+
+def add_runs(p, text, size=12, cn="宋体"):
     for seg in re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", text):
-        if not seg:
-            continue
+        if not seg: continue
         if seg.startswith("**") and seg.endswith("**"):
-            r = p.add_run(seg[2:-2]); r.bold = True
+            r = p.add_run(seg[2:-2]); set_font(r, cn=cn, size=size, bold=True)
         elif seg.startswith("`") and seg.endswith("`"):
-            r = p.add_run(seg[1:-1]); r.font.name = "Consolas"
-            r.font.size = Pt(9.5)
+            r = p.add_run(seg[1:-1]); set_font(r, en="Consolas", size=size-1.5)
         else:
-            p.add_run(seg)
+            r = p.add_run(seg); set_font(r, cn=cn, size=size)
+
+def heading(text, size, cn="黑体", center=False):
+    h = doc.add_paragraph()
+    h.paragraph_format.space_before = Pt(10); h.paragraph_format.space_after = Pt(6)
+    h.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
+    if center: h.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = h.add_run(text); set_font(r, cn=cn, size=size, bold=True)
+    h.style = doc.styles["Heading 2" if size >= 14 else "Heading 3"]
+    # 重设 run 字体（套样式后）
+    set_font(r, cn=cn, size=size, bold=True)
+    return h
 
 lines = MD.read_text(encoding="utf-8").splitlines()
 i, n = 0, len(lines)
-first_heading_done = False
+first_done = False
 while i < n:
-    ln = lines[i]
-    s = ln.strip()
+    s = lines[i].strip()
     if not s:
         i += 1; continue
-    # 主标题（首个 # 行）
-    if s.startswith("# ") and not first_heading_done:
-        p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run(s[2:]); r.bold = True; r.font.size = Pt(16)
-        first_heading_done = True
-        i += 1; continue
+    # 主标题
+    if s.startswith("# ") and not first_done:
+        p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_after = Pt(12)
+        r = p.add_run(s[2:]); set_font(r, cn="黑体", size=16, bold=True)
+        first_done = True; i += 1; continue
+    # 标题层级：## → 四号黑体（章），### → 小四黑体（节）
     if s.startswith("### "):
-        doc.add_heading(s[4:], level=3); i += 1; continue
+        heading(s[4:], 12); i += 1; continue
     if s.startswith("## "):
-        doc.add_heading(s[3:], level=2); i += 1; continue
-    if s.startswith("# "):
-        doc.add_heading(s[2:], level=1); i += 1; continue
-    # 代码块
+        heading(s[3:], 14); i += 1; continue
+    # 代码块（算法伪代码）
     if s.startswith("```"):
-        i += 1
-        code = []
+        i += 1; code = []
         while i < n and not lines[i].strip().startswith("```"):
             code.append(lines[i]); i += 1
         i += 1
         for cl in code:
             p = doc.add_paragraph()
-            r = p.add_run(cl if cl else " ")
-            r.font.name = "Consolas"; r.font.size = Pt(9)
+            p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
             p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.left_indent = Cm(0.75)
+            r = p.add_run(cl if cl else " ")
+            set_font(r, en="Consolas", size=10.5)
+        doc.add_paragraph().paragraph_format.space_after = Pt(0)
         continue
+    # 表题行（**表 N …**）
+    m_tb = re.fullmatch(r"\*\*(表 \d+[^*]*)\*\*", s)
+    if m_tb:
+        p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(8); p.paragraph_format.space_after = Pt(4)
+        r = p.add_run(m_tb.group(1)); set_font(r, cn="黑体", size=10.5, bold=True)
+        i += 1; continue
     # 表格
     if s.startswith("|"):
         rows = []
@@ -85,42 +124,74 @@ while i < n:
             i += 1
         if rows:
             tb = doc.add_table(rows=len(rows), cols=len(rows[0]))
-            tb.style = "Table Grid"
+            tb.style = "Table Grid"; tb.alignment = WD_TABLE_ALIGNMENT.CENTER
             for ri, row in enumerate(rows):
                 for ci, cell in enumerate(row[:len(tb.columns)]):
-                    c = tb.rows[ri].cells[ci]
-                    c.text = ""
+                    c = tb.rows[ri].cells[ci]; c.text = ""
                     para = c.paragraphs[0]
-                    add_runs(para, cell)
+                    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    add_runs(para, cell, size=10.5)
                     if ri == 0:
-                        for r_ in para.runs:
-                            r_.bold = True
-            doc.add_paragraph()
+                        for r_ in para.runs: r_.font.bold = True
+            sp = doc.add_paragraph(); sp.paragraph_format.space_after = Pt(6)
         continue
-    # 引注块 >
+    # 引注/说明块（>）
     if s.startswith(">"):
         p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        p.paragraph_format.space_after = Pt(3)
+        indent_chars(p, left=100)
         r_ = p.add_run(s.lstrip("> ").strip())
-        r_.italic = True; r_.font.size = Pt(9.5)
-        r_.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+        set_font(r_, cn="楷体", size=10.5)
+        r_.font.color.rgb = RGBColor(0x50, 0x50, 0x50)
         i += 1; continue
-    # 分隔线
     if re.fullmatch(r"-{3,}", s):
         i += 1; continue
-    # 普通段落（含列表项）
-    p = doc.add_paragraph()
+    # 参考文献条目：悬挂缩进五号
+    if re.match(r"^\[\d+\]", s):
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
+        p.paragraph_format.space_after = Pt(2)
+        indent_chars(p, left=420, hanging=420)
+        add_runs(p, s, size=10.5)
+        i += 1; continue
+    # 摘要/关键词引导段
+    if s.startswith("**摘要**") or s.startswith("**关键词**"):
+        p = body_para(); add_runs(p, s)
+        i += 1; continue
+    # 无序列表项（- ）
+    if s.startswith("- "):
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
+        p.paragraph_format.space_after = Pt(3)
+        indent_chars(p, left=200, first=200)
+        add_runs(p, "• " + s[2:])
+        i += 1; continue
+    # 有序列表（贡献 1. 2.）
     if re.match(r"^\d+\.\s", s):
-        p.paragraph_format.left_indent = Cm(0.5)
-    add_runs(p, s)
-    # 图片就近嵌入：段落提及"（图 N"时，其后插入对应 png
-    for key, fname in FIG.items():
-        if key in s and (BASE / "figures" / fname).exists():
-            doc.add_picture(str(BASE / "figures" / fname), width=Cm(12.5))
-            doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-            cap = doc.add_paragraph()
-            cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            rc = cap.add_run(fname.replace(".png", ""))
-            rc.font.size = Pt(9); rc.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
+        p.paragraph_format.space_after = Pt(3)
+        indent_chars(p, left=200, first=200)
+        add_runs(p, s)
+        i += 1; continue
+    # 普通正文段
+    p = body_para(); add_runs(p, s)
+    # 图片就近嵌入 + 规范图注
+    for key, (fname, caption) in FIG.items():
+        if f"（{key}" in s and (BASE / "figures" / fname).exists():
+            pic_p = doc.add_paragraph(); pic_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            pic_p.paragraph_format.space_before = Pt(6)
+            run = pic_p.add_run()
+            run.add_picture(str(BASE / "figures" / fname), width=Cm(12.8))
+            cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            cap.paragraph_format.space_after = Pt(8)
+            rc = cap.add_run(f"{key}　{caption}")
+            set_font(rc, cn="宋体", size=10.5, bold=True)
     i += 1
 
 doc.save(OUT)
