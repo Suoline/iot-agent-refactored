@@ -149,35 +149,37 @@ while i < n:
         i += 1; continue
     if re.fullmatch(r"-{3,}", s):
         i += 1; continue
-    # 参考文献条目：悬挂缩进五号
+    # 参考文献条目：悬挂缩进五号；编号后补空格使 [1]-[36] 文字起点对齐
     if re.match(r"^\[\d+\]", s):
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
         p.paragraph_format.space_after = Pt(2)
-        indent_chars(p, left=420, hanging=420)
+        indent_chars(p, left=440, hanging=440)
+        s = re.sub(r"^\[(\d+)\]\s*",
+                   lambda m: f"[{m.group(1)}]" + " " * (3 - len(m.group(1))), s)
         add_runs(p, s, size=10.5)
         i += 1; continue
     # 摘要/关键词引导段
     if s.startswith("**摘要**") or s.startswith("**关键词**"):
         p = body_para(); add_runs(p, s)
         i += 1; continue
-    # 无序列表项（- ）
+    # 无序列表项（- ）：悬挂式——整体缩 2 字符、首行顶格于缩进位
     if s.startswith("- "):
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
         p.paragraph_format.space_after = Pt(3)
-        indent_chars(p, left=200, first=200)
+        indent_chars(p, left=200, hanging=200)
         add_runs(p, "• " + s[2:])
         i += 1; continue
-    # 有序列表（贡献 1. 2.）
+    # 有序列表（贡献 1. 2.）：同悬挂式
     if re.match(r"^\d+\.\s", s):
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
         p.paragraph_format.space_after = Pt(3)
-        indent_chars(p, left=200, first=200)
+        indent_chars(p, left=200, hanging=200)
         add_runs(p, s)
         i += 1; continue
     # 普通正文段
