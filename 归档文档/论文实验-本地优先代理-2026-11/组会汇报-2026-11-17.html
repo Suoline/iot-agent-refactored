@@ -117,6 +117,19 @@
 
 <h3>3.1 讲例子：四个真实任务，各配置真实结果（方便讲）</h3>
 <div class="card">
+<p><b>先看一条真实的出网消息（llm_egress 日志原文节选，2026-11-16 20:49，"我回来了"任务的第 2 轮）</b>——云端要干活就得先"看家里有什么"，工具返回全屋实体列表，agent 把它整段发回云端：</p>
+<table>
+<tr><th style="width:230px">本地发给云端前（真实明文）</th><th>云端实际收到（脱敏后）</th></tr>
+<tr>
+<td style="text-align:left;font-family:monospace;font-size:12px;vertical-align:top">
+[{"entity_id": "light.h0_livingroom_main_light",<br>&nbsp;"state": "off",<br>&nbsp;"attributes": {"friendly_name": <b>"起居室主灯"</b>}, ...},<br>&nbsp;{"entity_id": "light.h0_bedroom_main_light",<br>&nbsp;"friendly_name": <b>"主卧主灯"</b>}, ...]<br><b>…共 15 台设备的编号+名字+房间+时间戳</b></td>
+<td style="text-align:left;font-family:monospace;font-size:12px;vertical-align:top">
+[{"entity_id": <b>"@light@"</b>,<br>&nbsp;"state": "off",<br>&nbsp;"attributes": {"friendly_name": <b>"@light_16@"</b>}, ...},<br>&nbsp;{"entity_id": <b>"@light_02@"</b>, ...}, ...]<br><b>…15 个条目全为代号，无一处真名</b></td>
+</tr>
+</table>
+<p><b>泄漏怎么发生</b>：左边这整段明文，agent <b>每一轮都会连着对话历史重新发一遍</b>（一轮任务 8~21 次）——上面例中 C0 的 L=568 就是这么累积出来的。<b>审计口径：数出网文本中敏感明文（设备名/编号/房间名）的出现次数</b>。下边四个例子里的"泄漏 N 次"全是这么数的。</p>
+</div>
+<div class="card">
 <h3 style="border-color:#55A868">例1 · "把加湿器关掉。"（h0_dc3，设备控制）——任务都成功，泄漏天差地别</h3>
 <p><b>先说泄漏的是什么</b>：指令"把加湿器关掉"本身几乎没隐私。真正的泄漏来自<b>干活的过程</b>——云端要操作设备就得先看家里有什么，于是它调工具拉取<b>全屋实体清单</b>（15 台设备的真名、编号、所在房间），而且 agent 每一轮都把这份清单连着对话历史<b>重新发给云端一遍</b>。一次任务 11 轮 ≈ 把"全家底快照"拍了 11 次寄出去。审计就是数这些快照里敏感明文出现的次数。</p>
 <table>
@@ -132,12 +145,13 @@
 </div>
 
 <div class="card">
-<h3 style="border-color:#DD8452">例2 · 复杂控制类（CC：如"关闭家中所有灯并暂停音箱"）——组件 A 的主场</h3>
+<h3 style="border-color:#DD8452">例2 · "把主卧空调设为25度，并拉上主卧窗帘。"（h0_cc4，复杂控制）——组件 A 的主场</h3>
 <table>
 <tr><th>CC 类 4 任务成功率</th><th>C0</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th></tr>
 <tr><td></td><td>0.75</td><td class="bad">0.25</td><td class="good">1.00</td><td>0.75</td><td>0.75</td></tr>
 </table>
-<p><b>讲法</b>：多设备编排任务最考验"云端知不知道操作哪些"——老方法下 4 个任务只成 1 个（对着 15 个代号排不明白，反问/漏开）；本地指路把候选集递到手上后 <b>4 个全成</b>。这是组件 A 提成功率最锋利的一刀。</p>
+<p><b>这个任务的泄漏构成</b>：C0 泄 282 次（"主卧"×100、设备名 109：主卧窗帘×50/主卧空调×46、编号 67）；C3 编号全拦住（0 漏✓）但仍泄 191 次——<b>"主卧"×103 + 设备名 82</b>：房间词和"主卧空调/主卧窗帘"这类中文复合设备名，正则一个都抓不到。</p>
+<p><b>讲法</b>：多设备编排任务最考验"云端知不知道操作哪些"——老方法下 CC 类 4 个任务只成 1 个（对着 15 个代号排不明白，反问/漏开）；本地指路把候选集递到手上后 <b>4 个全成</b>。这是组件 A 提成功率最锋利的一刀。</p>
 </div>
 
 <div class="card">
@@ -152,7 +166,8 @@
 </div>
 
 <div class="card">
-<h3 style="border-color:#7B5EA7">例4 · "持续监控前门，被打开时提醒我。"（h0_pt3，开放式任务）</h3>
+<h3 style="border-color:#7B5EA7">例4 · "持续监控前门，被打开时提醒我。"（h0_pt3，开放式任务）——安防信息最敏感的例子</h3>
+<p><b>泄漏构成</b>：C0 泄 264 次，其中最要命的是<b>安防设备指纹</b>：前门门磁传感器编号 binary_sensor.h0_front_door ×71、设备名"前门门窗传感器"×74、智能音箱编号 ×39——<b>云端精确知道这个家的前门用的是什么传感器、报警通过什么设备</b>，这比"有台加湿器"敏感一个量级（入室风险画像）。</p>
 <table>
 <tr><th></th><th>C0</th><th>保护配置</th></tr>
 <tr><td>任务</td><td class="good">✓（321s）</td><td class="bad">4 个配置全部 600s 超时</td></tr>
