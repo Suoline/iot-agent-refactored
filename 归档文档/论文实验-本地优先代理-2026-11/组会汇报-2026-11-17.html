@@ -118,12 +118,16 @@
 <h3>3.1 讲例子：四个真实任务，各配置真实结果（方便讲）</h3>
 <div class="card">
 <h3 style="border-color:#55A868">例1 · "把加湿器关掉。"（h0_dc3，设备控制）——任务都成功，泄漏天差地别</h3>
+<p><b>先说泄漏的是什么</b>：指令"把加湿器关掉"本身几乎没隐私。真正的泄漏来自<b>干活的过程</b>——云端要操作设备就得先看家里有什么，于是它调工具拉取<b>全屋实体清单</b>（15 台设备的真名、编号、所在房间），而且 agent 每一轮都把这份清单连着对话历史<b>重新发给云端一遍</b>。一次任务 11 轮 ≈ 把"全家底快照"拍了 11 次寄出去。审计就是数这些快照里敏感明文出现的次数。</p>
 <table>
-<tr><th></th><th>C0</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th></tr>
-<tr><td>任务</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td></tr>
-<tr><td>泄漏次数 L</td><td class="bad">105</td><td>77</td><td>26</td><td class="good">0</td><td class="good">0</td></tr>
+<tr><th style="width:70px">配置</th><th>这次任务云端实际收到的敏感明文（按内容拆开）</th><th style="width:80px">合计 L</th></tr>
+<tr><td>C0</td><td style="text-align:left">设备名 <b>58 次</b>（"加湿器"×44、其它设备名×14）+ 设备编号 <b>36 次</b>（switch.h0_humidifier ×22 等全部 entity_id）+ 房间名 <b>11 次</b>（起居室×5、主卧×5）</td><td class="bad">105</td></tr>
+<tr><td>C3</td><td style="text-align:left">设备编号已被正则拦住（<b>0 次泄漏</b>✓）；但设备名 <b>66 次</b>仍漏（"加湿器"×52——这台设备就叫这个名字，与类别词同形，内容侧检测抓不住）+ 房间名 <b>11 次</b>（"起居室""主卧"自由文本，正则抓不到、LLM 猜漏）</td><td class="bad">77</td></tr>
+<tr><td>C4</td><td style="text-align:left">候选纸条让轮数从 11 收到 8，泄漏跟着缩到设备名 26 次（"加湿器"×26）——<b>组件 A 顺带减少暴露面，但治不了检测漏检</b></td><td>26</td></tr>
+<tr><td>C5</td><td style="text-align:left"><b>全零</b>：词典（户口本）里有全部设备名/房间名，出站前全被换成代号——连"这台加湿器存在"这一资产信息都不出网</td><td class="good">0</td></tr>
+<tr><td style="background:#fdeeea"><b>C6</b></td><td style="text-align:left;background:#fdeeea"><b>全零</b>（同 C5）且任务照样成功——因为纸条（候选附注）把"该操作哪个代号"补给了云端</td><td class="good" style="background:#fdeeea">0</td></tr>
 </table>
-<p><b>讲法</b>：五个配置都把加湿器关了（设备终态断言全过），但云端"顺带看见"的敏感明文差三个量级——不保护时 105 次，老方法 77 次，加词典后<b>清零</b>。这就是组件 B 的作用，且不付任何成功率代价。</p>
+<p><b>讲法</b>：五个配置都把加湿器关了，但云端"顺带看见"的家底差三个量级。C3 漏的 77 次全是<b>中文设备名/房间名</b>——正则只认得 switch.xxx 这种格式化编号，中文自由文本全靠 LLM 猜、猜漏一半；C5 拿本地清单点名后清零。注意 C0 漏的 "switch.h0_humidifier"×36 暴露的不只是"有台加湿器"，而是<b>可指纹化的精确设备编号</b>（跨会话能拼出完整家庭资产清单）。</p>
 <p style="font-size:13px;color:#666">彩蛋：冒烟时 C6 在这个任务上云端原话"任务中已明确指定目标实体……直接使用，无需额外筛选"——组件 A 的附注被模型直接采用。</p>
 </div>
 
