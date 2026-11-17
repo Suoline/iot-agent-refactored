@@ -35,15 +35,19 @@ def set_font(run, cn="宋体", en="Times New Roman", size=12, bold=None, italic=
     if bold is not None: run.font.bold = bold
     if italic is not None: run.font.italic = italic
 
-def indent_chars(p, first=200, left=0, hanging=0):
-    """按字符单位设置缩进（中文标准）。"""
+def indent_chars(p, first=0, left=0, hanging=0):
+    """按字符单位设置缩进（中文标准）。first 与 hanging 互斥，未传即不设。"""
     pPr = p._p.get_or_add_pPr()
     ind = pPr.find(qn("w:ind"))
     if ind is None:
         ind = OxmlElement("w:ind"); pPr.append(ind)
-    if first: ind.set(qn("w:firstLineChars"), str(first))
+    if first:
+        ind.set(qn("w:firstLineChars"), str(first))
+        ind.attrib.pop(qn("w:hangingChars"), None)
     if left: ind.set(qn("w:leftChars"), str(left))
-    if hanging: ind.set(qn("w:hangingChars"), str(hanging))
+    if hanging:
+        ind.set(qn("w:hangingChars"), str(hanging))
+        ind.attrib.pop(qn("w:firstLineChars"), None)
 
 def body_para():
     p = doc.add_paragraph()
