@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>组会汇报 · 本地优先代理：小论文创新点与消融实验（2026-11-17）</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; max-width: 1080px; margin: 0 auto; padding: 24px 32px; color: #222; line-height: 1.65; background: #fafafa; }
+  h1 { font-size: 26px; border-bottom: 3px solid #4C72B0; padding-bottom: 10px; }
+  h2.sec { font-size: 20px; margin-top: 34px; padding: 8px 14px; background: #4C72B0; color: #fff; border-radius: 6px; }
+  h2.violet { background: #7B5EA7; } h2.pink { background: #C44E52; }
+  h3 { font-size: 17px; margin-top: 22px; color: #333; border-left: 4px solid #DD8452; padding-left: 10px; }
+  table { border-collapse: collapse; margin: 12px 0; background: #fff; font-size: 14px; }
+  th, td { border: 1px solid #bbb; padding: 6px 12px; text-align: center; }
+  th { background: #eef2f8; }
+  .good { color: #2e7d32; font-weight: bold; } .bad { color: #c62828; font-weight: bold; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px 18px; margin: 14px 0; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .plain { background: #fffbe6; border-left: 5px solid #f0ad4e; padding: 10px 16px; margin: 10px 0; border-radius: 4px; }
+  img { max-width: 100%; border: 1px solid #ccc; border-radius: 6px; margin: 8px 0; }
+  code { background: #eef; padding: 1px 5px; border-radius: 3px; font-size: 13px; }
+  .two-col { display: flex; gap: 16px; flex-wrap: wrap; } .two-col > div { flex: 1; min-width: 380px; }
+  .tag { display: inline-block; background: #4C72B0; color: #fff; border-radius: 10px; padding: 1px 10px; font-size: 12px; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<h1>组会汇报 · 本地优先代理（Local-First Proxy）<br><span style="font-size:15px;color:#666">小论文创新点落码 + 消融实验全量结果（2026-11-17）</span></h1>
+
+<h2 class="sec">〇、一页看懂：这周做了什么</h2>
+<div class="card">
+<p><b>一句话</b>：上周拍板的思路落成了代码和实验——把隐私代理从"<b>过滤器</b>"（只会删信息）升级为"<b>本地优先代理</b>"（本地先把能算的算完再出网），新增两个组件，5 种配置 × 20 任务消融实验全量跑完。</p>
+<p><b>结果一句话</b>：老方法两头都不行（成功率 55%、防泄漏 36%）；<b>新方法组合（C6）双优——成功率拉回 70%（≈无保护的 87.5%），泄漏压掉 98%，设备名漏检从 209 次降到 0</b>。</p>
+<table>
+<tr><th>配置</th><th>是什么</th><th>成功率 TSR↑</th><th>防护率 EPR↑</th><th>泄漏任务占比 TLR↓</th></tr>
+<tr><td>C0</td><td>不保护（参照）</td><td class="good">0.80</td><td class="bad">0.00</td><td class="bad">0.90</td></tr>
+<tr><td>C3</td><td>老方法（类型语义占位符）</td><td>0.55</td><td>0.36</td><td>0.70</td></tr>
+<tr><td>C4</td><td>C3 + <b>组件A：本地指路</b></td><td class="good">0.70</td><td>0.42</td><td>0.85</td></tr>
+<tr><td>C5</td><td>C3 + <b>组件B：对清单查</b></td><td>0.60</td><td class="good">0.99</td><td class="good">0.20</td></tr>
+<tr><td style="background:#fdeeea"><b>C6</b></td><td style="background:#fdeeea"><b>组件A+B 组合（本文方法）</b></td><td class="good" style="background:#fdeeea">0.70</td><td class="good" style="background:#fdeeea">0.98</td><td class="good" style="background:#fdeeea">0.20</td></tr>
+</table>
+<p style="font-size:13px;color:#666">SVRBench dev 20 任务 × 5 配置，n=20/配置（600s 超时计失败），2026-11-15~17 三天跑完 100 单元。</p>
+</div>
+
+<h2 class="sec violet">一、为什么做：两个老毛病的一手数据（动机）</h2>
+<div class="two-col">
+<div class="card">
+<h3>毛病1：任务失败多——云端在"盲猜"</h3>
+<p>老方法把"主卧空调"换成 <code>@climate@</code> 发给云端。云端拿到任务 + 一份 15 个代号的清单，<b>不知道用户说的是哪一个</b>，只好反问用户——但用户是对音箱说话，没人回答它 → 任务死掉。<b>反问曾占 C3 失败原因的 63%</b>。</p>
+</div>
+<div class="card">
+<h3>毛病2：隐私照漏——检测器在"猜内容"</h3>
+<p>设备名（"主卧床头灯"）、房间名（"主卧"）是中文自由文本，靠正则+LLM 去"看内容猜"——实测<b>漏检 641 次设备名、130 次房间名</b>（检测器召回仅 49%），明文就这么溜出去了。</p>
+</div>
+</div>
+<div class="plain">统一诊断：现有"检测→替换"范式（SurrogateShield / MemPrivacy / 我们的 C1-C3）把隐私代理当<b>过滤器</b>用——既让云端缺信息（成功率税），又让检测器猜内容（漏检税）。<b>可本地明明握有全部明文信息（环境清单+用户原话），凭什么让缺信息的一方去猜？</b></div>
+
+<h2 class="sec violet">二、创新点：本地优先代理（两个组件，均查新无先例）</h2>
+
+<h3>组件 A：本地定位前置（Grounding）——治成功率</h3>
+<div class="card">
+<p><b>专业版</b>：出网前在本地明文域完成指令指称消解（环境实体表 × 指令文本，规则匹配+房间词过滤），将目标实体以<b>占位符候选集</b>附注于 system 提示，云端从"全量占位符盲选"变为"小候选集选择"。</p>
+<p><b>大白话</b>：以前你跟保姆说"把加湿器关了"，保姆只收到"把 3 号设备关了"+一张 15 个编号的表，只能反问你。现在是<b>管家先在家里查好加湿器是几号，写纸条塞给保姆</b>："这单指的是 7 号，直接干"。纸条上只有编号，<b>真名照样不出门</b>。</p>
+<p>冒烟证据（云端的原话）：<i>"任务中已明确指定目标实体……直接使用，无需额外筛选"</i>——它真的照着候选干了。</p>
+</div>
+
+<h3>组件 B：环境引导检测（Environment-grounded Detection）——治漏检</h3>
+<div class="card">
+<p><b>专业版</b>：智能家居本地天然持有全量实体注册表（环境 YAML）。把全部 entity_id / 设备名 / 房间名（含按 area 分组自动提取的中文房间词）注册为检测词典，检测从"看内容猜"变为"<b>对本地清单查</b>"。</p>
+<p><b>大白话</b>：家里一共 15 台设备，名字都登记在册。检查隐私不用 AI 猜了，<b>拿户口本对着点名</b>——册子上有的名字，一个都溜不出去。</p>
+<p><b>划界</b>（重要）：词典来自<b>环境定义这一系统资产</b>，不是任务判卷金标（9 月曾删除过金标注入的作弊实现，两者本质不同）；查新：现有工作全部是内容侧级联检测（正则→NER→LLM），无人用来源/本地知识做检测依据。</p>
+</div>
+
+<h2 class="sec violet">三、实验设计与全量结果</h2>
+<div class="card">
+<p><b>消融矩阵</b>：C0（不保护）/ C3（老方法）/ C4（+A）/ C5（+B）/ C6（+A+B），同 20 任务随机交错，600s 超时计失败，断点续跑三天收全 100 单元。</p>
+<p><b>判卷</b>：设备终态断言（assert_final / assert_unchanged）+ 答案校验——IoT 域独有的任务级判卷，不看模型自述。</p>
+</div>
+
+<h3>证据 1：成功率（TSR）与防护率（EPR）</h3>
+<img src="figures/fig1_tsr_epr.png" alt="TSR/EPR 柱状图">
+<div class="plain">看点：C4 柱子比 C3 高一截（0.55→0.70，其中复杂控制 CC 类 0.25→<b>1.00</b>）；C5/C6 右图几乎顶满（泄漏≈0）。<b>C6 兼得</b>。</div>
+
+<h3>证据 2：检测器漏检（Recall 越高漏检越少）</h3>
+<img src="figures/fig2_detector_prf.png" alt="检测器 P/R/F1">
+<div class="plain">看点：C3 召回只有 0.49（一半漏检，其中设备名漏 209 次）；<b>C5 召回 0.97，设备名漏检清零</b>（残余 17 次房间名来自合成环境外的措辞变体）。这就是"对清单查"对"看内容猜"的降维打击。</div>
+
+<h3>证据 3：隐私-效用权衡（论文核心图）</h3>
+<img src="figures/fig4_tradeoff.png" alt="TSR-EPR 权衡散点" style="max-width:70%">
+<div class="plain">看点：C0 在右下角（任务都成、隐私全漏），C3 在左下（两头差），C5 在左边（防护满、成功率中等），<b>C6 是唯一靠近右上角的点</b>——这就是论文主张的图形化：本地优先代理把"隐私 vs 成功"的单选题变成了双选题。</div>
+
+<h3>证据 4：开销（诚实记录）</h3>
+<table>
+<tr><th>配置</th><th>平均轮数</th><th>入站 token/任务</th><th>总耗时/任务</th><th>隐私编码耗时占比</th></tr>
+<tr><td>C0</td><td>27.2</td><td>18.6k</td><td>137s</td><td>—</td></tr>
+<tr><td>C3</td><td>22.1</td><td>13.0k</td><td>294s</td><td>67%</td></tr>
+<tr><td>C6</td><td>23.7</td><td>12.8k</td><td>252s</td><td class="good">52%（组件B红利：词典命中后不再调检测LLM）</td></tr>
+</table>
+<p style="font-size:13px;color:#666">有趣发现：脱敏后入站 token 反而比明文少 30%——明文历史诱发模型"联想空转"（C0 平均 27 轮），脱敏让轮数收敛。</p>
+
+<h2 class="sec pink">四、诚实的边界（论文里也会这么写）</h2>
+<div class="card">
+<ul>
+<li><b>PR 偏好召回类全配置皆难</b>（C0 也只有 0.25）：任务依赖长期记忆语义，超出"实体定位"能解的范围——已定位为下一步方向（澄清代理的用武之地）。</li>
+<li><b>C6 的残余失败偏"反问型"</b>（4/5）：组件 B 把指令里的房间名也替换（"打开@room@的灯"），个别任务语义受损——隐私-效用的残余张力，C6 靠 A 组件基本补回，但没补满（0.70 vs C0 的 0.80）。</li>
+<li><b>grounding 是规则版</b>：房间词只覆盖多设备房间，"打开主卧的灯"会带进阁楼书房台灯（候选 15→3，噪声由云端排除，判卷兜底）。</li>
+<li>实验为 dev 20 任务单 repeat，<b>test 100 条 × 3 seeds 是成稿前必做</b>。</li>
+</ul>
+</div>
+
+<h2 class="sec pink">五、下一步（按优先级）</h2>
+<div class="card">
+<ol>
+<li><b>本周</b>：dev 结论已成立 → 扩 <b>test 100 条 × 5 配置 × 3 seeds</b>（约 2-3 天机时），作为论文正式数据；</li>
+<li>并行启动小论文成稿（骨架：动机→双组件→消融→开销→边界），创新点定位"静态脱敏范式 → 本地优先代理"的范式改进；</li>
+<li>与主攻方向（本地澄清代理）的关系：本工作的组件 A 是澄清代理"受控披露"的机制前身，PR 类短板恰是澄清代理的目标场景——两条线在"披露预算"处合流；</li>
+<li>投稿前复查查新（来源引导检测、agent 定位前置两个关键词）。</li>
+</ol>
+</div>
+
+<p style="color:#999;font-size:12px;margin-top:30px">数据与图表：归档文档/论文实验-本地优先代理-2026-11/（实验方案、大白话讲解、summary.json、4 张图、重跑脚本）｜代码：experiments/privacy_v3/local_first.py 等，commit 37a3f7c…7505c0d｜2026-11-17</p>
+
+</body>
+</html>

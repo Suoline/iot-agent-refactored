@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import subprocess
 import sys
@@ -18,7 +19,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-UNIT_TIMEOUT_S = 600
+# 单元预算默认 600s；可环境变量覆盖（2026-11-17：PR 场景编排/开放式规则类
+# 任务在保护配置下普遍 350-580s 贴上限，600s 系统性偏紧，重跑放宽 1200s）
+UNIT_TIMEOUT_S = int(os.environ.get("UNIT_TIMEOUT_S", "600"))
 
 sys.path.insert(0, str(HERE.parents[1]))  # 直接以脚本方式运行时也能 import smartHome
 from smartHome.m_agent.common.logger import get_project_logger
