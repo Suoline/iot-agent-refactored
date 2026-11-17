@@ -75,34 +75,39 @@
 <div class="card">
 <p><b>先说共同底座</b>：所有配置都跑在同一个 Agent 链路上——用户指令 → 本地代理（出站编码）→ 云端大模型（理解任务、调工具）→ 工具返回（入站解码回真名执行）→ 设备终态判卷。五个配置<b>唯一差别在"出站编码"这一层怎么做</b>，其余全部一致（同数据集、同判卷、同 600s 预算、随机交错防时间漂移）。</p>
 <table>
-<tr><th style="width:60px">配置</th><th style="width:170px">名称</th><th>具体做法（实现机制）</th><th style="width:200px">为什么设它（消融角色）</th></tr>
+<tr><th style="width:55px">配置</th><th style="width:130px">名称</th><th style="width:180px">大白话（讲的时候可以直接说）</th><th>具体做法（实现机制）</th><th style="width:185px">为什么设它（消融角色）</th></tr>
 <tr>
 <td><b>C0</b></td>
 <td>No Protection<br>（无保护）</td>
+<td style="text-align:left;background:#fffdf5">家里请了个保姆，<b>所有东西的标签全给她看</b>——活干得最好，但家底全曝光。</td>
 <td style="text-align:left">编码层为<b>恒等直通</b>（IdentityStrategy）：不检测、不替换，明文指令+明文工具返回原样出网。审计照常记录每次云请求的敏感值出现次数。</td>
 <td style="text-align:left"><b>定两端参照</b>：成功率天花板（模型拿到全信息）+ 泄漏地板（EPR=0）。所有保护配置跟它比"付了多少成功率税、换来多少防护"。</td>
 </tr>
 <tr>
 <td><b>C3</b></td>
 <td>AgentCore-SVR<br>（类型语义占位符）</td>
+<td style="text-align:left;background:#fffdf5">把标签全换成"<b>3号·灯</b>"这种代号——保姆知道是盏灯，但<b>不知道是哪盏</b>，经常得反问"您说哪盏？"。</td>
 <td style="text-align:left">检测（本地正则 entity_id/IP/时间戳 + 隐私 LLM 兜底自由文本）→ 每个 entity_id 替换为<b>域前缀占位符</b>：<code>switch.h0_humidifier → @switch@</code>（撞名自动补编号 @switch_02@）。类别语义保留、设备身份抹除；session 内映射表可逆，云端回话里的占位符在本地解码回真名去操作设备。</td>
 <td style="text-align:left"><b>被改进的基线</b>：我们自己上一篇的方法（11-10 落码的类型语义版），也是 SurrogateShield 一系"检测→替换"范式的代表。C4/C5/C6 全部在它之上做加法，归因才干净。</td>
 </tr>
 <tr>
 <td><b>C4</b></td>
 <td>C3 + 组件A<br>（本地定位前置）</td>
+<td style="text-align:left;background:#fffdf5">代号照换，但<b>管家先查好"他说的是 7 号"，写张纸条塞给保姆</b>——保姆照单干活，不用猜也不用问。</td>
 <td style="text-align:left">在 C3 之上，出网前<b>本地</b>先做指称消解：环境实体表（YAML，含自动提取的中文房间词）× 指令文本做规则匹配（设备全名 → 类别词+房间词过滤），命中目标实体后<b>预注册占位符</b>，并在首条 system 提示尾部附注："候选实体：@switch@，请优先使用，仅当不满足再自行筛选"。附注只含占位符，真名不出网；匹配不中则不附注（回退 C3 行为）。</td>
 <td style="text-align:left"><b>单因子验证组件 A</b>（治成功率）：与 C3 唯一差异是"云端是否拿到候选集"。预期 TSR↑（反问↓），泄漏不应明显变化——如果泄漏也变，说明有混杂。</td>
 </tr>
 <tr>
 <td><b>C5</b></td>
 <td>C3 + 组件B<br>（环境引导检测）</td>
+<td style="text-align:left;background:#fffdf5">管家<b>拿着家里的户口本点名</b>：册子上有的名字（设备名/房间名），一个都别想溜出门——但纸条没有，保姆还是可能猜。</td>
 <td style="text-align:left">在 C3 之上，把<b>环境全量实体注册表</b>（15 个 entity_id + 设备名"主卧床头灯" + 按 area 分组提取的房间词"主卧/起居室"，共 32 项/环境）注册进检测词典：出站文本<b>对清单精确匹配</b>，命中即替换、且不再触发检测 LLM。检测器从"看内容猜"变成"对清单查"。</td>
 <td style="text-align:left"><b>单因子验证组件 B</b>（治漏检）：与 C3 唯一差异是"检测是否用本地清单"。预期检测器 R↑（设备名/房间名漏检→0）、EPR↑；TSR 可能小降（指令里房间名也被替换）——如实呈现这条权衡。</td>
 </tr>
 <tr>
 <td style="background:#fdeeea"><b>C6</b></td>
 <td style="background:#fdeeea">C3 + A + B<br>（本文完整方法）</td>
+<td style="text-align:left;background:#fff8ee"><b>纸条 + 户口本一起用</b>：保姆照单干活（不猜不问），家底一点不漏——两头都占。</td>
 <td style="text-align:left;background:#fdeeea">组件 A、B 同时开启：词典管"替换什么"（漏检归零），grounding 管"补回任务所需语义"（附注候选集）。验证两个组件<b>互补不互斥</b>：B 的语义损失由 A 补回，A 不管的泄漏由 B 兜住。</td>
 <td style="text-align:left;background:#fdeeea"><b>论文主张</b>：C6 若同时接近 C0 的成功率和 C5 的防护率，"本地优先代理"范式即成立。</td>
 </tr>
