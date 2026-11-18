@@ -55,17 +55,17 @@ ax.text(3.0, 60.3, "用户指令\n「把加湿器关掉」", fontsize=9, color="
 
 # ===== 出网 =====
 arrow(87, 47, 104, 34, "#b03a3a", lw=2.4)
-ax.text(90.5, 39.2, "出网：全代号 + 附注\n（无一处真名）", fontsize=9.5, color="#b03a3a",
+ax.text(94.5, 40.0, "出网：全代号 + 附注\n（无一处真名）", fontsize=9.5, color="#b03a3a",
         fontweight="bold", ha="center")
 
 # ===== 云端 =====
-box(90, 20, 34, 14, C_CLOUD, C_CLOUD_E,
+box(90, 19.5, 34, 15, C_CLOUD, C_CLOUD_E,
     "云端 LLM（诚实但好奇）\n任务理解 · 实体筛选 · 工具规划\n只见 @switch@ 等代号", 9.5)
 ax.text(107, 35.6, "外部信道（受控）", fontsize=8.5, color="#777", ha="center")
 
 # ===== 回传 =====
 arrow(90, 24, 66, 14, "#8a6d3b", lw=2.0, ls="--")
-ax.text(79, 22.4, "回传：占位符工具调用", fontsize=9.5, color="#8a6d3b", ha="center")
+ax.text(78.5, 21.8, "回传：占位符工具调用", fontsize=9.5, color="#8a6d3b", ha="center")
 
 # ===== 家庭侧（执行）大框 =====
 box(3, 2, 96, 16, C_EXEC, C_EXEC_E, "", radius=2.5)
@@ -75,10 +75,9 @@ box(33, 4.5, 22, 8, "white", C_EXEC_E, "⑥ 工具执行\n设备状态变更", 9
 box(58, 4.5, 36, 8, "white", C_EXEC_E, "⑦ 判卷与审计：终态断言 TSR ｜ 出网计数 EPR", 9.5)
 arrow(30, 8.5, 33, 8.5, C_EXEC_E); arrow(55, 8.5, 58, 8.5, C_EXEC_E)
 
-# 审计到顶层的虚线（词典不接触金标）
-arrow(76, 12.5, 41, 47, "#999", lw=1.2, ls=":")
-ax.text(56, 30, "审计仅读取金标（词典/grounding 不接触判卷答案）",
-        fontsize=8.5, color="#888", rotation=32)
+# 口径隔离说明（底部水平注释，替代斜穿线）
+ax.text(3.2, 0.8, "注：任务金标（判卷答案与敏感 span 标注）仅被 ⑦ 审计器读取；组件 ①/② 的输入为环境注册表与指令原文，与金标无涉。",
+        fontsize=8.8, color="#777", ha="left")
 
 fig.tight_layout()
 out = "/mnt/d/project/iot-agent-refactored/归档文档/论文实验-本地优先代理-2026-11/figures/fig5_architecture.png"
