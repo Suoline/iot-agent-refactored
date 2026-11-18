@@ -53,19 +53,19 @@ for x1, x2 in [(28, 31), (51, 54), (75, 78)]:
 arrow(4, 58.5, 8, 55.5, "#2a2a2a")
 ax.text(3.0, 60.3, "用户指令\n「把加湿器关掉」", fontsize=9, color="#2a2a2a", ha="left")
 
-# ===== 出网 =====
-arrow(87, 47, 104, 34, "#b03a3a", lw=2.4)
-ax.text(94.5, 40.0, "出网：全代号 + 附注\n（无一处真名）", fontsize=9.5, color="#b03a3a",
-        fontweight="bold", ha="center")
+# ===== 出网（垂直短箭头，标注水平放右侧）=====
+arrow(87, 47, 87, 35.5, "#b03a3a", lw=2.4)
+ax.text(89.2, 40.8, "出网：全代号 + 附注（无一处真名）", fontsize=9.5, color="#b03a3a",
+        fontweight="bold", ha="left")
 
-# ===== 云端 =====
-box(90, 19.5, 34, 15, C_CLOUD, C_CLOUD_E,
+# ===== 云端（移至出站域正下方）=====
+box(62, 20, 42, 15, C_CLOUD, C_CLOUD_E,
     "云端 LLM（诚实但好奇）\n任务理解 · 实体筛选 · 工具规划\n只见 @switch@ 等代号", 9.5)
 ax.text(107, 35.6, "外部信道（受控）", fontsize=8.5, color="#777", ha="center")
 
-# ===== 回传 =====
-arrow(90, 24, 66, 14, "#8a6d3b", lw=2.0, ls="--")
-ax.text(78.5, 21.8, "回传：占位符工具调用", fontsize=9.5, color="#8a6d3b", ha="center")
+# ===== 回传（云端左侧短斜虚线到执行域）=====
+arrow(66, 24.5, 52, 17.5, "#8a6d3b", lw=2.0, ls="--")
+ax.text(55.5, 22.0, "回传：占位符工具调用", fontsize=9.5, color="#8a6d3b", ha="center")
 
 # ===== 家庭侧（执行）大框 =====
 box(3, 2, 96, 16, C_EXEC, C_EXEC_E, "", radius=2.5)
