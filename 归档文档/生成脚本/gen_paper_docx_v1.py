@@ -49,6 +49,28 @@ def indent_chars(p, first=0, left=0, hanging=0):
         ind.set(qn("w:hangingChars"), str(hanging))
         ind.attrib.pop(qn("w:firstLineChars"), None)
 
+def make_three_line(tb):
+    """学术三线表：表级顶线/底线（1.5pt），表头行下线（0.75pt），无竖线。"""
+    tblPr = tb._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge, val, sz in [("top", "single", "12"), ("bottom", "single", "12"),
+                          ("left", "none", "0"), ("right", "none", "0"),
+                          ("insideH", "none", "0"), ("insideV", "none", "0")]:
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:val"), val)
+        if val == "single":
+            el.set(qn("w:sz"), sz); el.set(qn("w:color"), "000000")
+        borders.append(el)
+    tblPr.append(borders)
+    # 表头行下边框
+    for cell in tb.rows[0].cells:
+        tcPr = cell._tc.get_or_add_tcPr()
+        tcB = OxmlElement("w:tcBorders")
+        b = OxmlElement("w:bottom")
+        b.set(qn("w:val"), "single"); b.set(qn("w:sz"), "6"); b.set(qn("w:color"), "000000")
+        tcB.append(b); tcPr.append(tcB)
+
+
 def body_para():
     p = doc.add_paragraph()
     pf = p.paragraph_format
@@ -129,7 +151,7 @@ while i < n:
             i += 1
         if rows:
             tb = doc.add_table(rows=len(rows), cols=len(rows[0]))
-            tb.style = "Table Grid"; tb.alignment = WD_TABLE_ALIGNMENT.CENTER
+            tb.style = "Normal Table"; tb.alignment = WD_TABLE_ALIGNMENT.CENTER
             for ri, row in enumerate(rows):
                 for ci, cell in enumerate(row[:len(tb.columns)]):
                     c = tb.rows[ri].cells[ci]; c.text = ""
@@ -138,6 +160,7 @@ while i < n:
                     add_runs(para, cell, size=10.5)
                     if ri == 0:
                         for r_ in para.runs: r_.font.bold = True
+            make_three_line(tb)
             sp = doc.add_paragraph(); sp.paragraph_format.space_after = Pt(6)
         continue
     # 引注/说明块（>）
