@@ -23,6 +23,22 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 中文字体（实验图用中文标签；环境无中文字体时回退英文）
+for _fp in ["/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+            "C:/Windows/Fonts/msyh.ttc"]:
+    try:
+        font_manager.fontManager.addfont(_fp)
+    except Exception:
+        pass
+try:
+    font_manager.findfont("Noto Sans CJK JP", fallback_to_default=False)
+    plt.rcParams["font.family"] = ["Noto Sans CJK JP"]
+    _CN = True
+except Exception:
+    _CN = False
 
 from experiments.privacy_v3.metrics import (
     load_units, _task_level, config_metrics, detector_prf,
@@ -125,14 +141,14 @@ def main() -> int:
     tsr = [summary["configs"][c]["TSR"] for c in present]
     axes[0].bar([CONFIG_LABEL[c] for c in present], tsr,
                 color=[CONFIG_COLOR[c] for c in present])
-    axes[0].set_title("Task Success Rate (TSR)")
+    axes[0].set_title("任务成功率 TSR" if _CN else "Task Success Rate (TSR)")
     axes[0].set_ylim(0, 1)
     for i, v in enumerate(tsr):
         axes[0].text(i, v + 0.02, f"{v:.2f}", ha="center", fontsize=9)
     epr = [summary["configs"][c].get("EPR") or 0 for c in present]
     axes[1].bar([CONFIG_LABEL[c] for c in present], epr,
                 color=[CONFIG_COLOR[c] for c in present])
-    axes[1].set_title("Egress Protection Rate (EPR = 1 - L/G)")
+    axes[1].set_title("端到端防护率 EPR（1−L/G）" if _CN else "Egress Protection Rate (EPR)")
     axes[1].set_ylim(0, 1)
     for i, v in enumerate(epr):
         axes[1].text(i, v + 0.02, f"{v:.2f}", ha="center", fontsize=9)
@@ -148,8 +164,8 @@ def main() -> int:
         fig, ax = plt.subplots(figsize=(8, 4))
         width = 0.25
         xs = range(len(det_cfgs))
-        for j, (metric, label) in enumerate([("precision", "Precision"),
-                                             ("recall", "Recall"), ("f1", "F1")]):
+        for j, (metric, label) in enumerate([("precision", "精确率 P" if _CN else "Precision"),
+                                             ("recall", "召回率 R" if _CN else "Recall"), ("f1", "F1" if _CN else "F1")]):
             vals = [summary["detector_prf"][c].get(metric) or 0 for c in det_cfgs]
             ax.bar([i + (j - 1) * width for i in xs], vals, width, label=label)
             for i, v in enumerate(vals):
@@ -158,7 +174,7 @@ def main() -> int:
         ax.set_xticks(list(xs))
         ax.set_xticklabels([CONFIG_LABEL[c] for c in det_cfgs], rotation=15)
         ax.set_ylim(0, 1.15)
-        ax.set_title("Sensitive-span Detector P/R/F1 (E2, miss rate = 1 - Recall)")
+        ax.set_title("敏感检测器 P/R/F1（漏检率 = 1−召回率）" if _CN else "Sensitive-span Detector P/R/F1")
         ax.legend()
         fig.tight_layout()
         fig.savefig(out_dir / "fig2_detector_prf.png", dpi=150)
@@ -167,14 +183,14 @@ def main() -> int:
         # ---- fig3: failure modes ----
         fig, ax = plt.subplots(figsize=(8, 4))
         mode_keys = ["clarify", "clarify/no_action", "wrong_result"]
-        mode_labels = ["Clarify (asks user)", "No action", "Wrong result"]
+        mode_labels = ["反问用户" if _CN else "Clarify", "未行动" if _CN else "No action", "结果错误" if _CN else "Wrong result"]
         bottoms = [0] * len(present)
         for mk, ml in zip(mode_keys, mode_labels):
             vals = [summary["failure_modes"][c]["counts"].get(mk, 0) for c in present]
             ax.bar([CONFIG_LABEL[c] for c in present], vals, bottom=bottoms, label=ml)
             bottoms = [b + v for b, v in zip(bottoms, vals)]
-        ax.set_title("Failure Mode Migration (failed tasks)")
-        ax.set_ylabel("# failed tasks")
+        ax.set_title("失败模式迁移（失败任务构成）" if _CN else "Failure Mode Migration")
+        ax.set_ylabel("失败任务数" if _CN else "# failed tasks")
         ax.tick_params(axis="x", rotation=20)
         ax.legend()
         fig.tight_layout()
@@ -189,9 +205,9 @@ def main() -> int:
                        color=CONFIG_COLOR[c], zorder=3)
             ax.annotate(CONFIG_LABEL[c], (m.get("EPR") or 0, m["TSR"]),
                         textcoords="offset points", xytext=(8, 6), fontsize=9)
-        ax.set_xlabel("Egress Protection Rate (EPR) →")
-        ax.set_ylabel("Task Success Rate (TSR) →")
-        ax.set_title("Privacy-Utility Tradeoff (upper-right is better)")
+        ax.set_xlabel("端到端防护率 EPR →" if _CN else "EPR")
+        ax.set_ylabel("任务成功率 TSR →" if _CN else "TSR")
+        ax.set_title("隐私-效用权衡（右上为优）" if _CN else "Privacy-Utility Tradeoff")
         ax.set_xlim(-0.05, 1.05)
         ax.set_ylim(-0.05, 1.05)
         ax.grid(alpha=0.3)
