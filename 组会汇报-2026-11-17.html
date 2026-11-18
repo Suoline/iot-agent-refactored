@@ -28,16 +28,16 @@
 <h2 class="sec">〇、一页看懂：这周做了什么</h2>
 <div class="card">
 <p><b>一句话</b>：上周拍板的思路落成了代码和实验——把隐私代理从"<b>过滤器</b>"（只会删信息）升级为"<b>本地优先代理</b>"（本地先把能算的算完再出网），新增两个组件，5 种配置 × 20 任务消融实验全量跑完。</p>
-<p><b>结果一句话</b>：老方法两头都不行（成功率 55%、防泄漏 36%）；<b>新方法组合（C6）双优——成功率拉回 70%（≈无保护的 87.5%），泄漏压掉 98%，设备名漏检从 209 次降到 0</b>。</p>
+<p><b>结果一句话</b>：老方法两头都不行（成功率 55%、防泄漏 37%）；<b>新方法组合（C6）双优——成功率拉回 70%（≈无保护的 82.4%），泄漏压掉 98%，设备名漏检从 224 次降到 0</b>。</p>
 <table>
 <tr><th>配置</th><th>是什么</th><th>成功率 TSR↑</th><th>防护率 EPR↑</th><th>泄漏任务占比 TLR↓</th></tr>
-<tr><td>C0</td><td>不保护（参照）</td><td class="good">0.80</td><td class="bad">0.00</td><td class="bad">0.90</td></tr>
-<tr><td>C3</td><td>老方法（类型语义占位符）</td><td>0.55</td><td>0.36</td><td>0.70</td></tr>
-<tr><td>C4</td><td>C3 + <b>组件A：本地指路</b></td><td class="good">0.70</td><td>0.42</td><td>0.85</td></tr>
-<tr><td>C5</td><td>C3 + <b>组件B：对清单查</b></td><td>0.60</td><td class="good">0.99</td><td class="good">0.20</td></tr>
+<tr><td>C0</td><td>不保护（参照）</td><td class="good">0.85</td><td class="bad">0.00</td><td class="bad">0.95</td></tr>
+<tr><td>C3</td><td>老方法（类型语义占位符）</td><td>0.55</td><td>0.37</td><td>0.75</td></tr>
+<tr><td>C4</td><td>C3 + <b>组件A：本地指路</b></td><td class="good">0.75</td><td>0.43</td><td>0.90</td></tr>
+<tr><td>C5</td><td>C3 + <b>组件B：对清单查</b></td><td>0.70</td><td class="good">0.99</td><td class="good">0.20</td></tr>
 <tr><td style="background:#fdeeea"><b>C6</b></td><td style="background:#fdeeea"><b>组件A+B 组合（本文方法）</b></td><td class="good" style="background:#fdeeea">0.70</td><td class="good" style="background:#fdeeea">0.98</td><td class="good" style="background:#fdeeea">0.20</td></tr>
 </table>
-<p style="font-size:13px;color:#666">SVRBench dev 20 任务 × 5 配置，n=20/配置（600s 超时计失败），2026-11-15~17 三天跑完 100 单元。</p>
+<p style="font-size:13px;color:#666">SVRBench dev 20 任务 × 5 配置，n=20/配置，终版口径：1200s 预算下 100/100 单元零超时零环境失败（2026-11-15~18 四批次收全）；test 100 任务扩量已启动。</p>
 </div>
 
 <h2 class="sec violet">一、为什么做：两个老毛病的一手数据（动机）</h2>
