@@ -24,7 +24,8 @@ GIT_ROOT = REPO_ROOT.parent                     # 仓库根（try.memory 所在�
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(GIT_ROOT))
 
-BASE_URL = "http://127.0.0.1:8123"
+# 多实例并行：每工作槽独占一个 mock 端口（HA_MOCK_PORT），防 init_env 跨单元串扰
+BASE_URL = f"http://127.0.0.1:{os.environ.get('HA_MOCK_PORT', '8123')}"
 
 from smartHome.m_agent.common.logger import get_project_logger
 

@@ -15,7 +15,7 @@ import re
 from typing import Any
 from urllib.request import Request, urlopen
 
-BASE_URL = "http://127.0.0.1:8123"
+BASE_URL = f"http://127.0.0.1:{__import__('os').environ.get('HA_MOCK_PORT', '8123')}"
 
 
 def _get_state(entity_id: str) -> dict[str, Any] | None:

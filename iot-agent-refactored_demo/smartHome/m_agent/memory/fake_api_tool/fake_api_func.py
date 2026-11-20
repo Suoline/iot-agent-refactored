@@ -26,7 +26,8 @@ def reset_api_timings() -> None:
 
 # 模拟 Home Assistant API 的默认地址。
 # 当前项目默认监听 http://127.0.0.1:8123，因此这里直接使用该地址。
-FAKE_HA_BASE_URL = "http://127.0.0.1:8123"
+import os as _os
+FAKE_HA_BASE_URL = f"http://127.0.0.1:{_os.environ.get('HA_MOCK_PORT', '8123')}"
 
 # 当服务端启用了 Bearer Token 鉴权时，在这里填入 token；
 # 留空表示不附带 Authorization 请求头，兼容当前仓库默认的无鉴权配置。

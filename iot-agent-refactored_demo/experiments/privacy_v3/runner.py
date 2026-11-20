@@ -63,6 +63,104 @@ def _is_rate_limited(output_tail: str) -> bool:
     return any(m in lowered for m in markers)
 
 
+def _start_mock(port: int):
+    """在指定端口预启动一个 mock 实例（幂等：已监听则跳过）。"""
+    import subprocess as _sp
+    import urllib.request as _rq
+    try:
+        with _rq.urlopen(f"http://127.0.0.1:{port}/api/", timeout=2) as r:
+            if r.status == 200:
+                return None  # 已在运行
+    except Exception:
+        pass
+    import os as _os
+    env = dict(_os.environ, HA_MOCK_PORT=str(port), PYTHONPATH="src")
+    log_f = open(f"/tmp/mock_{port}.log", "w", encoding="utf-8")
+    proc = _sp.Popen(
+        [sys.executable, "-m", "fake_homeassistant_v2"],
+        cwd=str(HERE.parents[2] / "homeassitant_demo"),
+        env=env, stdout=log_f, stderr=_sp.DEVNULL,
+        start_new_session=True)
+    import time as _t
+    for _ in range(20):  # 等就绪 ≤10s
+        _t.sleep(0.5)
+        try:
+            with _rq.urlopen(f"http://127.0.0.1:{port}/api/", timeout=2) as r:
+                if r.status == 200:
+                    return proc
+        except Exception:
+            continue
+    raise RuntimeError(f"mock 实例 {port} 端口启动超时")
+
+
+def run_parallel(pending: list[dict], out_dir: Path, n_workers: int) -> int:
+    """N 槽并行：每个工作槽独占一个 mock 端口，跑完归还；断点续跑同串行口径。"""
+    import os
+    import subprocess as _sp
+    import threading
+    import time as _t
+    from concurrent.futures import ThreadPoolExecutor
+
+    ports = [8123 + i for i in range(n_workers)]
+    mocks = []
+    for p in ports:
+        mp = _start_mock(p)
+        if mp is not None:
+            mocks.append(mp)
+    print(f"并行 {n_workers} 槽：mock 端口 {ports}（新起 {len(mocks)} 个实例）")
+    log.info(f"并行模式：{n_workers} 槽，端口 {ports}")
+
+    port_pool = threading.Semaphore(n_workers)
+    port_lock = threading.Lock()
+    port_avail = list(ports)
+    done_cnt = [0]
+    cnt_lock = threading.Lock()
+    t0 = _t.time()
+
+    def worker(unit):
+        with port_lock:
+            port = port_avail.pop()
+        try:
+            _t.sleep((port - 8123) * 5)  # 槽位错峰：避免多实例同时 init 触发服务端竞态
+            out = unit_path(out_dir, unit)
+            env = dict(os.environ, HA_MOCK_PORT=str(port))
+            cmd = [sys.executable, "-m", "experiments.privacy_v3.run_unit",
+                   "--config", unit["config"], "--task-id", unit["task_id"],
+                   "--dataset", str(HERE / "data" / "svrbench_dataset.json"),
+                   "--out", str(out)]
+            started = _t.time()
+            try:
+                proc = _sp.run(cmd, capture_output=True, text=True,
+                               timeout=UNIT_TIMEOUT_S, cwd=str(HERE.parents[1]), env=env)
+                verdict = None
+                if proc.returncode == 0:
+                    try:
+                        verdict = json.loads(out.read_text(encoding="utf-8")).get("tsr")
+                    except Exception:
+                        pass
+                msg = (f"[{unit['task_id']} {unit['config']} r{unit['repeat']}] "
+                       f"port={port} tsr={verdict} ({_t.time()-started:.0f}s)")
+            except _sp.TimeoutExpired:
+                out.with_suffix(".timeout").write_text("timeout", encoding="utf-8")
+                msg = f"[{unit['task_id']} {unit['config']}] port={port} TIMEOUT"
+            with cnt_lock:
+                done_cnt[0] += 1
+                k = done_cnt[0]
+            print(f"[{k}/{len(pending)}] {msg}")
+            log.info(f"[{k}/{len(pending)}] {msg}")
+        finally:
+            with port_lock:
+                port_avail.append(port)
+            port_pool.release()
+
+    with ThreadPoolExecutor(max_workers=n_workers) as pool:
+        pool.map(worker, pending)
+
+    print(f"\n并行完成：{len(pending)} 单元，总耗时 {(_t.time()-t0)/60:.1f} min")
+    log.info(f"并行完成：{len(pending)} 单元，总耗时 {(_t.time()-t0)/60:.1f} min")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
@@ -70,6 +168,8 @@ def main() -> int:
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--limit", type=int, default=0, help="只跑前 N 个单元（调试）")
     parser.add_argument("--out-dir", default="")
+    parser.add_argument("--parallel", type=int, default=1,
+                        help="并行度 N>1：预启动 N 个 mock 实例（8123..8123+N-1），N 槽并行跑单元")
     args = parser.parse_args()
 
     dataset = json.loads((HERE / "data" / "svrbench_dataset.json").read_text(encoding="utf-8"))
@@ -85,8 +185,11 @@ def main() -> int:
     print(f"矩阵 {len(units)} 单元（{args.split} × {configs} × r{args.repeats}），"
           f"已完成 {len(units) - len(pending)}，待跑 {len(pending)}")
     log.info(f"E1 启动：split={args.split} configs={configs} repeats={args.repeats} "
-             f"limit={args.limit} out_dir={out_dir}")
+             f"limit={args.limit} out_dir={out_dir} parallel={args.parallel}")
     log.info(f"矩阵 {len(units)} 单元，已完成 {len(units) - len(pending)}，待跑 {len(pending)}")
+
+    if args.parallel > 1:
+        return run_parallel(pending, out_dir, args.parallel)
 
     failures: list[str] = []
     t0 = time.time()
