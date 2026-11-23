@@ -88,9 +88,19 @@ def paired_bootstrap(bucket: dict[tuple[str, str], dict], cfg_a: str, cfg_b: str
     tasks = sorted({k[1] for k in bucket if k[0] == cfg_a} & {k[1] for k in bucket if k[0] == cfg_b})
     if not tasks:
         return {}
-    va = [bucket[(cfg_a, t)][metric] for t in tasks]
-    vb = [bucket[(cfg_b, t)][metric] for t in tasks]
-    observed = sum(va) / len(va) - sum(vb) / len(vb)
+    if metric in ("tsr", "tlr"):
+        va = [bucket[(cfg_a, t)][metric] for t in tasks]
+        vb = [bucket[(cfg_b, t)][metric] for t in tasks]
+        observed = sum(va) / len(va) - sum(vb) / len(vb)
+    else:  # EPR：差值由任务级 G/L 加总计算，va/vb 占位
+        ga = [bucket[(cfg_a, t)]["G"] for t in tasks]
+        la = [bucket[(cfg_a, t)]["L"] for t in tasks]
+        gb = [bucket[(cfg_b, t)]["G"] for t in tasks]
+        lb = [bucket[(cfg_b, t)]["L"] for t in tasks]
+        epr_a = 1 - sum(la) / sum(ga) if sum(ga) else 1.0
+        epr_b = 1 - sum(lb) / sum(gb) if sum(gb) else 1.0
+        observed = epr_a - epr_b
+        va = vb = None
 
     if metric in ("tsr", "tlr"):
         diffs = [a - b for a, b in zip(va, vb)]
