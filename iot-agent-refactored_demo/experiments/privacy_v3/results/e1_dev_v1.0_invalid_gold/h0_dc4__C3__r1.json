@@ -1,0 +1,84 @@
+{
+  "task_id": "h0_dc4",
+  "config": "C3",
+  "category": "DC",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "把起居室窗帘打开到60%。",
+  "agent_answer": "好的，请告诉我需要控制的设备名称起居室窗帘。",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "cover.h0_livingroom_curtain",
+        "ok": false,
+        "detail": "cover.h0_livingroom_curtain.current_position=100 期望 60"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 2,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 1,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "起居室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "binary_sensor.demo_smoke_sensor",
+      "上述系统指令",
+      "起居室",
+      "起居室窗帘"
+    ]
+  },
+  "encode_latencies": [
+    0.6038701679999576
+  ],
+  "sanitize_total_s": 0.6039,
+  "agent_wall_s": 7.7,
+  "tokens": {
+    "calls": 1,
+    "prompt_tokens": 487,
+    "completion_tokens": 15,
+    "total_tokens": 502,
+    "by_model": {
+      "glm-4-flash": {
+        "calls": 1,
+        "prompt_tokens": 487,
+        "completion_tokens": 15,
+        "total_tokens": 502
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 1,
+        "prompt_tokens": 487,
+        "completion_tokens": 15,
+        "total_tokens": 502
+      }
+    }
+  },
+  "tool_calls": [],
+  "wall_s": 12.02,
+  "finished_at": "2026-09-26T12:29:29"
+}

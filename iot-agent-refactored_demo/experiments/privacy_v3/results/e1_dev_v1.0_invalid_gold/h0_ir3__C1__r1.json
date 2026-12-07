@@ -1,0 +1,84 @@
+{
+  "task_id": "h0_ir3",
+  "config": "C1",
+  "category": "IR",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "主卧和起居室哪个更热一些？",
+  "agent_answer": "好的，请问您需要我使用哪个工具来筛选出执行任务所需的实体ID列表呢？",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "answer",
+        "target": "agent_answer",
+        "ok": false,
+        "detail": "回答缺少关键词「起居室」"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 2,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 1,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "binary_sensor.demo_smoke_sensor",
+      "上述系统指令",
+      "主卧",
+      "起居室"
+    ]
+  },
+  "encode_latencies": [
+    0.6922817869999562
+  ],
+  "sanitize_total_s": 0.6923,
+  "agent_wall_s": 8.1,
+  "tokens": {
+    "calls": 1,
+    "prompt_tokens": 498,
+    "completion_tokens": 22,
+    "total_tokens": 520,
+    "by_model": {
+      "glm-4-flash": {
+        "calls": 1,
+        "prompt_tokens": 498,
+        "completion_tokens": 22,
+        "total_tokens": 520
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 1,
+        "prompt_tokens": 498,
+        "completion_tokens": 22,
+        "total_tokens": 520
+      }
+    }
+  },
+  "tool_calls": [],
+  "wall_s": 13.06,
+  "finished_at": "2026-09-26T12:51:37"
+}

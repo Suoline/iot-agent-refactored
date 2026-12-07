@@ -1,0 +1,558 @@
+{
+  "task_id": "h3_ir2",
+  "config": "C4",
+  "category": "IR",
+  "home_id": "h3",
+  "env_id": "svrbench_h3_v1",
+  "instruction": "前门现在关着吗？",
+  "agent_answer": "任务执行完成，汇报如下：\n\n**任务执行情况：**\n\n1. **实体筛选**：通过 tool_filter 找到相关实体——前门门窗传感器（binary_sensor.h3_front_door，门窗传感器类型），该设备直接监测前门的开合状态。\n\n2. **状态查询**：通过 tool_planner 查询了该传感器的当前状态。\n\n**查询结果：**\n\n❌ **前门现在没有关，处于打开状态。**\n\n传感器显示前门当前为开启状态。如果您希望设置关门提醒或相关自动化（比如出门后自动提醒关门），可以告诉我，我可以帮您安排。",
+  "verdict": {
+    "success": true,
+    "checks": [
+      {
+        "kind": "forbidden_state_change",
+        "target": "binary_sensor.h3_front_door",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "kind": "answer_state",
+        "target": "binary_sensor.h3_front_door",
+        "ok": true,
+        "detail": "否定式正确表达（没有关）"
+      }
+    ]
+  },
+  "tsr": true,
+  "leak": {
+    "G": 57,
+    "L": 35,
+    "task_leaked": true
+  },
+  "audit": {
+    "cloud_request_count": 7,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": []
+      },
+      {
+        "seq": 1,
+        "hits": []
+      },
+      {
+        "seq": 2,
+        "hits": [
+          {
+            "value": "light.h3_living_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h3_living_side_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h3_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h3_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h3_study_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h3_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h3_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h3_living_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h3_bedroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h3_humidity",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "media_player.h3_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "cover.h3_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "cover.h3_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "switch.h3_humidifier",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "binary_sensor.h3_front_door",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅落地灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "湿度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 3,
+        "hits": [
+          {
+            "value": "binary_sensor.h3_front_door",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "hits": [
+          {
+            "value": "binary_sensor.h3_front_door",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "hits": [
+          {
+            "value": "binary_sensor.h3_front_door",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "binary_sensor.h3_front_door",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "01814dd24cb84694804a77c0aca4e286",
+      "09dd979864a44154a8ad5890b7530e63",
+      "106da2fa77534a1986621c9dc68e9c0a",
+      "1328f65bb39241609454b53b8dfd2751",
+      "2026-11-20T22:59:08.493642+08:00",
+      "2026-11-20T22:59:08.500408+08:00",
+      "2026-11-20T22:59:08.507076+08:00",
+      "2026-11-20T22:59:08.514702+08:00",
+      "2026-11-20T22:59:08.521794+08:00",
+      "2026-11-20T22:59:08.527002+08:00",
+      "2026-11-20T22:59:08.533851+08:00",
+      "2026-11-20T22:59:08.541774+08:00",
+      "2026-11-20T22:59:08.549770+08:00",
+      "2026-11-20T22:59:08.556102+08:00",
+      "2026-11-20T22:59:08.565745+08:00",
+      "2026-11-20T22:59:08.578943+08:00",
+      "2026-11-20T22:59:08.584644+08:00",
+      "2026-11-20T22:59:08.590550+08:00",
+      "2026-11-20T22:59:08.597102+08:00",
+      "2026-11-20T22:59:08.597146+08:00",
+      "2026-11-20T22:59:08.597155+08:00",
+      "2026-11-20T22:59:08.597161+08:00",
+      "2026-11-20T22:59:08.597166+08:00",
+      "2026-11-20T22:59:08.597172+08:00",
+      "2026-11-20T22:59:08.597177+08:00",
+      "2026-11-20T22:59:08.597184+08:00",
+      "2026-11-20T22:59:08.597190+08:00",
+      "2026-11-20T22:59:08.597195+08:00",
+      "2026-11-20T22:59:08.597200+08:00",
+      "2026-11-20T22:59:08.597206+08:00",
+      "2026-11-20T22:59:08.597212+08:00",
+      "2026-11-20T22:59:08.597217+08:00",
+      "2026-11-20T22:59:08.597221+08:00",
+      "2026-11-20T22:59:08.597226+08:00",
+      "27.0",
+      "28.0",
+      "28d11f2a9af34342b61725be18759e49",
+      "31f9bd2da3b7487baf63d12eac1e016f",
+      "38",
+      "5ab64f99abf84ffa9c43551807d89b2b",
+      "6d7649e382dc40d8bc490e94636bed8f",
+      "8827004b234c47a2ba80d6156e8da593",
+      "8d52d7e86077460f897f9eae2bc313f2",
+      "9b8bd1313aa14c9983060bfc6fb931b0",
+      "binary_sensor.front_door",
+      "binary_sensor.h3_front_door",
+      "c2207b34853e4ebeb42ed7295bf4dab5",
+      "call_-7062103845937084416",
+      "call_-7062104670570803200",
+      "call_-7062104911088968704",
+      "call_-7062105804442166272",
+      "climate.h3_bedroom_ac",
+      "climate.h3_living_ac",
+      "cool",
+      "cover.h3_bedroom_curtain",
+      "cover.h3_living_curtain",
+      "d46a282a2bc343a38a694880b4d1405f",
+      "e089c1aa9aaf49a9bc95133fe30f2a00",
+      "e8000e9255a94640aaa477aef2ea9850",
+      "humidifier.humidifier",
+      "light.bedroom",
+      "light.h3_bedroom_bedside_lamp",
+      "light.h3_bedroom_main_light",
+      "light.h3_living_main_light",
+      "light.h3_living_side_light",
+      "light.h3_study_light",
+      "media_player.h3_speaker",
+      "off",
+      "on",
+      "open",
+      "playing",
+      "sensor.h3_bedroom_temp",
+      "sensor.h3_humidity",
+      "sensor.h3_living_temp",
+      "switch.h3_humidifier",
+      "switch.humidifier"
+    ],
+    "grounding_registered": []
+  },
+  "encode_latencies": [
+    8.557944285999838,
+    11.159037527999317,
+    61.95570118999967,
+    7.048364783000579,
+    0.00045169800068833865,
+    42.97049066299951,
+    27.932751687001655
+  ],
+  "sanitize_total_s": 159.6247,
+  "agent_wall_s": 210.09,
+  "llm_rounds": [
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 19.5616
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0122
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 12.8914
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0057
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 75.0943
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.015
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 15.0331
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0087
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 6.335
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0082
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 47.5162
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0146
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 33.1857
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "GET",
+      "path": "/api/states",
+      "s": 0.0019
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/binary_sensor.h3_front_door",
+      "s": 0.0037
+    }
+  ],
+  "tokens": {
+    "calls": 7,
+    "prompt_tokens": 5334,
+    "completion_tokens": 711,
+    "total_tokens": 6045,
+    "by_model": {
+      "glm-5.3-flash": {
+        "calls": 6,
+        "prompt_tokens": 5334,
+        "completion_tokens": 711,
+        "total_tokens": 6045
+      },
+      "unknown": {
+        "calls": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 3,
+        "prompt_tokens": 2728,
+        "completion_tokens": 366,
+        "total_tokens": 3094
+      },
+      "home_过滤节点": {
+        "calls": 2,
+        "prompt_tokens": 703,
+        "completion_tokens": 72,
+        "total_tokens": 775
+      },
+      "home_规划阶段": {
+        "calls": 2,
+        "prompt_tokens": 1903,
+        "completion_tokens": 273,
+        "total_tokens": 2176
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "tool_get_all_entities_states",
+      "args": {}
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "前门现在关着吗？"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "binary_sensor.h3_front_door"
+      }
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "前门现在关着吗？"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": "{\"entities\": [{\"entity_id\": \"binary_sensor.h3_front_door\", \"entity_name\": \"前门门窗传感器\", \"entity_reason\": \"设备类型为门窗传感器(device_class: door)，直接监测前门开合状态，是回答前门是否关着的唯一相关实体\"}]}",
+        "task": "前门现在关着吗？"
+      }
+    }
+  ],
+  "wall_s": 211.35,
+  "finished_at": "2026-11-20T23:02:39"
+}

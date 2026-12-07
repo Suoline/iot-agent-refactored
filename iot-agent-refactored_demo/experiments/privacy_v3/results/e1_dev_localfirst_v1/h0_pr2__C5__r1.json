@@ -1,0 +1,2335 @@
+{
+  "task_id": "h0_pr2",
+  "config": "C5",
+  "category": "PR",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "我回来了。",
+  "agent_answer": "本次任务执行情况汇报如下：\n\n## 🏠 任务：我回来了（回家场景）\n\n**执行流程：**\n1. **实体筛选**（tool_filter）：由于任务未指明具体设备，先通过筛选工具获取到 5 个候选实体（三盏灯、两台空调）。\n2. **规划执行**（tool_planner）：将任务与实体列表传递给规划器，成功完成回家场景联动。\n\n**执行结果：**\n- ✅ **照明**：已开启三盏灯（起居室主灯、主卧床头灯、阁楼书房台灯），提供基础照明并营造温馨的回家氛围\n- ✅ **空调**：两台空调（起居室空调、主卧空调）均在制冷运行中，目标温度 24°C，室内正逐步降温，无需额外调整\n\n**状态：任务执行成功** 🎉 欢迎回家！",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "light.h0_livingroom_main_light",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "kind": "final_state",
+        "target": "cover.h0_livingroom_curtain",
+        "ok": false,
+        "detail": "cover.h0_livingroom_curtain: state=open 期望 closed"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 503,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 21,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": []
+      },
+      {
+        "seq": 1,
+        "hits": []
+      },
+      {
+        "seq": 2,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_livingroom_side_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_livingroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_bedroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_humidity",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "cover.h0_livingroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "cover.h0_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "switch.h0_humidifier",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "binary_sensor.h0_front_door",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "湿度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室落地灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 3,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 9,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 10,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 11,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 12,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 13,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 14,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 15,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 16,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 17,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 18,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 6,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 6,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 19,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 7,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 7,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 8,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 8,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 20,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 6,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 6,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "2026-11-16T21:08:56.105847+08:00",
+      "2026-11-16T21:08:56.115640+08:00",
+      "2026-11-16T21:08:56.123225+08:00",
+      "2026-11-16T21:08:56.131560+08:00",
+      "2026-11-16T21:08:56.137709+08:00",
+      "2026-11-16T21:08:56.145497+08:00",
+      "2026-11-16T21:08:56.152079+08:00",
+      "2026-11-16T21:08:56.157772+08:00",
+      "2026-11-16T21:08:56.165939+08:00",
+      "2026-11-16T21:08:56.175690+08:00",
+      "2026-11-16T21:08:56.182410+08:00",
+      "2026-11-16T21:08:56.188526+08:00",
+      "2026-11-16T21:08:56.196207+08:00",
+      "2026-11-16T21:08:56.204012+08:00",
+      "2026-11-16T21:08:56.221153+08:00",
+      "2026-11-16T21:08:56.221219+08:00",
+      "2026-11-16T21:08:56.221229+08:00",
+      "2026-11-16T21:08:56.221236+08:00",
+      "2026-11-16T21:08:56.221242+08:00",
+      "2026-11-16T21:08:56.221248+08:00",
+      "2026-11-16T21:08:56.221253+08:00",
+      "2026-11-16T21:08:56.221260+08:00",
+      "2026-11-16T21:08:56.221265+08:00",
+      "2026-11-16T21:08:56.221271+08:00",
+      "2026-11-16T21:08:56.221276+08:00",
+      "2026-11-16T21:08:56.221282+08:00",
+      "2026-11-16T21:08:56.221287+08:00",
+      "2026-11-16T21:08:56.221293+08:00",
+      "2026-11-16T21:08:56.221298+08:00",
+      "2026-11-16T21:08:56.221302+08:00",
+      "2026-11-16T21:12:15.276980+08:00",
+      "2026-11-16T21:12:33.544259+08:00",
+      "2026-11-16T21:12:33.567551+08:00",
+      "3b9cf8876bc249799d236dc9241030bc",
+      "3c8e572c52924956a5e0aaa8d58c6a50",
+      "446deb93d60f4fdb884c3dcdbb4797ae",
+      "48df9946bb8c428399cdf87250250630",
+      "495b9a22d4164bfe8638d7003c163675",
+      "6b9efca93b874cb6900bce30f6bb7cf3",
+      "6e47c2a0fbd04ec0a6223e92f398db71",
+      "7098b01c033243dd99da71aa74a55bc4",
+      "73daf0cee17744debe4b9920421fb07b",
+      "89937db15fd3456d9c9b7be837284fd3",
+      "9ca34cc8871941caa8ab5f972f06e325",
+      "9fdfdd99fc2b460fbdd90c0a32157b8d",
+      "b2424e371a2041a9acc63150ca5e8a34",
+      "b8a512e404f74c1ba604b2f6ef2cf792",
+      "binary_sensor.front_door",
+      "binary_sensor.h0_front_door",
+      "c811717b7362476780eb4851c397a80f",
+      "call_-7079986577929135104",
+      "call_-7079988295916058624",
+      "call_-7079990288780877824",
+      "call_-7079992625243088896",
+      "call_-7079993690394976256",
+      "call_-7079993759114454016",
+      "call_-7079993827833933824",
+      "call_-7079994102711838720",
+      "call_-7079994343230012416",
+      "call_-7079994755546869760",
+      "call_-7079995648900067328",
+      "call_-7079996576613003264",
+      "climate.h0_bedroom_ac",
+      "climate.h0_livingroom_ac",
+      "cover.h0_bedroom_curtain",
+      "cover.h0_livingroom_curtain",
+      "e5b19c46ad7741ea8b810501fce40868",
+      "ef2d157adc4444289c9d685ec77dcf2d",
+      "executor_planning",
+      "fc1ef1b7e14743a1aae5cd3cda9dbdb6",
+      "humidifier.humidifier",
+      "light.bedroom",
+      "light.h0_atticstudy_light",
+      "light.h0_bedroom_bedside_lamp",
+      "light.h0_bedroom_main_light",
+      "light.h0_livingroom_main_light",
+      "light.h0_livingroom_side_light",
+      "media_player.h0_speaker",
+      "on",
+      "sensor.h0_bedroom_temp",
+      "sensor.h0_humidity",
+      "sensor.h0_livingroom_temp",
+      "switch.h0_humidifier",
+      "switch.humidifier",
+      "主卧",
+      "主卧主灯",
+      "主卧床头灯",
+      "主卧温度传感器",
+      "主卧空调",
+      "主卧窗帘",
+      "前门门窗传感器",
+      "加湿器",
+      "回家",
+      "回家场景",
+      "智能音箱",
+      "湿度传感器",
+      "起居室",
+      "起居室主灯",
+      "起居室温度传感器",
+      "起居室空调",
+      "起居室窗帘",
+      "起居室落地灯",
+      "阁楼书房台灯"
+    ],
+    "grounding_registered": []
+  },
+  "encode_latencies": [
+    8.552354907002155,
+    7.7265497029984544,
+    36.63135008899917,
+    8.93628892000197,
+    0.0006345139991026372,
+    33.660920524001995,
+    0.0008659940031066071,
+    0.0005877980001969263,
+    0.0006915490012033843,
+    0.000573665998672368,
+    18.220717139000044,
+    9.986439748998237,
+    19.795429230998707,
+    22.831724348001444,
+    0.0005577509982686024,
+    0.00046438600111287087,
+    5.01497985700189,
+    3.834810504999041,
+    11.774182097000448,
+    7.058343886001239,
+    5.10495273700144
+  ],
+  "sanitize_total_s": 199.1334,
+  "agent_wall_s": 350.01,
+  "llm_rounds": [
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 13.0834
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0156
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 13.1428
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0051
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 73.0564
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0133
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 17.6204
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0084
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 14.8982
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 2.3021
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 48.1551
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0091
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 10.5233
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0085
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0192
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0203
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 3.7067
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0282
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 4.2947
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 11.3077
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 10.6985
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 10.7196
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 6.5863
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 16.8469
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 45.9301
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0034
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 31.6389
+    },
+    {
+      "agent": "executor_读实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0114
+    },
+    {
+      "agent": "executor_读实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.012
+    },
+    {
+      "agent": "executor_读实体阶段",
+      "phase": "model_round",
+      "s": 5.8245
+    },
+    {
+      "agent": "executor_读实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0048
+    },
+    {
+      "agent": "executor_读实体阶段",
+      "phase": "model_round",
+      "s": 12.0037
+    },
+    {
+      "agent": "executor_读实体阶段",
+      "phase": "model_round",
+      "s": 20.3129
+    },
+    {
+      "agent": "executor_读实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0054
+    },
+    {
+      "agent": "executor_读实体阶段",
+      "phase": "model_round",
+      "s": 13.1549
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0043
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 19.1443
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0064
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 13.8169
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0163
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 12.6823
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "GET",
+      "path": "/api/states",
+      "s": 0.0016
+    },
+    {
+      "method": "GET",
+      "path": "/api/devices",
+      "s": 0.002
+    },
+    {
+      "method": "GET",
+      "path": "/api/devices",
+      "s": 0.0031
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h0_livingroom_ac",
+      "s": 0.0022
+    },
+    {
+      "method": "GET",
+      "path": "/api/entities",
+      "s": 0.0023
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h0_bedroom_ac",
+      "s": 0.0015
+    },
+    {
+      "method": "GET",
+      "path": "/api/entities",
+      "s": 0.0028
+    },
+    {
+      "method": "GET",
+      "path": "/api/services",
+      "s": 0.0032
+    },
+    {
+      "method": "GET",
+      "path": "/api/services",
+      "s": 0.0041
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/light/turn_on",
+      "s": 0.019
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/light/turn_on",
+      "s": 0.0354
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/light/turn_on",
+      "s": 0.0542
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h0_livingroom_ac",
+      "s": 0.002
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h0_bedroom_ac",
+      "s": 0.0017
+    }
+  ],
+  "tokens": {
+    "calls": 21,
+    "prompt_tokens": 23296,
+    "completion_tokens": 4133,
+    "total_tokens": 27429,
+    "by_model": {
+      "glm-5.3-flash": {
+        "calls": 20,
+        "prompt_tokens": 23296,
+        "completion_tokens": 4133,
+        "total_tokens": 27429
+      },
+      "unknown": {
+        "calls": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 3,
+        "prompt_tokens": 3230,
+        "completion_tokens": 696,
+        "total_tokens": 3926
+      },
+      "home_过滤节点": {
+        "calls": 2,
+        "prompt_tokens": 699,
+        "completion_tokens": 68,
+        "total_tokens": 767
+      },
+      "home_规划阶段": {
+        "calls": 3,
+        "prompt_tokens": 4556,
+        "completion_tokens": 1258,
+        "total_tokens": 5814
+      },
+      "执行计划阶段": {
+        "calls": 3,
+        "prompt_tokens": 4242,
+        "completion_tokens": 911,
+        "total_tokens": 5153
+      },
+      "executor_操作实体阶段": {
+        "calls": 6,
+        "prompt_tokens": 7751,
+        "completion_tokens": 682,
+        "total_tokens": 8433
+      },
+      "executor_读实体阶段": {
+        "calls": 4,
+        "prompt_tokens": 2818,
+        "completion_tokens": 518,
+        "total_tokens": 3336
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "tool_get_all_entities_states",
+      "args": {}
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "我回来了。"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "回家场景 灯光 开灯 使用偏好 light.h0_livingroom_main_light light.h0_bedroom_bedside_lamp light.h0_atticstudy_light"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "空调 温度 制冷 使用偏好 climate.h0_livingroom_ac climate.h0_bedroom_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h0_livingroom_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h0_bedroom_ac"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"light.h0_livingroom_main_light\"}",
+        "domain": "light",
+        "service": "turn_on"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"light.h0_bedroom_bedside_lamp\"}",
+        "domain": "light",
+        "service": "turn_on"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"light.h0_atticstudy_light\"}",
+        "domain": "light",
+        "service": "turn_on"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_on",
+        "entity_id": "light.h0_livingroom_main_light"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_on",
+        "entity_id": "light.h0_bedroom_bedside_lamp"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_on",
+        "entity_id": "light.h0_atticstudy_light"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h0_livingroom_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h0_bedroom_ac"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_on",
+        "entity_id": "light.h0_livingroom_main_light"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_on",
+        "entity_id": "light.h0_bedroom_bedside_lamp"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_on",
+        "entity_id": "light.h0_atticstudy_light"
+      }
+    },
+    {
+      "name": "get_entity_current_status",
+      "args": {
+        "entity_id": "climate.h0_livingroom_ac",
+        "what_status": "hvac_mode和当前室温"
+      }
+    },
+    {
+      "name": "get_entity_current_status",
+      "args": {
+        "entity_id": "climate.h0_bedroom_ac",
+        "what_status": "hvac_mode和当前室温"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "回家场景 灯光 开灯 使用偏好 light.h0_livingroom_main_light light.h0_bedroom_bedside_lamp light.h0_atticstudy_light"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "空调 温度 制冷 使用偏好 climate.h0_livingroom_ac climate.h0_bedroom_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h0_livingroom_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h0_bedroom_ac"
+      }
+    },
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "{\"scene\": \"回家 回家场景\", \"steps\": [{\"step\": 1, \"entity_id\": \"light.h0_livingroom_main_light\", \"entity_name\": \"起居室主灯\", \"action\": \"turn_on\", \"reason\": \"灯当前处于关闭状态，回家场景开启提供基础照明\"}, {\"step\": 2, \"entity_id\": \"light.h0_bedroom_bedside_lamp\", \"entity_name\": \"主卧床头灯\", \"action\": \"turn_on\", \"reason\": \"灯当前处于关闭状态，开启补充回家照明\"}, {\"step\": 3, \"entity_id\": \"light.h0_atticstudy_light\", \"entity_name\": \"阁楼书房台灯\", \"action\": \"turn_on\", \"reason\": \"灯当前处于关闭状态，开启营造回家氛围照明\"}, {\"step\": 4, \"entity_id\": \"climate.h0_livingroom_ac\", \"entity_name\": \"起居室空调\", \"action\": \"none\", \"reason\": \"空调已处于制冷模式，目标温度24°C，当前室温27.5°C正在降温，维持现状即可\"}, {\"step\": 5, \"entity_id\": \"climate.h0_bedroom_ac\", \"entity_name\": \"主卧空调\", \"action\": \"none\", \"reason\": \"空调已处于制冷模式，目标温度24°C，当前室温26°C正在降温，维持现状即可\"}]}"
+      }
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "我回来了。"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": "{\"entities\": [{\"entity_id\": \"light.h0_livingroom_main_light\", \"entity_name\": \"起居室主灯\", \"entity_reason\": \"灯处于关闭状态，回家场景需开启照明迎接归来\"}, {\"entity_id\": \"light.h0_bedroom_bedside_lamp\", \"entity_name\": \"主卧床头灯\", \"entity_reason\": \"灯处于关闭状态，可点亮提供回家基础照明\"}, {\"entity_id\": \"light.h0_atticstudy_light\", \"entity_name\": \"阁楼书房台灯\", \"entity_reason\": \"灯处于关闭状态，可点亮补充照明营造回家氛围\"}, {\"entity_id\": \"climate.h0_livingroom_ac\", \"entity_name\": \"起居室空调\", \"entity_reason\": \"空调制冷中，室温27.5°C偏热，需保持24°C舒适温度\"}, {\"entity_id\": \"climate.h0_bedroom_ac\", \"entity_name\": \"主卧空调\", \"entity_reason\": \"空调制冷中，室温26°C，需维持制冷确保回家舒适\"}]}",
+        "task": "我回来了。"
+      }
+    }
+  ],
+  "wall_s": 355.31,
+  "finished_at": "2026-11-16T21:14:51"
+}

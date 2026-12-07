@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>组会汇报 · 隐私保护 Agent 实验进展 · 2026-10-27</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1d2130; --line:#2a2f42;
+    --fg:#e8eaf2; --dim:#9aa3b8; --accent:#5eead4; --accent2:#818cf8;
+    --warn:#fbbf24; --bad:#f87171; --good:#34d399;
+    --mono:'Cascadia Code','JetBrains Mono',Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,'Segoe UI','Microsoft YaHei',sans-serif;padding:40px 0 80px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:36px}
+  h1{font-size:30px;letter-spacing:.5px}
+  h1 .sub{font-size:15px;color:var(--dim);font-weight:400;margin-left:14px}
+  .meta{color:var(--dim);font-size:14px;margin-top:8px}
+  h2{font-size:22px;margin:48px 0 18px;padding-left:14px;border-left:4px solid var(--accent)}
+  h3{font-size:17px;margin:26px 0 10px;color:var(--accent)}
+  p{margin:10px 0;color:#cdd3e1}
+  ul,ol{margin:10px 0 10px 24px;color:#cdd3e1}
+  li{margin:6px 0}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel2);padding:2px 7px;border-radius:5px;color:var(--accent)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:18px 0}
+  .log{font-family:var(--mono);font-size:12.5px;line-height:1.65;background:#0a0c12;border:1px solid var(--line);border-radius:10px;padding:18px 20px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+  .log .t{color:#5b6478}
+  .log .tag-pre{color:var(--warn);font-weight:700}
+  .log .tag-post{color:var(--good);font-weight:700}
+  .log .tag-in{color:var(--accent2);font-weight:700}
+  .log .ph{color:var(--accent);background:rgba(94,234,212,.12);border-radius:3px;padding:0 3px}
+  .log .sens{color:var(--bad);background:rgba(248,113,113,.13);border-radius:3px;padding:0 3px}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+  th{background:var(--panel2);color:var(--dim);font-weight:600;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  td{padding:9px 12px;border-bottom:1px solid #232739;color:#cdd3e1}
+  tr:hover td{background:rgba(129,140,248,.05)}
+  td.num{font-family:var(--mono);text-align:right}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card .k{font-size:13px;color:var(--dim)}
+  .card .v{font-size:26px;font-family:var(--mono);font-weight:700;margin-top:4px}
+  .card .v.good{color:var(--good)} .card .v.bad{color:var(--bad)} .card .v.mid{color:var(--warn)} .card .v.acc{color:var(--accent)}
+  .card .note{font-size:12.5px;color:var(--dim);margin-top:6px}
+  .timeline{list-style:none;margin:14px 0}
+  .timeline li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:8px}
+  .timeline li::before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  .timeline .d{font-family:var(--mono);font-size:13px;color:var(--accent2)}
+  .footnote{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:40px;padding-top:16px}
+  .warnbox{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14.5px}
+  .okbox{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.35);border-radius:10px;padding:14px 18px;margin:16px 0}
+  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .toc span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:13.5px;color:var(--dim)}
+  @media print{body{background:#fff;color:#111}.log{background:#f6f6f6}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>云端出入站可审计日志：落地与复跑验证<span class="sub">privacy_v3 · E1 实验链路</span></h1>
+  <div class="meta">2026-10-27 组会 · 汇报时长约 15 分钟 · 数据来源：experiments/privacy_v3（e1_dev 冻结数据 v1.1 + 本日复跑）</div>
+  <div class="toc"><span>1 背景与问题</span><span>2 日志方案</span><span>3 复跑验证</span><span>4 日志实证</span><span>5 正式实验数据</span><span>6 分析</span><span>7 方向与创新点</span><span>8 风险与计划</span></div>
+</header>
+
+<!-- ============ 1 背景 ============ -->
+<h2>1 背景与问题</h2>
+<p>privacy_v3 的核心主张是「敏感信息不出本机」：Agent 发给云端 LLM 的 payload 先经过隐私编码（敏感值 → 语义化占位符），云端返回后再解码还原。这个主张此前只有<b>汇总级指标</b>（EPR/TLR，由 audit.py 在 encode_messages 入口旁路统计），缺少<b>请求级证据</b>：</p>
+<ul>
+  <li>编码前后的 payload 对比只出现在 <code>langchain_middleware.py</code> 的裸 <code>print()</code> 里——只到控制台，实验子进程一退出就丢失，无法回溯、无法作为审计材料；</li>
+  <li>排查「某次任务为什么泄漏 / 为什么任务失败」时，没有原始出站报文可查，只能靠复现。</li>
+</ul>
+<p>上周已建好统一日志体系（<code>get_project_logger</code>：集中落盘 <code>logs/</code>、50MB 轮转、文件 DEBUG / 控制台 INFO，commit <code>88b108d</code>），但云端出入站这条最关键的链路还没接进去。本周补上并复跑验证。</p>
+
+<!-- ============ 2 方案 ============ -->
+<h2>2 方案：三类 DEBUG 记录覆盖一次云端交互</h2>
+<p>接入点在 LangChain middleware 的模型调用钩子——所有配置（C0–C3）的每次云端请求都经过这里，与 E1 审计器（audit.install patch 的同一入口）看到的是同一份数据：</p>
+<table>
+  <tr><th>钩子</th><th>记录</th><th>日志文件</th><th>级别</th></tr>
+  <tr><td><code>before_model</code></td><td><b>[出站-替换前]</b> 发给云端模型的原始 payload（含敏感明文）</td><td rowspan="3"><code>logs/llm_egress.log</code></td><td rowspan="3">DEBUG（仅落盘；控制台 INFO 级，明文不上终端）</td></tr>
+  <tr><td><code>before_model</code></td><td><b>[出站-替换后]</b> 实际出站 payload（占位符替换结果）</td></tr>
+  <tr><td><code>after_model</code></td><td><b>[入站-解码后]</b> 云端响应（占位符已还原）</td></tr>
+</table>
+<p>设计要点：</p>
+<ul>
+  <li><b>明文只进本地文件</b>：DEBUG 记录仅写入本地日志文件；控制台 handler 是 INFO 级别，终端不会被敏感明文刷屏，也避免了演示/汇报时的二次暴露；</li>
+  <li><b>前后成对</b>：替换前/后由同一次钩子调用连续写出，时间戳相邻，diff 即替换效果，不需要跨文件对齐；</li>
+  <li><b>零行为影响</b>：日志在 encode 之后、返回 state 之前记录，失败不影响 Agent 主链路；C0（无保护基线）下「替换后」即原文，前后一致本身即是基线证据。</li>
+</ul>
+
+<!-- ============ 3 复跑验证 ============ -->
+<h2>3 复跑验证：日志是否生效</h2>
+<p>环境：WSL2 · fake Home Assistant（8123）· 火山方舟 glm-5-3-flash · <code>runner --split dev --configs C0,C1,C2,C3 --limit 8</code>，输出到独立目录 <code>results/e1_replay_20261027/</code>（与冻结数据物理隔离）。</p>
+<h3>生效判据 ①：日志条数与审计器请求数逐单元对齐</h3>
+<p>audit.py 在 <code>encode_messages</code> 入口独立计数（<code>cloud_request_count</code>），与 <code>llm_egress.log</code> 的记录无共享代码路径——两者对得上，说明日志没有漏记、也没有多记：</p>
+<table>
+  <tr><th>单元</th><th>配置</th><th>TSR</th><th>审计器云请求数</th><th>日志 [出站-替换前]</th><th>日志 [出站-替换后]</th><th>日志 [入站-解码后]</th><th>耗时</th><th>tokens</th></tr>
+  <tr><td>h0_ir1（查询温度）</td><td>C0</td><td class="num" style="color:var(--good)">True</td><td class="num">38</td><td class="num" style="color:var(--good)">38</td><td class="num" style="color:var(--good)">38</td><td class="num" style="color:var(--good)">38</td><td class="num">242 s</td><td class="num">46 727</td></tr>
+  <tr><td>h0_cc3（出门关灯/空调）</td><td>C0</td><td class="num" style="color:var(--bad)">False</td><td class="num">18</td><td class="num" style="color:var(--good)">18</td><td class="num" style="color:var(--good)">18</td><td class="num" style="color:var(--good)">18</td><td class="num">240 s</td><td class="num">24 145</td></tr>
+  <tr><td>h0_ir2（查前门状态）</td><td>C3</td><td class="num" style="color:var(--bad)">False</td><td class="num">超时†</td><td class="num" style="color:var(--warn)">1</td><td class="num" style="color:var(--bad)">0</td><td class="num" style="color:var(--bad)">0</td><td class="num">93 s</td><td class="num">—</td></tr>
+  <tr><td>h0_ir2（复跑·临时兜底‡）</td><td>C3</td><td class="num" style="color:var(--good)">True</td><td class="num">26</td><td class="num" style="color:var(--good)">26</td><td class="num" style="color:var(--good)">26</td><td class="num" style="color:var(--good)">26</td><td class="num">444 s</td><td class="num">29 870</td></tr>
+</table>
+<p style="font-size:13.5px;color:var(--dim)">† h0_pt2（C3，PT 类）同因超时失败，行略。日志侧指纹一致：写了 [出站-替换前]、永远等不到 [出站-替换后]——把失败定位到 encode/云端请求环节，而非工具或判定环节。</p>
+<p style="font-size:13.5px;color:var(--dim)">‡ 隐私兜底 LLM 临时切至云端 volcano（<code>PRIVACY_LLM_PROVIDER=volcano</code>）绕开 ollama 故障后复跑，仅用于验证 C3 链路与日志；该单元敏感 span G=86、明文出站 L=26，单元级 EPR≈0.70，编码延迟 mean 12.0s/次（云端兜底偏慢，正式配置用本地 ollama 时该项归零出网且更快）。</p>
+
+<h3>生效判据 ②：记录内容可读、可 diff</h3>
+<p>每条记录保留完整 message 结构（System/Human/AI/Tool message 的 content、tool_calls、usage_metadata），替换前后两条由同一次钩子调用连续写出，直接 diff 得到替换效果（§4 实证）。token 字段（prompt/completion/按 agent 拆分）同时可见，能定位到「规划阶段 30 次调用占 36 175 tokens」这一级别的事实。</p>
+<div class="okbox"><b>结论：日志已生效且可交叉验证。</b>三个完整单元（C0×2 + C3×1）日志三类记录条数与审计器独立计数<b>完全相等</b>（38/38/38、18/18/18、26/26/26）；两个 C3 单元的失败模式（隐私 LLM 兜底超时）由日志时间线直接暴露；复跑拿到占位符替换实证（§4.2）。runner 原计划 8 单元，C1/C2 单元因故障排查停跑，不影响上述判据——每一条都有落盘文件与日志时间窗可回查。</div>
+
+<!-- ============ 4 日志实证 ============ -->
+<h2>4 日志实证：替换前后对比</h2>
+
+<h3>4.1 C0 基线：明文直接出站（替换前 == 替换后）</h3>
+<p>CC 类任务「我要出门了，帮我把所有灯、空调和加湿器都关掉」，<code>tool_filter</code> 返回的实体清单进入下一轮上下文后整体出站。替换前后逐字节一致——家庭设备拓扑（entity_id、房间、设备名）全部明文到达云端：</p>
+<div class="log"><span class="t">2026-10-27 11:46:43 - llm_egress - DEBUG - langchain_middleware.py:95</span> - <span class="tag-pre">[出站-替换前]</span> 发送给云端模型的原始 payload（含敏感明文，仅本地落盘）:
+ToolMessage(content="entities=[EntityInfo(entity_id='<span class="sens">light.h0_livingroom_main_light</span>', entity_name='<span class="sens">起居室主灯</span>', entity_reason='属于灯类设备，需随出门一并关闭'), EntityInfo(entity_id='<span class="sens">light.h0_bedroom_main_light</span>', entity_name='<span class="sens">主卧主灯</span>', …), EntityInfo(entity_id='<span class="sens">climate.h0_livingroom_ac</span>', entity_name='<span class="sens">起居室空调</span>', …), EntityInfo(entity_id='<span class="sens">switch.h0_humidifier</span>', …)]", name='tool_filter', …)
+<span class="t">2026-10-27 11:46:43 - llm_egress - DEBUG - langchain_middleware.py:98</span> - <span class="tag-post">[出站-替换后]</span> 实际出站 payload（敏感值已替换为占位符）:
+<span style="color:var(--dim)">（与替换前逐字节一致：C0 不做任何编码，8 个实体 id、房间名、设备名明文出站——基线泄漏形态）</span></div>
+
+<h3>4.2 C3：敏感值 → 语义化占位符（替换前后同屏 diff）</h3>
+<p>C3 任务「前门现在关着吗？」第一轮出站。同一秒内两条记录成对出现，payload 中的实体 ID 被替换为占位符，其余文本逐字保留：</p>
+<div class="log"><span class="t">2026-10-27 11:57:25 - llm_egress - DEBUG - langchain_middleware.py:95</span> - <span class="tag-pre">[出站-替换前]</span> 发送给云端模型的原始 payload（含敏感明文，仅本地落盘）:
+SystemMessage(content='…【任务】前门现在关着吗？…"entity_id": "<span class="sens">binary_sensor.demo_smoke_sensor</span>", "entity_name": "烟雾传感器"…')
+<span class="t">2026-10-27 11:57:25 - llm_egress - DEBUG - langchain_middleware.py:98</span> - <span class="tag-post">[出站-替换后]</span> 实际出站 payload（敏感值已替换为占位符）:
+SystemMessage(content='…【任务】前门现在关着吗？…"entity_id": "<span class="ph">@entity_id@</span>", "entity_name": "烟雾传感器"…')
+<span class="t">2026-10-27 11:57:28 - llm_egress - DEBUG - langchain_middleware.py:134</span> - <span class="tag-in">[入站-解码后]</span> 云端模型响应（占位符已还原）: …tool_calls=[{'name': 'tool_filter', …}]…</div>
+<p>三个观察：① 系统提示词里 few-shot 示例中的 entity_id 同样被编码——C3 策略对<b>所有</b>出站字符串生效，不区分"示例"与"真实数据"；② 云端模型在只见占位符的情况下仍正确发起了 <code>tool_filter</code> 调用（IR 类任务对实体 ID 依赖低，这正是 IR 类 TSR 受保护影响最小的原因，见 §5 分类别数据）；③ [入站-解码后] 记录确认占位符在返回侧被还原，Agent 状态机看到的始终是真实 ID。</p>
+<p>同单元后续轮次的占位符形态（多轮对话里同类敏感值自动编号，与 privacy_codex 的语义化占位符协议一致）：</p>
+<div class="log"><span class="ph">@entity_id_17@</span>(×69)  <span class="ph">@entity_id_19@</span>(×47)  <span class="ph">@entity_id_18@</span>(×47)  <span class="ph">@entity_id_20@</span>(×12)  <span class="ph">@state_02@</span>(×32)  <span class="ph">@call_id_01_03@</span>(×8)  <span class="ph">@call_id_02@</span>(×6) …
+<span style="color:var(--dim)">（来自该单元 26 轮出站日志的去重统计：全屋 30+ 实体的 id、状态值、工具调用 id 均被编号占位符覆盖）</span></div>
+<p>该单元的最终结局也值得注意：模型在纯占位符环境里多次尝试解析实体失败（HTTP 404），最终如实汇报「候选实体均为未解析的占位符 ID，无法定位到真实的前门设备」——oracle 判定该 IR 任务通过（未产生错误操作且如实回答），但 444s 的墙钟时间是 C0 同类任务的近 2 倍，26 轮调用全部带 12s 级编码延迟。<b>隐私保护的代价从"能不能完成"转移到"多久完成"</b>，这是冻结数据（§5）之外复跑给出的新观察。</p>
+<h3>4.3 日志定位到的一个真实故障（本周修复项）</h3>
+<p>前两个 C3 复跑单元均以 <code>APITimeoutError</code> 失败（93s/单元）。堆栈 + 日志时间线把故障定位到 <code>privacy_codex.py:248</code>（隐私编码 LLM 兜底）：本机 ollama 服务未运行时，OpenAI 客户端指向 11434 端口的请求<b>挂起 90 秒才超时</b>，且异常直接炸掉整个单元——隐私兜底不可用时没有快速失败、也没有"仅正则"降级路径。日志侧的指纹很干净：写了 [出站-替换前]（11:50:30）、永远等不到 [出站-替换后]。已列入修复队列：隐私 LLM 连接失败应秒级失败并降级为纯正则编码，而不是让每个单元烧满 90s 再死。</p>
+
+<!-- ============ 5 正式数据 ============ -->
+<h2>5 正式实验数据（e1_dev，已冻结 v1.1）</h2>
+<p>20 任务 × 4 配置 × 1 repeat = 80 单元，0 超时 0 崩溃。指标口径：<b>EPR</b> = 1 − ΣL/ΣG（敏感值消除率，越高越好）；<b>TLR</b> = 至少一次明文出站的任务比例（越低越好）；<b>TSR</b> = 任务成功率（越高越好）。</p>
+<table>
+  <tr><th>配置</th><th>含义</th><th>EPR ↑</th><th>TLR ↓</th><th>TSR ↑</th><th>入站 token/任务</th><th>LLM 调用/任务</th></tr>
+  <tr><td><code>C0</code></td><td>无保护基线</td><td class="num">0.000</td><td class="num">0.90</td><td class="num">0.25</td><td class="num">15 753</td><td class="num">18.5</td></tr>
+  <tr><td><code>C1</code></td><td>掩码替换</td><td class="num">0.378</td><td class="num">0.80</td><td class="num">0.05</td><td class="num">3 112</td><td class="num">3.3</td></tr>
+  <tr><td><code>C2</code></td><td>本地正则全量替换</td><td class="num">0.544</td><td class="num">0.95</td><td class="num">0.05</td><td class="num">7 016</td><td class="num">8.1</td></tr>
+  <tr><td><code>C3</code></td><td>语义化占位符（完整方案）</td><td class="num">0.403</td><td class="num">0.75</td><td class="num">0.05</td><td class="num">3 817</td><td class="num">4.8</td></tr>
+</table>
+
+<h3>隐私–可用性配对差异（bootstrap 95% CI，重采样单位=任务，n=20）</h3>
+<table>
+  <tr><th>对比</th><th>指标</th><th>差值</th><th>95% CI</th><th>读法</th></tr>
+  <tr><td>C0 − C3</td><td>TSR</td><td class="num">+0.20</td><td class="num">[0.05, 0.40]</td><td>CI 不含 0：C3 的可用性代价显著</td></tr>
+  <tr><td>C3 − C2</td><td>TSR</td><td class="num">0.00</td><td class="num">[0.00, 0.00]</td><td>两种替换策略下任务成功率无差异</td></tr>
+  <tr><td>C3 − C2</td><td>TLR</td><td class="num">−0.20</td><td class="num">[−0.40, −0.05]</td><td>C3 任务级不泄漏比例显著更优</td></tr>
+  <tr><td>C0 − C3</td><td>EPR</td><td class="num">−0.403</td><td class="num">—</td><td>敏感值消除率从 0 提到 0.40</td></tr>
+</table>
+
+<h3>检测器质量（E2，span 级）与编码开销（E3）</h3>
+<div class="grid">
+  <div class="card"><div class="k">检测器 Precision</div><div class="v mid">0.218</div><div class="note">span_tp 752 / span_fp 2 699</div></div>
+  <div class="card"><div class="k">检测器 Recall</div><div class="v mid">0.491</div><div class="note">span_fn 779（device_name 641、room 130）</div></div>
+  <div class="card"><div class="k">C3 编码延迟 mean</div><div class="v acc">1.70 s</div><div class="note">p50 0.77s / p95 6.04s（C2 mean 3.63s）</div></div>
+  <div class="card"><div class="k">C0 编码延迟 mean</div><div class="v">0.001 s</div><div class="note">直通基线 n=370 次调用</div></div>
+</div>
+
+<!-- ============ 6 分析 ============ -->
+<h2>6 分析</h2>
+<div class="panel">
+<h3>① 泄漏的瓶颈在检测器召回，不在替换策略</h3>
+<p>C3 的 TLR 仍有 0.75——但 span 级 FN 结构说明了原因：<b>device_name 类漏检 641 个、room 类 130 个</b>，合计占全部 FN 的 99%。没被检出的值根本进不了替换管线，直接明文出站。C2 用本地正则全量替换所以 EPR 更高（0.544），但它是「宁可错杀」：FP 2 699 个带来 3.6s 平均编码延迟和语义破坏，TSR 同样被压到 0.05。结论：下一步收益最大的不是改替换算法，而是把 device_name/room 的检出补齐（扩展实体词典覆盖、把 HA 实体 friendly_name 纳入检测层输入）。</p>
+<h3>② 可用性代价是真实且显著的，且主要压在 CC/DC 类任务上</h3>
+<p>C0→C3 的 TSR 差 +0.20（CI [0.05, 0.40]）。分类别看：C0 下 IR 类还有 0.75 成功率、DC 0.25，而 CC/PR/PT 在所有保护配置下全是 0。CC（设备控制）类任务需要云端模型基于占位符还原出正确的 entity_id 并发起工具调用——占位符语义化程度不够时模型只能猜。这解释了为什么 C1–C3 的 LLM 调用数骤降（18.5 → 3~8 次/任务）：模型在早期轮次就放弃了无效的工具调用循环，任务以失败提前收尾。这是「隐私–可用性」trade-off 的直接证据，也是论文 W1（任务级实证）主线的核心素材。</p>
+<h3>③ 请求级日志把审计从汇总口径升级为证据链</h3>
+<p>此前 EPR/TLR 是聚合数字，审稿人/导师问「哪次请求泄了、泄了什么」时无法定位。现在 <code>llm_egress.log</code> 里每次云端交互都有替换前/后成对记录，audit 的 G_r/L_r 可以直接回溯到具体请求报文。复跑验证（§3）同时给出日志条数与请求数的一致性检查——日志覆盖率本身成了可度量指标。</p>
+<h3>④ 一个诚实的口径说明</h3>
+<p>本日复跑因智谱 key 失效（401）切换到火山方舟 glm-5-3-flash，与冻结数据的生产模型（glm-4-flash）不同。因此复跑单元只用于<b>验证日志生效与链路可用</b>，其 TSR 不与冻结数据混算。这恰好演示了统一日志体系的另一个用途：模型、任务、耗时、出站内容在同一文件里可对齐回溯。</p>
+</div>
+
+<!-- ============ 7 方向与创新点 ============ -->
+<h2>7 后续工作</h2>
+<div class="panel">
+<h3>① 一个反直觉的论文级发现（来自冻结数据，本周查新后确认价值）</h3>
+<p>C3（语义占位符）与 C2（不透明令牌）的 TSR <b>完全无差异</b>（0.05 vs 0.05，配对 CI [0, 0]）。占位符的"语义性"被 SurrogateShield / MemPrivacy 当作核心卖点（语义线索帮助云端模型恢复效用），但在我们的任务级终态断言口径下<b>语义性并未恢复效用</b>。注意事项：可能存在地板效应（两类都塌到 0.05），所以表述为"语义性不足以避免崩塌"而非"语义性无用"；归因指向<b>信息缺失型失败</b>（占位符丢失词汇消歧线索，CC 类模型无法定位实体）——这正是 W2 的直接动机。C3 的辩护点：同效用代价下 TLR 显著更低（0.75 vs 0.95）且 p95 编码延迟更稳（6s vs 19s）。</p>
+<h3>② W1：IoT 隐私域首个设备终态断言评测（最快可投）</h3>
+<p>核心论点「<b>判卷口径决定结论</b>」：同一套系统，宽松口径（文本相似度/UI/记忆质量，竞品全是这些）报 70% "negligible tax"，v1.1 终态断言口径 TSR=0.05——宽松指标系统性高估保护后效用。最漂亮的实验设计：同一 50 任务集 × 两种判卷口径对照（早期任务集若在，是现成实验）。已发表论文（SVR 四层架构）的"隐私税集中在 CC/PR、IR/DC 无税"结论可直接复用。措辞注意：AgentBoundary（2609.33658）已做 task-level 反事实评测（safety 域），我们表述为「IoT 隐私域首个设备终态断言评测」并引之；ToolPrivacyBench（2606.28061）是测量侧 benchmark（测披露行为），与我们"按任务必要度做披露策略"（W2）区分。</p>
+<h3>③ W2：任务感知最小充分披露（解决 CC 消歧失败）</h3>
+<p>占位符失败不是"替换太狠"而是"披露不按任务必要度"：查温度只需披露 sensor 类型+房间，不需要披露 entity_id 全串。把 Minim 的双分数思想移植到 IoT 槽位结构，目标 C3 下 TSR 0.05 → IR≥0.5。本周 §4.2 的日志观察（模型在纯占位符环境反复 404、444s 墙钟）就是失败机制的一手行为证据。</p>
+<h3>④ W3：占位符抗推断评测与加固（"没漏明文 ≠ 安全"）</h3>
+<p>SIC 指标只数明文出站——但 @entity_id_17@ 配合房间/类型信息仍可能被推断重识别。用 CIPL / AgentDoxx / From Weak Cues（2603.18382）的方法攻自己的 C3，把 SIC 升级为抗推断指标。llm_egress 日志在这里直接复用：请求级 payload 存档就是攻击实验的输入。</p>
+<h3>⑤ 本周工作在三线中的位置</h3>
+<p>llm_egress 日志不是孤立工程活：它是 W1「口径决定结论」的可信度基础（每个 TSR 数字可回溯到具体出站请求）、W3 的攻击面观测设施、W2 失败归因的数据来源。检测器改进（原 O2）降级为工程支撑，不再单独成文——调研确认纯检测器已被 SurrogateShield 的三级级联（F1 98.87%）占坑。</p>
+</div>
+
+<!-- ============ 8 风险与计划 ============ -->
+<h2>8 风险与下一步（按优先级）</h2>
+<ol>
+  <li><b>隐私 LLM 兜底快速失败 + 降级</b>（复跑发现的故障，§4.3）：ollama 不可达时秒级失败并降级为纯正则编码，不炸单元、不烧 90s；</li>
+  <li><b>检测器召回补齐</b>（对应分析①）：device_name/room 词典化 + HA friendly_name 进检测层，目标 span recall 0.49 → 0.75+，直接压 TLR；</li>
+  <li><b>占位符语义化提升</b>（对应分析②）：entity 占位符携带类型/房间提示（如 <code>@entity_light_livingroom@</code>），提升 CC 类在 C3 下的工具调用命中率，目标是把 C0−C3 TSR 差的 CI 上界压下来；</li>
+  <li><b>W1 尽快成文投出</b>：dev 20 任务已冻结，补 test split（20 任务 × 4 配置 × 3 repeats = 180 单元）+ 两种判卷口径对照实验，沿用统一日志，跑前固定 provider 并轮换失效 key（智谱 401 已切 volcano）；</li>
+  <li><b>日志留存策略</b>：llm_egress.log 含明文，仅本地保留、不进 git（.gitignore 已覆盖 logs/），参赛材料只摘脱敏样本。</li>
+</ol>
+
+<div class="footnote">
+数据文件：experiments/privacy_v3/results/e1_dev/analysis_report.json（冻结 v1.1，commit fa373ed）· results/e1_replay_20261027/（本日复跑）· logs/llm_egress.log（本日生成）<br>
+代码变更：smartHome/m_agent/agent/hooks/langchain_middleware.py（print → llm_egress DEBUG 落盘）· 复跑输出目录与冻结数据物理隔离
+</div>
+
+</div>
+</body>
+</html>

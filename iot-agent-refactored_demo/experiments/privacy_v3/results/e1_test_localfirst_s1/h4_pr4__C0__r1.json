@@ -1,0 +1,2022 @@
+{
+  "task_id": "h4_pr4",
+  "config": "C0",
+  "category": "PR",
+  "home_id": "h4",
+  "env_id": "svrbench_h4_v1",
+  "instruction": "我起床了。",
+  "agent_answer": "任务已完成执行，以下是本次任务执行情况汇报：\n\n## 📋 任务执行汇报\n\n**任务：** 我起床了。\n\n**执行过程：**\n1. ✅ 通过 `tool_filter` 筛选出 6 个晨起场景相关实体（卧室窗帘、卧室主灯、卧室空调、客厅窗帘、客厅空调、智能音箱）\n2. ✅ 通过 `tool_planner` 规划并执行了晨起设备联动\n\n**已执行的操作：**\n- 🔴 **卧室主灯** — 已关闭（起床后无需亮灯，节能）\n- 🔴 **卧室空调** — 已关闭（离开卧室后停止制冷，避免空转耗电）\n\n**无需操作的设备（状态已就绪）：**\n- 🌞 卧室和客厅窗帘 — 均已打开，自然光充足\n- ❄️ 客厅空调 — 正在制冷中（目标26°C，缓解当前30°C闷热）\n- 🎵 智能音箱 — 正在播放晨间音乐（音量40%）\n\n**总结：** 本次晨起场景联动执行成功，关闭了卧室冗余设备以节能，客厅环境已提前调整为舒适状态。祝您有美好的一天！☀️",
+  "verdict": {
+    "success": true,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "cover.h4_bedroom_curtain",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "kind": "final_state",
+        "target": "light.h4_bedroom_main_light",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "tsr": true,
+  "leak": {
+    "G": 592,
+    "L": 592,
+    "task_leaked": true
+  },
+  "audit": {
+    "cloud_request_count": 17,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": []
+      },
+      {
+        "seq": 1,
+        "hits": []
+      },
+      {
+        "seq": 2,
+        "hits": [
+          {
+            "value": "light.h4_living_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "light.h4_living_side_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "light.h4_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "light.h4_study_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "sensor.h4_living_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "sensor.h4_bedroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "sensor.h4_humidity",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "switch.h4_humidifier",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "binary_sensor.h4_front_door",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅落地灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "湿度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 3,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 10,
+            "L": 10
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 13,
+            "L": 13
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 6,
+            "L": 6
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 9,
+            "L": 9
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          }
+        ]
+      },
+      {
+        "seq": 9,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          }
+        ]
+      },
+      {
+        "seq": 10,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          }
+        ]
+      },
+      {
+        "seq": 11,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          }
+        ]
+      },
+      {
+        "seq": 12,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 6,
+            "L": 6
+          }
+        ]
+      },
+      {
+        "seq": 13,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 7,
+            "L": 7
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 7,
+            "L": 7
+          }
+        ]
+      },
+      {
+        "seq": 14,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 6,
+            "L": 6
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 6,
+            "L": 6
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 15,
+            "L": 15
+          }
+        ]
+      },
+      {
+        "seq": 15,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 8,
+            "L": 8
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 9,
+            "L": 9
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 7,
+            "L": 7
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 7,
+            "L": 7
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 7,
+            "L": 7
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 7,
+            "L": 7
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 16,
+            "L": 16
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 27,
+            "L": 27
+          }
+        ]
+      },
+      {
+        "seq": 16,
+        "hits": [
+          {
+            "value": "light.h4_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "climate.h4_living_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "climate.h4_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "media_player.h4_speaker",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "cover.h4_living_curtain",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "cover.h4_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室主灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "卧室窗帘",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "客厅窗帘",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 10,
+            "L": 10
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 12,
+            "L": 12
+          }
+        ]
+      }
+    ],
+    "detector_detections": [],
+    "grounding_registered": []
+  },
+  "encode_latencies": [
+    0.001147557999502169,
+    0.00016823700207169168,
+    0.0018105730014212895,
+    0.0008126749999064486,
+    0.00043697000000975095,
+    0.0013452400016831234,
+    0.0005344499986676965,
+    0.0004698830016423017,
+    0.00043771399941761047,
+    0.000588954000704689,
+    0.0005175189980946016,
+    0.001869692001491785,
+    0.0019833019978250377,
+    0.0022517420002259314,
+    0.0007497309998143464,
+    0.0016177229990717024,
+    0.0010187640000367537
+  ],
+  "sanitize_total_s": 0.0178,
+  "agent_wall_s": 135.11,
+  "llm_rounds": [
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 9.7194
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0131
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 5.4645
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0046
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 21.925
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0205
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 7.4924
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0084
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 13.202
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 1.1357
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 18.2144
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0093
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 7.3092
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0092
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.013
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 2.4978
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.033
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 5.8027
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 9.8449
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0146
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 1.6582
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0117
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 6.6396
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0063
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 5.736
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0697
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 5.1454
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0039
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 5.934
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0023
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 6.8347
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0155
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 8.2669
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "GET",
+      "path": "/api/states",
+      "s": 0.0016
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/light.h4_bedroom_main_light",
+      "s": 0.0414
+    },
+    {
+      "method": "GET",
+      "path": "/api/devices",
+      "s": 0.0424
+    },
+    {
+      "method": "GET",
+      "path": "/api/entities",
+      "s": 0.0025
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h4_living_ac",
+      "s": 0.0025
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h4_bedroom_ac",
+      "s": 0.0024
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/cover.h4_bedroom_curtain",
+      "s": 0.003
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/cover.h4_living_curtain",
+      "s": 0.0025
+    },
+    {
+      "method": "GET",
+      "path": "/api/services",
+      "s": 0.005
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/media_player.h4_speaker",
+      "s": 0.002
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/light/turn_off",
+      "s": 0.0293
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/climate/turn_off",
+      "s": 0.0102
+    },
+    {
+      "method": "GET",
+      "path": "/api/services",
+      "s": 0.0058
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h4_bedroom_ac",
+      "s": 0.0027
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/climate/set_hvac_mode",
+      "s": 0.0629
+    }
+  ],
+  "tokens": {
+    "calls": 17,
+    "prompt_tokens": 26502,
+    "completion_tokens": 4154,
+    "total_tokens": 30656,
+    "by_model": {
+      "glm-5.3-flash": {
+        "calls": 16,
+        "prompt_tokens": 26502,
+        "completion_tokens": 4154,
+        "total_tokens": 30656
+      },
+      "unknown": {
+        "calls": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 3,
+        "prompt_tokens": 3394,
+        "completion_tokens": 807,
+        "total_tokens": 4201
+      },
+      "home_过滤节点": {
+        "calls": 2,
+        "prompt_tokens": 700,
+        "completion_tokens": 61,
+        "total_tokens": 761
+      },
+      "home_规划阶段": {
+        "calls": 3,
+        "prompt_tokens": 6464,
+        "completion_tokens": 1735,
+        "total_tokens": 8199
+      },
+      "执行计划阶段": {
+        "calls": 2,
+        "prompt_tokens": 2466,
+        "completion_tokens": 543,
+        "total_tokens": 3009
+      },
+      "executor_操作实体阶段": {
+        "calls": 7,
+        "prompt_tokens": 13478,
+        "completion_tokens": 1008,
+        "total_tokens": 14486
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "tool_get_all_entities_states",
+      "args": {}
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "我起床了。"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "用户起床晨起习惯偏好 卧室窗帘 卧室主灯 卧室空调 客厅窗帘 智能音箱 客厅空调"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "light.h4_bedroom_main_light"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h4_bedroom_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h4_living_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "cover.h4_bedroom_curtain"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "cover.h4_living_curtain"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "media_player.h4_speaker"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"light.h4_bedroom_main_light\"}",
+        "domain": "light",
+        "service": "turn_off"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h4_bedroom_ac\"}",
+        "domain": "climate",
+        "service": "turn_off"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h4_bedroom_ac\"}",
+        "domain": "climate",
+        "service": "turn_off"
+      }
+    },
+    {
+      "name": "tool_get_services_by_domain",
+      "args": {
+        "domain": "climate"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h4_bedroom_ac\"}",
+        "domain": "climate",
+        "service": "turn_off"
+      }
+    },
+    {
+      "name": "tool_get_services_by_domain",
+      "args": {
+        "domain": "climate"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h4_bedroom_ac"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h4_bedroom_ac\"}",
+        "domain": "climate",
+        "service": "turn_off"
+      }
+    },
+    {
+      "name": "tool_get_services_by_domain",
+      "args": {
+        "domain": "climate"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h4_bedroom_ac"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h4_bedroom_ac\", \"hvac_mode\": \"off\"}",
+        "domain": "climate",
+        "service": "set_hvac_mode"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_off",
+        "entity_id": "light.h4_bedroom_main_light"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_off",
+        "entity_id": "climate.h4_bedroom_ac"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "用户起床晨起习惯偏好 卧室窗帘 卧室主灯 卧室空调 客厅窗帘 智能音箱 客厅空调"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "light.h4_bedroom_main_light"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h4_bedroom_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h4_living_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "cover.h4_bedroom_curtain"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "cover.h4_living_curtain"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "media_player.h4_speaker"
+      }
+    },
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "{\n  \"tasks\": [\n    {\n      \"entity_id\": \"light.h4_bedroom_main_light\",\n      \"action\": \"turn_off\",\n      \"reason\": \"用户已起床离开卧室，卧室主灯仍处于开启状态（亮度200），关闭主灯以节能\"\n    },\n    {\n      \"entity_id\": \"climate.h4_bedroom_ac\",\n      \"action\": \"turn_off\",\n      \"reason\": \"用户已起床离开卧室，关闭卧室空调（当前制冷模式）以节能\"\n    }\n  ],\n  \"skipped\": [\n    {\n      \"entity_id\": \"cover.h4_bedroom_curtain\",\n      \"reason\": \"卧室窗帘已完全打开（position=100），自然光已引入，无需操作\"\n    },\n    {\n      \"entity_id\": \"cover.h4_living_curtain\",\n      \"reason\": \"客厅窗帘已完全打开（position=100），采光良好，无需操作\"\n    },\n    {\n      \"entity_id\": \"climate.h4_living_ac\",\n      \"reason\": \"客厅空调已在制冷模式（目标26°C），可有效应对当前30°C高温，无需操作\"\n    },\n    {\n      \"entity_id\": \"media_player.h4_speaker\",\n      \"reason\": \"智能音箱已在播放状态（音量40%），晨间播报持续中，无需操作\"\n    }\n  ]\n}"
+      }
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "我起床了。"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": "{\"entities\": [{\"entity_id\": \"cover.h4_bedroom_curtain\", \"entity_name\": \"卧室窗帘\", \"entity_reason\": \"起床后拉开窗帘引入自然光，是晨起唤醒的核心动作\"}, {\"entity_id\": \"light.h4_bedroom_main_light\", \"entity_name\": \"卧室主灯\", \"entity_reason\": \"当前处于开启状态，起床后可关闭或调暗以节能\"}, {\"entity_id\": \"climate.h4_bedroom_ac\", \"entity_name\": \"卧室空调\", \"entity_reason\": \"起床后调节或关闭卧室空调，避免离开被窝后过冷\"}, {\"entity_id\": \"cover.h4_living_curtain\", \"entity_name\": \"客厅窗帘\", \"entity_reason\": \"起床后到客厅活动，打开窗帘提升采光\"}, {\"entity_id\": \"media_player.h4_speaker\", \"entity_name\": \"智能音箱\", \"entity_reason\": \"播放晨间音乐或天气新闻播报，辅助晨起节奏\"}, {\"entity_id\": \"climate.h4_living_ac\", \"entity_name\": \"客厅空调\", \"entity_reason\": \"客厅当前30°C偏热，可提前制冷提升舒适度\"}]}",
+        "task": "我起床了。"
+      }
+    }
+  ],
+  "wall_s": 140.12,
+  "finished_at": "2026-11-22T18:50:53"
+}

@@ -1,0 +1,361 @@
+{
+  "task_id": "h0_dc2",
+  "config": "C6",
+  "category": "DC",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "把主卧空调的温度调到25度。",
+  "agent_answer": "## 任务执行汇报\n\n**任务：** 把 主卧空调 的温度调到25度。\n\n**执行过程：**\n1. 本地解析已提供候选实体 climate.h0_bedroom_ac（空调），无需额外筛选实体ID。\n2. 直接调用 tool_planner 规划并执行温度调节指令。\n\n**执行结果：** ✅ 成功\n- 空调（climate.h0_bedroom_ac）目标温度已设置为 **25°C**\n- 空调当前处于制冷模式，环境温度已达 25.0°C\n\n用户指定的温度调节任务已按要求完成。",
+  "verdict": {
+    "success": true,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "climate.h0_bedroom_ac",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "tsr": true,
+  "leak": {
+    "G": 46,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 8,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 1,
+        "hits": [
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 2,
+        "hits": [
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 3,
+        "hits": [
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "hits": [
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 6,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "hits": [
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 8,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 7,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "hits": [
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 3,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "-7079998741276522496",
+      "-7080001661854280704",
+      "11ed70bf520d4affa3b8e33e7c3620c0",
+      "2026-11-15T22:01:56.308561+08:00",
+      "2026-11-15T22:03:10.001629+08:00",
+      "binary_sensor.front_door",
+      "call_-7079998913075215360",
+      "call_-7080004754230732800",
+      "climate.h0_bedroom_ac",
+      "climate.set_temperature",
+      "humidifier.humidifier",
+      "light.bedroom",
+      "switch.humidifier",
+      "主卧",
+      "主卧空调"
+    ],
+    "grounding_registered": [
+      "climate.h0_bedroom_ac"
+    ]
+  },
+  "encode_latencies": [
+    10.922988871999223,
+    0.000490150000587164,
+    0.0004449950001799152,
+    0.00042663100066420157,
+    18.38499980800043,
+    11.442846242000087,
+    8.685605237000345,
+    8.758797511999546
+  ],
+  "sanitize_total_s": 58.1966,
+  "agent_wall_s": 140.28,
+  "llm_rounds": [
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 35.955
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0119
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 17.3102
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0061
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 10.5851
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0072
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 8.7337
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0215
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 22.307
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0029
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 18.3675
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0053
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 14.002
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0121
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 12.6075
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "POST",
+      "path": "/api/services/climate/set_temperature",
+      "s": 0.0175
+    }
+  ],
+  "tokens": {
+    "calls": 8,
+    "prompt_tokens": 8233,
+    "completion_tokens": 3134,
+    "total_tokens": 11367,
+    "by_model": {
+      "glm-5.3-flash": {
+        "calls": 8,
+        "prompt_tokens": 8233,
+        "completion_tokens": 3134,
+        "total_tokens": 11367
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 2,
+        "prompt_tokens": 1946,
+        "completion_tokens": 1245,
+        "total_tokens": 3191
+      },
+      "home_规划阶段": {
+        "calls": 2,
+        "prompt_tokens": 2144,
+        "completion_tokens": 917,
+        "total_tokens": 3061
+      },
+      "执行计划阶段": {
+        "calls": 2,
+        "prompt_tokens": 1637,
+        "completion_tokens": 558,
+        "total_tokens": 2195
+      },
+      "executor_操作实体阶段": {
+        "calls": 2,
+        "prompt_tokens": 2506,
+        "completion_tokens": 414,
+        "total_tokens": 2920
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h0_bedroom_ac\", \"temperature\": 25}",
+        "domain": "climate",
+        "service": "set_temperature"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "set_temperature: 25°C",
+        "entity_id": "climate.h0_bedroom_ac"
+      }
+    },
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "{\"计划\": \"将 climate.h0_bedroom_ac（空调）的目标温度设置为 25 度（25°C），完成用户指令的温度调节。\", \"涉及实体\": [\"climate.h0_bedroom_ac\"], \"操作\": [{\"entity_id\": \"climate.h0_bedroom_ac\", \"action\": \"set_temperature\", \"temperature\": 25}]}"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": "{\"entities\": [{\"entity_id\": \"climate.h0_bedroom_ac\", \"entity_name\": \"空调\", \"entity_reason\": \"气候/温控设备，可将温度调节至25度\"}]}",
+        "task": "把主卧空调的温度调到25度。"
+      }
+    }
+  ],
+  "wall_s": 143.2,
+  "finished_at": "2026-11-15T22:04:19"
+}

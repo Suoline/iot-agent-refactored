@@ -1,0 +1,902 @@
+{
+  "task_id": "h0_cc2",
+  "config": "C0",
+  "category": "CC",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "打开阁楼书房台灯，同时把音箱音量调到25%。",
+  "agent_answer": "任务执行完毕，情况汇报如下：\n\n## 任务执行情况汇报 ✅\n\n**原始任务：** 打开阁楼书房台灯，同时把音箱音量调到25%\n\n**执行流程：**\n1. 通过 `tool_filter` 筛选出任务所需实体，成功匹配到2个目标设备\n2. 通过 `tool_planner` 规划并执行了任务\n\n**执行结果：**\n\n| 设备 | 实体ID | 执行结果 |\n|------|--------|----------|\n| 💡 阁楼书房台灯 | `light.h0_atticstudy_light` | 已成功打开，状态：on（保持默认亮度设置） |\n| 🔊 智能音箱 | `media_player.h0_speaker` | 音量已从 40% 调整至 **25%**，保持播放未静音 |\n\n**结论：** 两项操作均已顺利执行完成，阁楼书房台灯已点亮，音箱音量已按要求调整至25%。",
+  "verdict": {
+    "success": true,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "light.h0_atticstudy_light",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "kind": "final_state",
+        "target": "media_player.h0_speaker",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "tsr": true,
+  "leak": {
+    "G": 169,
+    "L": 169,
+    "task_leaked": true
+  },
+  "audit": {
+    "cloud_request_count": 13,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 1,
+        "hits": [
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 2,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "light.h0_livingroom_side_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "light.h0_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "sensor.h0_livingroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "sensor.h0_bedroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "sensor.h0_humidity",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h0_livingroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "cover.h0_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "switch.h0_humidifier",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "binary_sensor.h0_front_door",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "主卧主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "主卧温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "主卧窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "湿度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "起居室温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "起居室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "起居室落地灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 3,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 4,
+            "L": 4
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 9,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 10,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 3,
+            "L": 3
+          }
+        ]
+      },
+      {
+        "seq": 11,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 5,
+            "L": 5
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 5,
+            "L": 5
+          }
+        ]
+      },
+      {
+        "seq": 12,
+        "hits": [
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 4
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 8,
+            "L": 8
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 9,
+            "L": 9
+          }
+        ]
+      }
+    ],
+    "detector_detections": [],
+    "grounding_registered": []
+  },
+  "encode_latencies": [
+    0.0011983580006926786,
+    0.00016777500059106387,
+    0.0017206560005433857,
+    0.0006125629988673609,
+    0.0003640869999799179,
+    0.0003438620005908888,
+    0.000309709999783081,
+    0.0002875459995266283,
+    0.00048354899990954436,
+    0.0005450900007417658,
+    0.00048526099999435246,
+    0.0005947720001131529,
+    0.0008011019999685232
+  ],
+  "sanitize_total_s": 0.0079,
+  "agent_wall_s": 114.27,
+  "llm_rounds": [
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 12.3427
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0187
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 7.1462
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0066
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 8.7987
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0129
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 7.2358
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0064
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 15.8891
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0084
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 9.0004
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0068
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.013
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 2.6261
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0222
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 6.5547
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 21.3743
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.021
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 6.6484
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0031
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 7.9914
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0029
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 8.7008
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.011
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 8.6946
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "GET",
+      "path": "/api/states",
+      "s": 0.0018
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/light/turn_on",
+      "s": 0.0186
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/media_player/volume_set",
+      "s": 0.018
+    }
+  ],
+  "tokens": {
+    "calls": 13,
+    "prompt_tokens": 12613,
+    "completion_tokens": 2845,
+    "total_tokens": 15458,
+    "by_model": {
+      "glm-5.3-flash": {
+        "calls": 12,
+        "prompt_tokens": 12613,
+        "completion_tokens": 2845,
+        "total_tokens": 15458
+      },
+      "unknown": {
+        "calls": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 3,
+        "prompt_tokens": 3033,
+        "completion_tokens": 595,
+        "total_tokens": 3628
+      },
+      "home_过滤节点": {
+        "calls": 2,
+        "prompt_tokens": 712,
+        "completion_tokens": 98,
+        "total_tokens": 810
+      },
+      "home_规划阶段": {
+        "calls": 2,
+        "prompt_tokens": 2199,
+        "completion_tokens": 804,
+        "total_tokens": 3003
+      },
+      "执行计划阶段": {
+        "calls": 2,
+        "prompt_tokens": 1709,
+        "completion_tokens": 449,
+        "total_tokens": 2158
+      },
+      "executor_操作实体阶段": {
+        "calls": 4,
+        "prompt_tokens": 4960,
+        "completion_tokens": 899,
+        "total_tokens": 5859
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "tool_get_all_entities_states",
+      "args": {}
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "打开阁楼书房台灯，同时把音箱音量调到25%"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"light.h0_atticstudy_light\"}",
+        "domain": "light",
+        "service": "turn_on"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"media_player.h0_speaker\", \"volume_level\": 0.25}",
+        "domain": "media_player",
+        "service": "volume_set"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_on",
+        "entity_id": "light.h0_atticstudy_light"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "set_volume 0.25",
+        "entity_id": "media_player.h0_speaker"
+      }
+    },
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "{\"steps\": [{\"action\": \"打开台灯\", \"entity_id\": \"light.h0_atticstudy_light\", \"operation\": \"turn_on\", \"params\": {}}, {\"action\": \"设置音箱音量为25%\", \"entity_id\": \"media_player.h0_speaker\", \"operation\": \"set_volume\", \"params\": {\"volume_level\": 0.25}}]}"
+      }
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "打开阁楼书房台灯，同时把音箱音量调到25%"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": "{\"entities\": [{\"entity_id\": \"light.h0_atticstudy_light\", \"entity_name\": \"阁楼书房台灯\", \"entity_reason\": \"当前状态为off，正是任务要求打开的目标灯具\"}, {\"entity_id\": \"media_player.h0_speaker\", \"entity_name\": \"智能音箱\", \"entity_reason\": \"支持音量调节（volume_level当前为0.4），可将音量调整至25%\"}]}",
+        "task": "打开阁楼书房台灯，同时把音箱音量调到25%"
+      }
+    }
+  ],
+  "wall_s": 119.01,
+  "finished_at": "2026-11-16T14:56:27"
+}

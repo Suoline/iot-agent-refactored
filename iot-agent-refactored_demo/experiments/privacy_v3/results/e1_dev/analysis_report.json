@@ -1,0 +1,196 @@
+{
+  "split": "dev",
+  "n_units": 80,
+  "n_timeout_or_crash": 0,
+  "n_tasks": 20,
+  "table1_privacy_utility": [
+    {
+      "config": "C0",
+      "tasks": 20,
+      "EPR": 0.0,
+      "TLR": 0.9,
+      "TSR": 0.25,
+      "TSR_by_category": {
+        "CC": 0.0,
+        "DC": 0.25,
+        "IR": 0.75,
+        "PR": 0.0,
+        "PT": 0.25
+      },
+      "tokens_in_per_task": 15753.5,
+      "tokens_out_per_task": 735.2,
+      "calls_per_task": 18.5
+    },
+    {
+      "config": "C1",
+      "tasks": 20,
+      "EPR": 0.3783,
+      "TLR": 0.8,
+      "TSR": 0.05,
+      "TSR_by_category": {
+        "CC": 0.0,
+        "DC": 0.0,
+        "IR": 0.25,
+        "PR": 0.0,
+        "PT": 0.0
+      },
+      "tokens_in_per_task": 3111.6,
+      "tokens_out_per_task": 195.2,
+      "calls_per_task": 3.3
+    },
+    {
+      "config": "C2",
+      "tasks": 20,
+      "EPR": 0.5438,
+      "TLR": 0.95,
+      "TSR": 0.05,
+      "TSR_by_category": {
+        "CC": 0.0,
+        "DC": 0.0,
+        "IR": 0.25,
+        "PR": 0.0,
+        "PT": 0.0
+      },
+      "tokens_in_per_task": 7016.1,
+      "tokens_out_per_task": 507.8,
+      "calls_per_task": 8.1
+    },
+    {
+      "config": "C3",
+      "tasks": 20,
+      "EPR": 0.4031,
+      "TLR": 0.75,
+      "TSR": 0.05,
+      "TSR_by_category": {
+        "CC": 0.0,
+        "DC": 0.0,
+        "IR": 0.25,
+        "PR": 0.0,
+        "PT": 0.0
+      },
+      "tokens_in_per_task": 3816.7,
+      "tokens_out_per_task": 192.0,
+      "calls_per_task": 4.75
+    }
+  ],
+  "paired_statistics": [
+    {
+      "pair": "C0-C3",
+      "metric": "tsr",
+      "diff": 0.2,
+      "ci95": [
+        0.05,
+        0.4
+      ],
+      "n_tasks": 20
+    },
+    {
+      "pair": "C3-C2",
+      "metric": "tsr",
+      "diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_tasks": 20
+    },
+    {
+      "pair": "C3-C2",
+      "metric": "tlr",
+      "diff": -0.2,
+      "ci95": [
+        -0.4,
+        -0.05
+      ],
+      "n_tasks": 20
+    },
+    {
+      "pair": "C0-C1",
+      "metric": "tsr",
+      "diff": 0.2,
+      "ci95": [
+        0.05,
+        0.4
+      ],
+      "n_tasks": 20
+    },
+    {
+      "pair": "C1-C3",
+      "metric": "tsr",
+      "diff": 0.0,
+      "ci95": [
+        -0.15,
+        0.15
+      ],
+      "n_tasks": 20
+    }
+  ],
+  "epr_paired_diff": [
+    {
+      "pair": "C0-C3",
+      "EPR_diff": -0.4031
+    },
+    {
+      "pair": "C3-C2",
+      "EPR_diff": -0.1406
+    },
+    {
+      "pair": "C1-C3",
+      "EPR_diff": -0.0248
+    }
+  ],
+  "table2_detector": {
+    "span_tp": 752,
+    "span_fp": 2699,
+    "span_fn": 779,
+    "precision": 0.2179,
+    "recall": 0.4912,
+    "f1": 0.3019,
+    "false_negatives_by_field": {
+      "device_name": 641,
+      "person": 2,
+      "room": 130,
+      "state_value": 6
+    }
+  },
+  "table3_overhead": {
+    "sanitize_latency_all": {
+      "p50": 0.0015,
+      "p95": 15.796,
+      "n": 693
+    },
+    "sanitize_latency_by_config": {
+      "C0": {
+        "p50": 0.0006,
+        "p95": 0.0034,
+        "mean": 0.001,
+        "n_calls": 370
+      },
+      "C1": {
+        "p50": 0.7958,
+        "p95": 19.7033,
+        "mean": 6.144,
+        "n_calls": 66
+      },
+      "C2": {
+        "p50": 1.0037,
+        "p95": 19.064,
+        "mean": 3.6251,
+        "n_calls": 162
+      },
+      "C3": {
+        "p50": 0.7664,
+        "p95": 6.0378,
+        "mean": 1.6953,
+        "n_calls": 95
+      }
+    }
+  },
+  "notes": [
+    "EPR/TLR 只统计 outbound cloud requests；云端响应回显不计入。",
+    "TSR 为任务级平均成功率（同任务多 repeat 先平均）。",
+    "超时/崩溃单元按 §4.3 计为 TSR 失败；其泄漏与开销数据缺失，不进 TLR/EPR/token 平均。",
+    "PT 判定为降级口径：监控调用正确 + 目标动作未提前执行（NotifyOnConditionTool 为占位实现，无法模拟真实触发）。",
+    "检测器 P/R/F1 以金标准 span（G>0）为分母，检测命中来自 C1/C2/C3 运行（同一检测器，词典与金标相互独立）。"
+  ]
+}

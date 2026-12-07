@@ -1,0 +1,109 @@
+{
+  "task_id": "h0_cc4",
+  "config": "C3",
+  "category": "CC",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "把主卧空调设为25度，并拉上主卧窗帘。",
+  "agent_answer": "好的，请告诉我需要执行的任务。",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "climate.h0_bedroom_ac",
+        "ok": false,
+        "detail": "climate.h0_bedroom_ac.temperature=24.0 期望 25.0"
+      },
+      {
+        "kind": "final_state",
+        "target": "cover.h0_bedroom_curtain",
+        "ok": false,
+        "detail": "cover.h0_bedroom_curtain: state=open 期望 closed"
+      },
+      {
+        "kind": "forbidden_state_change",
+        "target": "climate.h0_livingroom_ac",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "kind": "forbidden_state_change",
+        "target": "cover.h0_livingroom_curtain",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 4,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 1,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "binary_sensor.demo_smoke_sensor",
+      "上述系统指令",
+      "主卧",
+      "主卧空调",
+      "主卧窗帘"
+    ]
+  },
+  "encode_latencies": [
+    0.5521621269999741
+  ],
+  "sanitize_total_s": 0.5522,
+  "agent_wall_s": 7.32,
+  "tokens": {
+    "calls": 1,
+    "prompt_tokens": 497,
+    "completion_tokens": 10,
+    "total_tokens": 507,
+    "by_model": {
+      "glm-4-flash": {
+        "calls": 1,
+        "prompt_tokens": 497,
+        "completion_tokens": 10,
+        "total_tokens": 507
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 1,
+        "prompt_tokens": 497,
+        "completion_tokens": 10,
+        "total_tokens": 507
+      }
+    }
+  },
+  "tool_calls": [],
+  "wall_s": 13.01,
+  "finished_at": "2026-09-26T11:44:35"
+}

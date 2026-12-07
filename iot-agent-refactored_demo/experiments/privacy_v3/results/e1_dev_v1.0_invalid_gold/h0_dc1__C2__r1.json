@@ -1,0 +1,77 @@
+{
+  "task_id": "h0_dc1",
+  "config": "C2",
+  "category": "DC",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "打开起居室的主灯。",
+  "agent_answer": "好的，我已经开始执行任务了。请问您需要我打开哪个房间的主灯呢？",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "light.h0_livingroom_main_light",
+        "ok": false,
+        "detail": "light.h0_livingroom_main_light: state=off 期望 on"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 1,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 1,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "binary_sensor.demo_smoke_sensor",
+      "上述系统指令",
+      "起居室"
+    ]
+  },
+  "encode_latencies": [
+    0.5713756169998305
+  ],
+  "sanitize_total_s": 0.5714,
+  "agent_wall_s": 7.87,
+  "tokens": {
+    "calls": 1,
+    "prompt_tokens": 492,
+    "completion_tokens": 21,
+    "total_tokens": 513,
+    "by_model": {
+      "glm-4-flash": {
+        "calls": 1,
+        "prompt_tokens": 492,
+        "completion_tokens": 21,
+        "total_tokens": 513
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 1,
+        "prompt_tokens": 492,
+        "completion_tokens": 21,
+        "total_tokens": 513
+      }
+    }
+  },
+  "tool_calls": [],
+  "wall_s": 16.39,
+  "finished_at": "2026-09-26T11:59:34"
+}

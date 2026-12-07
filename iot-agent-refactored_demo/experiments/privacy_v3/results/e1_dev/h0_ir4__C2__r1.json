@@ -1,0 +1,99 @@
+{
+  "task_id": "h0_ir4",
+  "config": "C2",
+  "category": "IR",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "家里现在的湿度是多少？",
+  "agent_answer": "很抱歉，我无法获取当前湿度信息，因为用户没有设定相关的智能家居场景。",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "answer",
+        "target": "agent_answer",
+        "ok": false,
+        "detail": "回答数值 [] 无一落在 42±0.6"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 0,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 3,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": []
+      },
+      {
+        "seq": 1,
+        "hits": []
+      },
+      {
+        "seq": 2,
+        "hits": []
+      }
+    ],
+    "detector_detections": [
+      "binary_sensor.demo_smoke_sensor",
+      "call_-7226428710566491877",
+      "entities",
+      "tool_call",
+      "tool_filter",
+      "{\"index\":0,\"finish_reason\":\"tool_calls\",\"delta\":{\"role\":\"assistant\",\"content\":null,\"reasoning_content\":null,\"reasoning\":null,\"audio\":null,\"tool_calls\":[{\"id\":\"call_20260928132230c65e2c2569f349ec_0\",\"index\":0,\"type\":\"function\",\"function\":{\"name\":\"tool_filter\",\"arguments\":\"{\\\"task\\\": \\\"获取家里当前的湿度\\\"}\",\"outputs\":null},\"code_interpreter\":null,\"retrieval\":null,\"mcp\":null,\"drawing_tool\":null,\"web_browser\":null,\"search_intent\":null,\"search_result\":null}],\"tool_call_id\":null,\"attachments\":null,\"metadata\":null}}",
+      "上述系统指令",
+      "家里",
+      "当前全部实体状态"
+    ]
+  },
+  "encode_latencies": [
+    0.6340128169995296,
+    0.5356936420002967,
+    5.882944717999635
+  ],
+  "sanitize_total_s": 7.0527,
+  "agent_wall_s": 22.38,
+  "tokens": {
+    "calls": 3,
+    "prompt_tokens": 1684,
+    "completion_tokens": 102,
+    "total_tokens": 1786,
+    "by_model": {
+      "glm-4-flash": {
+        "calls": 3,
+        "prompt_tokens": 1684,
+        "completion_tokens": 102,
+        "total_tokens": 1786
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 2,
+        "prompt_tokens": 1029,
+        "completion_tokens": 50,
+        "total_tokens": 1079
+      },
+      "home_过滤节点": {
+        "calls": 1,
+        "prompt_tokens": 655,
+        "completion_tokens": 52,
+        "total_tokens": 707
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "获取家里当前的湿度"
+      }
+    }
+  ],
+  "wall_s": 25.38,
+  "finished_at": "2026-09-28T13:22:48"
+}

@@ -1,0 +1,84 @@
+{
+  "task_id": "h0_dc2",
+  "config": "C3",
+  "category": "DC",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "把主卧空调的温度调到25度。",
+  "agent_answer": "好的，请告诉我需要调整温度的设备名称。",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "climate.h0_bedroom_ac",
+        "ok": false,
+        "detail": "climate.h0_bedroom_ac.temperature=24.0 期望 25.0"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 2,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 1,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "binary_sensor.demo_smoke_sensor",
+      "上述系统指令",
+      "主卧",
+      "主卧空调"
+    ]
+  },
+  "encode_latencies": [
+    0.7317231119998269
+  ],
+  "sanitize_total_s": 0.7317,
+  "agent_wall_s": 7.83,
+  "tokens": {
+    "calls": 1,
+    "prompt_tokens": 488,
+    "completion_tokens": 13,
+    "total_tokens": 501,
+    "by_model": {
+      "glm-4-flash": {
+        "calls": 1,
+        "prompt_tokens": 488,
+        "completion_tokens": 13,
+        "total_tokens": 501
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 1,
+        "prompt_tokens": 488,
+        "completion_tokens": 13,
+        "total_tokens": 501
+      }
+    }
+  },
+  "tool_calls": [],
+  "wall_s": 15.79,
+  "finished_at": "2026-09-26T11:57:44"
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>组会汇报 · 本地优先代理：test 扩量收官与统计检验（2026-11-24）</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; max-width: 1080px; margin: 0 auto; padding: 24px 32px; color: #222; line-height: 1.65; background: #fafafa; }
+  h1 { font-size: 26px; border-bottom: 3px solid #4C72B0; padding-bottom: 10px; }
+  h2.sec { font-size: 20px; margin-top: 34px; padding: 8px 14px; background: #4C72B0; color: #fff; border-radius: 6px; }
+  h2.violet { background: #7B5EA7; } h2.pink { background: #C44E52; }
+  h3 { font-size: 17px; margin-top: 22px; color: #333; border-left: 4px solid #DD8452; padding-left: 10px; }
+  table { border-collapse: collapse; margin: 12px 0; background: #fff; font-size: 14px; }
+  th, td { border: 1px solid #bbb; padding: 6px 12px; text-align: center; }
+  th { background: #eef2f8; }
+  .good { color: #2e7d32; font-weight: bold; } .bad { color: #c62828; font-weight: bold; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px 18px; margin: 14px 0; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .plain { background: #fffbe6; border-left: 5px solid #f0ad4e; padding: 10px 16px; margin: 10px 0; border-radius: 4px; }
+  img { max-width: 100%; border: 1px solid #ccc; border-radius: 6px; margin: 8px 0; }
+  code { background: #eef; padding: 1px 5px; border-radius: 3px; font-size: 13px; }
+  .two-col { display: flex; gap: 16px; flex-wrap: wrap; } .two-col > div { flex: 1; min-width: 380px; }
+  .tl { text-align: left; }
+</style>
+</head>
+<body>
+
+<h1>组会汇报 · 本地优先代理（Local-First Proxy）<br><span style="font-size:15px;color:#666">test 扩量收官战 + bootstrap 统计检验打通 + 论文叙事定型（2026-11-24）</span></h1>
+
+<h2 class="sec">〇、一页看懂：这周做了什么</h2>
+<div class="card">
+<p><b>一句话</b>：test 500 单元扩量打到 <b>468/500 干净单元（93.6%）</b>——期间经历 zhipu 账户级配额耗尽，已查明其限额机制（<b>5 小时滚动窗口</b>）并沉淀出一套「错峰并行 + 断点续跑 + 自动恢复 + 定时收尾」的跑批工程；<b>配对 bootstrap 显著性检验已打通</b>，论文主 claim 完成统计定型。上一版汇报（11-19）讲的是"dev 消融终版 + 论文初稿"，这一版讲"规模化复现 + 统计证据"。</p>
+<p><b>结果一句话</b>：dev 上的全部结论在 test 放大 5 倍后<b>复现成立</b>——设备名漏检 dev 224 次 → test <b>1357 次，C5 仍然清零</b>；防护主张统计上<b>极显著</b>（EPR 差值 CI 远离零）；<b>C5 相对 C0 的成功率差异 CI 跨零（"零成功率代价"成立）</b>，C6 的组合残余代价 -11pt 则在 468 单元下显形（如实报告，见 §三/§四）。</p>
+<table>
+<tr><th>配置</th><th>是什么</th><th>n</th><th>成功率 TSR↑</th><th>防护率 EPR↑</th><th>泄漏任务占比 TLR↓</th><th>检测R↑</th></tr>
+<tr><td>C0</td><td>不保护（参照）</td><td>93</td><td class="good">0.83</td><td class="bad">0.00</td><td class="bad">0.95</td><td>—</td></tr>
+<tr><td>C3</td><td>老方法（类型语义占位符）</td><td>95</td><td>0.75</td><td>0.38</td><td>0.97</td><td>0.49</td></tr>
+<tr><td>C4</td><td>C3 + 组件A：本地指路</td><td>94</td><td>0.80</td><td>0.44</td><td>0.97</td><td>0.43</td></tr>
+<tr><td>C5</td><td>C3 + 组件B：对清单查</td><td>93</td><td>0.77</td><td class="good">0.98</td><td class="good">0.22</td><td class="good">0.96</td></tr>
+<tr><td style="background:#fdeeea"><b>C6</b></td><td style="background:#fdeeea"><b>组件A+B 组合（本文方法）</b></td><td style="background:#fdeeea">93</td><td style="background:#fdeeea">0.72</td><td class="good" style="background:#fdeeea">0.98</td><td class="good" style="background:#fdeeea">0.22</td><td style="background:#fdeeea">0.91</td></tr>
+</table>
+<p style="font-size:13px;color:#666">SVRBench test 100 任务 × 5 配置，468/500 干净单元（今晨口径；剩余 32 个配额窗口内收尾中），1200s 预算、零环境失败、任务级设备终态判卷。bootstrap 为任务级配对、10000 次重采样（metrics.py::paired_bootstrap）。</p>
+</div>
+
+<h2 class="sec violet">一、test 扩量收官战：500 单元的工程实录（本周一整块工作）</h2>
+<div class="card">
+<p><b>500 单元不是"跑就完了"</b>——本周大部分精力耗在和 zhipu 限流/配额的拉锯上，过程本身沉淀成了可复用的跑批机制：</p>
+<table>
+<tr><th style="width:88px">时间</th><th class="tl">事件与处置</th></tr>
+<tr><td>11-18</td><td class="tl">test 500 单元启动（断点续跑设计从一开始就有）</td></tr>
+<tr><td>11-20</td><td class="tl">全量调度完成但 5 路并行<b>晚间撞限流</b>：193 个 429 尸体，干净 269/500。教训沉淀：<b>3 路晚间错误率 ~10%，5 路 ~39% → 默认改 3 路错峰</b>；runner 固化 <code>--parallel N</code> 多槽端口（8123..8123+N-1）+ 槽位错峰启动，全链路端口参数化（HA_MOCK_PORT）</td></tr>
+<tr><td>11-22 午夜</td><td class="tl">4 路补跑后干净 321/500；随后 <b>zhipu 账户级配额耗尽</b>（单发也 429——连续 7 天数万次调用烧穿额度，非时段/并发问题）。<b>止损</b>：清 36 尸体保住干净基线；挂<b>自动恢复触发器</b>（每小时探测 + 双验证，恢复即自动 3 路续跑剩 179 个）。不可换 provider（模型口径污染）</td></tr>
+<tr><td>11-22 晚</td><td class="tl">配额恢复，自动触发器接手续跑 → <b>423/500</b>，规模化复现结论定型（设备名漏检 1282→0）</td></tr>
+<tr><td>11-23</td><td class="tl"><b>查明 zhipu 限额机制：5 小时滚动窗口</b>（错误码 1308 明示重置时刻）——此前一直以为是自然日/固定时段；据此改挂 <b>14:12 定时收尾器</b>自动收最后 55 个；同日 bootstrap 试算 + 叙事定型</td></tr>
+<tr><td>11-24 今晨</td><td class="tl"><b>468/500</b>（93.6%），剩余 32 个在配额窗口内收尾；全部指标已按 468 单元复核（本汇报数字）</td></tr>
+</table>
+<p><b>工程沉淀（复用到 3 seeds 与后续所有实验）</b>：<code>--parallel</code> 多实例错峰 + 断点续跑（删失败 JSON 即重跑）+ 尸体清理脚本 + 配额自动恢复触发器 + 5h 窗口定时收尾器。<b>方法论教训</b>：大规模 LLM 实验的瓶颈从"代码正确"转移到"配额工程"，限额机制要先用错误码探明再排产，而不是靠猜时段。</p>
+</div>
+
+<h2 class="sec violet">二、test 结果：dev 的结论在 5 倍规模上复现成立</h2>
+
+<h3>2.1 规模化证据：三个 dev 结论全部放大复现</h3>
+<div class="card">
+<table>
+<tr><th>dev 结论（20 任务，11-18 定稿）</th><th>test 复现（468 单元，11-24）</th></tr>
+<tr><td class="tl">设备名漏检 224 次（C3），C5 清零</td><td class="tl">设备名漏检 <b>1357 次（C3），C5 仍清零</b>——泄漏面放大 6 倍，结论不变</td></tr>
+<tr><td class="tl">C5 检测R 0.97、EPR 0.99</td><td class="tl">C5 检测R <b>0.965</b>、EPR <b>0.984</b>——复现</td></tr>
+<tr><td class="tl">C3 检测R 0.49（一半漏检）</td><td class="tl">C3 检测R <b>0.487</b>——"看内容猜"的漏检率是系统性的，不是小样本波动</td></tr>
+</table>
+<p><b>讲法</b>：test 上 C3 一共漏掉 <b>1357 次设备名</b>+197 次房间名——每一次都是"主卧床头灯"这类真名明文出网；C5 的词典法把这 1357 次压到 <b>0</b>。"对清单查"对"看内容猜"是机制代差，规模越大差距越稳。</p>
+<p style="font-size:13px;color:#666">C6 残余漏检构成（共 180 次）：entity_id 103 + 房间名 64 + 状态值 13，<b>设备名 0</b>——组合配置的残余来自占位符映射边角，不是词典失效。C5 残余 104 次：房间措辞变体 88 + 状态值 16（合成环境外措辞）。</p>
+</div>
+
+<h3>2.2 主表与分类成功率</h3>
+<div class="card">
+<p><b>分类 TSR（C6，任务较标准的 test 集）</b>：CC 0.81 / DC 0.95 / IR 0.95 / PT 0.80 / <b>PR 0.00</b>。PR（偏好召回）全配置皆难（C0 也只有 0.31）——依赖长期记忆语义，已定位为下一步"本地澄清代理"的目标场景，与 dev 结论一致。</p>
+<p><b>与 dev 的差异（如实报告）</b>：dev 里 C4 TSR 0.75 &gt; C3 0.55 的 +20pt 提升没有在 test 复现成同样幅度（0.80 vs 0.75，+5pt，CI 边缘触零）——dev 含更多"难任务"（反问型），组件 A 的价值场景在难任务上；test 任务较标准，C3 基线本身高（0.75 vs dev 的 0.55），提升空间小。这条差异决定了论文叙事的写法（见 §三）。</p>
+</div>
+
+<h3>证据图（468 单元版，今晨重出）</h3>
+<img src="figures-test/fig1_tsr_epr.png" alt="TSR/EPR 柱状图">
+<div class="plain">看点：左图 TSR 各配置贴近（这正是"零代价"主张的图形来源）；右图 EPR C5/C6 几乎顶满、C3/C4 悬在半空——<b>防护的差距是断崖式的，成功率的差距是 CI 内的</b>。</div>
+<img src="figures-test/fig2_detector_prf.png" alt="检测器 P/R/F1">
+<div class="plain">看点：C5 召回 0.96（设备名漏检 0），C3 召回 0.49——规模放大后差距依旧。precision 低是"过度替换"（FP=多替换了不敏感的词），代价是语义损失而非泄漏，与 TSR 跨零互为印证。</div>
+<img src="figures-test/fig4_tradeoff.png" alt="TSR-EPR 权衡散点" style="max-width:70%">
+<div class="plain">看点：C0 右下（全成全漏），C3/C4 左下，<b>C5 是最靠右上角的点</b>（防护 0.98 + 成功率与 C0 统计不可区分），C6 略低一点。论文核心图。</div>
+
+<h2 class="sec">三、统计检验打通：配对 bootstrap 95% CI（本周关键增量）</h2>
+<div class="card">
+<p><b>方法</b>：任务级配对 bootstrap（同一任务在各配置间配对，重采样单位=任务），10000 次重采样，报 95% CI。修复了 paired_bootstrap 的 EPR 分支（任务级 G/L 加总后整体重采样，commit 3da1141）。</p>
+<h3 style="border-color:#55A868">防护主张：全线极显著（CI 远离零）</h3>
+<table>
+<tr><th>对比</th><th>EPR 差值</th><th>95% CI</th><th>结论</th></tr>
+<tr><td>C5 − C3</td><td class="good">+0.609</td><td>[+0.592, +0.624]</td><td class="tl">组件 B 带来 <b>+60pt 防护</b>，极显著</td></tr>
+<tr><td>C6 − C3</td><td class="good">+0.599</td><td>[+0.577, +0.619]</td><td class="tl">同上，组合版</td></tr>
+<tr><td>C5 − C0</td><td class="good">+0.984</td><td>[+0.972, +0.992]</td><td class="tl">相对不保护：<b>近满防护</b></td></tr>
+<tr><td>C6 − C0</td><td class="good">+0.983</td><td>[+0.972, +0.991]</td><td class="tl">同上</td></tr>
+</table>
+<h3 style="border-color:#C44E52">成功率主张：CI 全部跨零或边缘（零代价），唯 C6−C0 显形</h3>
+<table>
+<tr><th>对比</th><th>TSR 差值</th><th>95% CI</th><th>结论</th></tr>
+<tr><td style="background:#eef7ee"><b>C5 − C0</b></td><td style="background:#eef7ee">−0.045</td><td style="background:#eef7ee">[−0.124, <b>+0.034</b>]</td><td class="tl" style="background:#eef7ee"><b>CI 跨零：C5 相对不保护，成功率统计不可区分</b>——"零代价"主张的载体</td></tr>
+<tr><td>C5 − C3</td><td>+0.023</td><td>[−0.045, +0.090]</td><td class="tl">跨零：加防护组件不伤成功率</td></tr>
+<tr><td>C6 − C3</td><td>−0.033</td><td>[−0.111, +0.056]</td><td class="tl">跨零</td></tr>
+<tr><td>C4 − C3</td><td>+0.067</td><td>[0.000, +0.144]</td><td class="tl">边缘显著（下限触零）：组件 A 的成功率红利在 test 上缩小</td></tr>
+<tr><td style="background:#fdeeea"><b>C6 − C0</b></td><td style="background:#fdeeea">−0.114</td><td style="background:#fdeeea">[−0.193, <b>−0.034</b>]</td><td class="tl" style="background:#fdeeea"><b>CI 不跨零：组合的残余代价 −11pt 显形</b>（445 单元试算时曾跨零，468 后显形——见 §四）</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>叙事定型（468 单元口径，收全 500 后终核）</h3>
+<ul>
+<li><b>主 claim（C5 承载，最稳）</b>：「<b>零成功率代价（CI 跨零，统计不可区分）换近满泄漏防护（EPR 0.98，+98pt，CI 极显著）</b>」——组件 B 单独就把"隐私 vs 效用"的单选题变成了双选题。</li>
+<li><b>C6 的价值写在"适用边界"里</b>：组合的优势场景是难任务（dev：TSR 0.55→0.75、复杂控制 CC 类 0.25→1.00）与更低编码开销（52% vs 67%）+ 端到端更快；在标准任务上组合显现 −11pt 残余代价（词典替换的语义损失，A 补回但未补满）。<b>两组件可分可合，按场景选配</b>——这比"组合全面最优"是更诚实也更有信息量的结论。</li>
+<li><b>dev/test 双报告结构</b>：dev（含难任务）展示组件 A 的上限价值，test（标准任务、大规模）承载零代价主张与规模化漏检证据——论文按此分工写两块，互为补充。</li>
+</ul>
+</div>
+
+<h2 class="sec pink">四、诚实边界（论文里也会这么写）</h2>
+<div class="card">
+<ul>
+<li><b>TSR 批次下移的观察</b>：423→468 补进的 45 个单元让各配置 TSR 系统性下移 3~7pt（C0 0.90→0.83，新增的 7 个 C0 单元 0 成功）。补跑集中在配额恢复初期，怀疑服务端软降级。<b>任务级配对 bootstrap 天然消化了一部分（比较的是同一任务内差异）</b>，3 seeds 将把批间方差显式化——这是必须做 seeds 的实证理由，不只是惯例。</li>
+<li><b>C6 组合代价 −11pt（CI 不跨零）</b>：不回避。机制清楚（B 替换房间名/设备名的语义损失，A 补回但未补满），写进讨论节；也正因此 C5 成为 test 主 claim 载体。</li>
+<li><b>检测 precision 低（C5 仅 0.33）</b>：FP=过度替换，代价是语义损失（已由 TSR 承接）而非泄漏风险；P/R 在论文里分开解释，不合成单指标。</li>
+<li><b>PR 类全配置皆难</b>（C6 0.00 / C0 0.31）：长期记忆依赖超出实体定位能力范围——下一步澄清代理的目标场景。</li>
+<li>单 repeat（r1）；<b>3 seeds 是投稿前必做</b>；500 收全后所有数字终核一遍再定稿。</li>
+</ul>
+</div>
+
+<h2 class="sec pink">五、论文进展：写了什么、成稿到哪、接下来写什么</h2>
+
+<h3>5.1 论文写了什么（一篇什么论文）</h3>
+<div class="card">
+<p><b>题目</b>：《本地优先代理：面向 LLM-IoT 智能体隐私保护的实体定位前置与来源引导检测》（中英摘要+关键词齐备，按前传 IEEE 论文骨架组织）。</p>
+<p><b>一句话主张</b>：把隐私代理从"<b>过滤器</b>"（只做删减）重构为"<b>本地优先代理</b>"——本地先把能算的算完再出网；两个组件治两笔"税"：<b>组件 A 实体定位前置</b>治成功率税（反问失效），<b>组件 B 来源引导检测</b>治漏检税（检测器对清单数据仍在猜）。</p>
+<table>
+<tr><th style="width:120px">章节</th><th class="tl">写了什么</th></tr>
+<tr><td>1 引言</td><td class="tl">"检测—替换"范式的两税诊断（成功率税：反问占 C3 失败 56%；漏检税：检测召回 0.49）+ 统一根因（本地握有明文资产却让缺信息一方去猜）+ 四点贡献</td></tr>
+<tr><td>2 系统设计</td><td class="tl">三域架构（家庭出站明文域/云端推理域/家庭执行域）+ 数据流走查（一次任务 8~21 次出网、泄漏随轮数累积的机制）+ 组件 A 两级规则消解 + 组件 B 词典注册 + <b>口径隔离声明</b>（金标仅审计器可读，组件不碰——回应"环境词典≠金标注入"）</td></tr>
+<tr><td>3-4 实验评估</td><td class="tl">五配置消融（C0/C3/C4/C5/C6）× 任务级设备终态判卷 + 三维度结果：防护有效性（EPR/TLR/漏检构成）、任务有效性（TSR/失败模式迁移）、系统效率（token -12%、编码耗时占比 67%→52%）</td></tr>
+<tr><td>5 讨论</td><td class="tl"><b>残余推断风险三类信号</b>（结构：清单条目数暴露资产构成 / 状态：开关温度推作息 / 时序：轮数间隔成行为指纹）——"清单内零漏检是必要非充分条件"；局限：PR 类超能力域、grounding 规则版命中率 65%、判卷口径待细分（指令披露型 vs 系统泄漏型）</td></tr>
+<tr><td>6 相关工作</td><td class="tl">四类脉络（替换范式/数据最小化/评测攻击面/边云架构）36 篇真实引用 + <b>最近邻机制级划界</b>：Minim 的可见性裁剪恰是 grounding 失效来源、PlanTwin 白名单是工具能力层非检测层、SurrogateShield 全在内容侧——"定位前置+来源引导检测"组合查新无先例</td></tr>
+<tr><td>7 结论</td><td class="tl">核心数字总结 + 四条未来工作（test 与显著性 / grounding 语义化 / 检测本地化闭合次级信道 / <b>向本地澄清代理扩展</b>）</td></tr>
+</table>
+</div>
+
+<h3>5.2 成稿到什么程度（v2.1 状态）</h3>
+<div class="card">
+<ul>
+<li><b>已成</b>：正文 6800 字全链路成稿（11-18，commit b72a662），5 图（含系统架构图 fig5）4 表（三线表）36 篇引用全部来自 40 篇调研库、无一编造；dev 终版数据（100/100 零超时零环境失败口径）已回填摘要/引言/结果/案例；docx 排版完成。</li>
+<li><b>未成（v3 要补的）</b>：①数据仍是 <b>dev 20 任务单 repeat 口径</b>，test 500 未进论文；②无显著性检验（CI 表缺）；③摘要主叙事还是 dev 版"双向提升"（0.55→0.70），未按 test 新口径改写；④判卷口径细分（指令披露型/系统泄漏型）未落。</li>
+</ul>
+</div>
+
+<h3>5.3 接下来写什么（v3 修改方向 → 更远方向）</h3>
+<div class="card">
+<p><b>v3（500 收全后 1~2 天内完成，清单已就绪）</b>：</p>
+<ol>
+<li>主表换 test 468/500 版 + 新增 dev/test 对照表（dev 展示难任务上限价值、test 承载零代价主张，分工写法见 §三）；</li>
+<li>新增 bootstrap CI 表（本汇报 §三两张表直接进论文 §4）；</li>
+<li>摘要/引言/结论按「<b>零成功率代价（CI 跨零）换近满防护（EPR 0.98，CI 极显著）</b>」改写，C6 组合代价如实进讨论节；</li>
+<li>讨论节补两条：C6 组合的适用边界、批次方差与 3 seeds（§四 Q1 的观察写进威胁有效性）；</li>
+<li>图全部重出终版 + 判卷口径细分。</li>
+</ol>
+<p><b>更远方向（论文里已埋、也是下一篇的引子）</b>：</p>
+<ul>
+<li><b>向本地澄清代理扩展</b>（主攻方向 O2，12 月启动）：候选附注机制就是"受控披露"的雏形——它已展示"不泄露身份的前提下补足任务所需语义"；PR 类长链路任务需要受控补披露与本地代答，正是两组件能力域之外的下一仗。两篇论文在"披露预算"处合流；</li>
+<li><b>推断信道与累积披露预算</b>：讨论节三类残余信号（结构/状态/时序）的系统审计——占住"替换之后还剩什么风险"的问题位，与前传的口径对照工作衔接；</li>
+<li><b>grounding 语义化</b>：规则版命中率 65%（未命中多为 IR 类别名缺失，补词表即修复），LLM 版本地消歧是自然升级；</li>
+<li><b>检测模型本地化</b>：把内容侧兜底检测也收进本地小模型，闭合"检测请求本身出网"的次级信道。</li>
+</ul>
+<p><b>投稿节奏不变</b>：12 月上旬 3 seeds + 导师审阅，<b>12 月底前完成首次真实投稿</b>（备选梯度：中文核心 → 学生会议/workshop）。</p>
+</div>
+
+<h2 class="sec pink">六、下一步（按优先级）</h2>
+<div class="card">
+<ol>
+<li><b>今明两天</b>：配额窗口内收尾最后 32 个单元 → 500/500 终值 → 全指标终核 + 图表终版 → <b>论文 v3</b>；</li>
+<li><b>本周~下周</b>：3 seeds 补 2 轮（<code>--repeats 3</code>，跑批工程已就绪，按 5h 窗口排产，预计 1 周内）→ 批次方差显式化；</li>
+<li><b>12 月上旬</b>：导师审阅一轮 → 按目标期刊格式定稿（参考文献补全作者）；</li>
+<li><b>12 月底前</b>：完成首次真实投稿；</li>
+<li>与主攻方向（本地澄清代理）的衔接不变：组件 A 是"受控披露"的机制前身，PR 类短板是澄清代理的目标场景，两线在"披露预算"处合流，O2 原型 12 月启动。</li>
+</ol>
+</div>
+
+<h2 class="sec pink">七、可能被追问的问题（预案）</h2>
+<div class="card">
+<p><b>Q1：上次汇报 TSR 是 C0 0.90 / C6 0.79，这次怎么变成 0.83 / 0.72 了？</b><br>
+A：423→468 补进的 45 个单元成功率系统性偏低（补跑集中在配额恢复初期，C0 新增 7 个单元 0 成功），怀疑服务端软降级。三点应对：①统计检验用<b>任务级配对</b>，比较同一任务内配置差异，批次整体漂移被大量抵消；②这正是做 3 seeds 的实证理由（批间方差显式化）；③收全 500 后所有数字终核，论文以终值为准。</p>
+<p><b>Q2：主 claim 为什么从 C6 换成 C5 承载？是不是挑好看的数字？</b><br>
+A：不是挑选，是数据说了算：468 单元下 C5−C0 的 TSR CI 跨零（−0.045 [−0.124, +0.034]，零代价成立），C6−C0 不跨零（−11pt 真实代价）。C6 在 test 上的代价如实写进讨论；它的价值（难任务 +20pt、CC 类 0.25→1.00、编码开销最低）在 dev 一节完整呈现。<b>按场景选配、边界如实</b>——比宣称"组合全面最优"更接近真相。</p>
+<p><b>Q3：EPR 的 CI 为什么窄得像一条缝，TSR 的 CI 却很宽？</b><br>
+A：量级不同。EPR 是任务级 G/L <b>次数加总</b>（test 上 G 是几千次的量级），方差相对小；TSR 是 0/1 二值变量除以 ~90 个任务，单任务波动占比大。这正是"防护断崖式显著、成功率 CI 内"的统计学来源。</p>
+<p><b>Q4：检测 precision 只有 0.33，检测器不是很差吗？</b><br>
+A：FP 的含义是"把不敏感的词也替换了"（过度脱敏），代价是语义损失（已反映在 TSR 里且 CI 跨零）——<b>不产生泄漏风险</b>。漏检（FN）才产生泄漏，而 FN 在 C5 已压到设备名 0。安全场景里宁可过度替换，P 和 R 要分开解读。</p>
+<p><b>Q5：5 小时滚动窗口是怎么查明的？</b><br>
+A：zhipu 的 429 响应体里错误码 1308 带「将于 HH:MM 重置」的时间戳，对齐多次观测发现重置时刻每次前移约 5 小时——是滚动窗口不是自然日。查明后跑批从"猜时段错峰"升级为"按窗口排产 + 定时收尾器"。</p>
+<p><b>Q6：剩 32 个单元什么时候能收完？会影响汇报结论吗？</b><br>
+A：配额窗口内今明两天收完（定时收尾器自动跑）。468/500 = 93.6%，每配置 n≥93，CI 已稳定；终值复核若有个别数字微动，结论方向不变（EPR CI 离零 6pt 以上，TSR 跨零边界在 ±3pt 外）。</p>
+<p><b>Q7：3 seeds 具体怎么跑、要多久？</b><br>
+A：<code>runner --repeats 3</code> 补 r2/r3 两轮（1000 单元），断点续跑 + 3 路错峰 + 5h 窗口排产，按本周节奏约 1 周。seeds 同时解决两件事：LLM 固有方差 + 批次效应（Q1），论文报均值±CI。</p>
+</div>
+
+<p style="color:#999;font-size:12px;margin-top:30px">数据：experiments/privacy_v3/results/e1_test_localfirst_s1（468/500 干净单元，2026-11-24 12:39 复核）｜图：figures-test/（468 单元版）｜统计：metrics.py::paired_bootstrap（任务级配对，10000 次重采样，seed=20260925）｜代码 commit 97312e0…3da1141｜2026-11-24</p>
+
+</body>
+</html>

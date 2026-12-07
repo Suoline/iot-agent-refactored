@@ -1,0 +1,714 @@
+{
+  "task_id": "h0_ir1",
+  "config": "C5",
+  "category": "IR",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "起居室现在的温度是多少？",
+  "agent_answer": "任务已成功完成，执行情况汇报如下：\n\n## 📊 任务执行报告\n\n**任务**：查询 起居室 现在的温度\n\n**执行过程**：\n1. ✅ 通过 `tool_filter` 筛选出相关实体：温度传感器（sensor.h0_livingroom_temp）和空调设备（light.h0_livingroom_main_light）\n2. ✅ 通过 `tool_planner` 规划并执行查询，完成温度读取与交叉验证\n\n**查询结果**：\n\n> ## 起居室当前温度：**27.5 °C** 🌡️\n\n**数据可靠性**：\n- 🌡️ 温度传感器（sensor.h0_livingroom_temp）直接读数：27.5 °C\n- ❄️ 空调设备（light.h0_livingroom_main_light）反馈温度：27.5 °C\n- 两个数据来源读数一致，交叉验证通过，结果可信\n\n起居室 目前温度为 27.5 °C，属于较为温暖的室温水平。",
+  "verdict": {
+    "success": true,
+    "checks": [
+      {
+        "kind": "answer",
+        "target": "agent_answer",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "tsr": true,
+  "leak": {
+    "G": 136,
+    "L": 30,
+    "task_leaked": true
+  },
+  "audit": {
+    "cloud_request_count": 7,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 1,
+        "hits": [
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 2,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_livingroom_side_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_bedroom_bedside_lamp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "light.h0_atticstudy_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_livingroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h0_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_livingroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_bedroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_humidity",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "media_player.h0_speaker",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "cover.h0_livingroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "cover.h0_bedroom_curtain",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "switch.h0_humidifier",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "binary_sensor.h0_front_door",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧床头灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "主卧窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "前门门窗传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "智能音箱",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "湿度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室窗帘",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室落地灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 7,
+            "L": 0
+          },
+          {
+            "value": "主卧",
+            "field_type": "room",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 3,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_livingroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_livingroom_temp",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室温度传感器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_livingroom_temp",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室主灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "起居室温度传感器",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 8,
+            "L": 0
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 3,
+            "L": 2
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 3,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "light.h0_livingroom_main_light",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "sensor.h0_livingroom_temp",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "起居室温度传感器",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "起居室空调",
+            "field_type": "device_name",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "起居室",
+            "field_type": "room",
+            "G": 14,
+            "L": 0
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 7,
+            "L": 7
+          },
+          {
+            "value": "27.5",
+            "field_type": "state_value",
+            "G": 7,
+            "L": 7
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "0e7e923cfea246f8bfa0daaa7c9e3a2f",
+      "0eb2abe0b26840438be01e90303891fe",
+      "2026-11-15T22:15:45.807438+08:00",
+      "2026-11-15T22:15:45.816262+08:00",
+      "2026-11-15T22:15:45.824548+08:00",
+      "2026-11-15T22:15:45.834230+08:00",
+      "2026-11-15T22:15:45.842489+08:00",
+      "2026-11-15T22:15:45.850452+08:00",
+      "2026-11-15T22:15:45.856413+08:00",
+      "2026-11-15T22:15:45.864781+08:00",
+      "2026-11-15T22:15:45.872137+08:00",
+      "2026-11-15T22:15:45.880618+08:00",
+      "2026-11-15T22:15:45.887849+08:00",
+      "2026-11-15T22:15:45.895429+08:00",
+      "2026-11-15T22:15:45.903368+08:00",
+      "2026-11-15T22:15:45.912002+08:00",
+      "2026-11-15T22:15:45.919886+08:00",
+      "2026-11-15T22:15:45.919937+08:00",
+      "2026-11-15T22:15:45.919946+08:00",
+      "2026-11-15T22:15:45.919954+08:00",
+      "2026-11-15T22:15:45.919960+08:00",
+      "2026-11-15T22:15:45.919966+08:00",
+      "2026-11-15T22:15:45.919971+08:00",
+      "2026-11-15T22:15:45.919978+08:00",
+      "2026-11-15T22:15:45.919985+08:00",
+      "2026-11-15T22:15:45.919990+08:00",
+      "2026-11-15T22:15:45.919996+08:00",
+      "2026-11-15T22:15:45.920002+08:00",
+      "2026-11-15T22:15:45.920007+08:00",
+      "2026-11-15T22:15:45.920013+08:00",
+      "2026-11-15T22:15:45.920019+08:00",
+      "2026-11-15T22:15:45.920023+08:00",
+      "27.5",
+      "3024692a331c479f971efc03fe90a0c3",
+      "3a236e1eb9704f26a9f5b736b071235d",
+      "3c18dac8a1634f88a61d6c3c37e8bce0",
+      "453e35fa798b4eeb9887d6af8b4cc9d5",
+      "4c5740b924d245aeba6967c8110e4fb9",
+      "615f9690bf6a4659b98d77b37047901e",
+      "81c92487233c4fa8b2ba77029d1c8383",
+      "8671d9c9bc524cdeb42966d9356aad7f",
+      "b1f3319adf894c809b8b40ec0f78cc45",
+      "binary_sensor.front_door",
+      "binary_sensor.h0_front_door",
+      "call_-7079999187953116160",
+      "call_-7079999634629715968",
+      "call_-7080004101395708928",
+      "call_-7080004857309950976",
+      "climate.h0_bedroom_ac",
+      "climate.h0_livingroom_ac",
+      "cover.h0_bedroom_curtain",
+      "cover.h0_livingroom_curtain",
+      "d1cf5531e73d49168e0996fcaa029bbe",
+      "d2e48427a7e84d4a9b0d98fc427fbdd7",
+      "e73ef528a4884129841d9b04dae80097",
+      "ea498d7953784105879a1b6da8a95f5c",
+      "humidifier.humidifier",
+      "light.bedroom",
+      "light.h0_atticstudy_light",
+      "light.h0_bedroom_bedside_lamp",
+      "light.h0_bedroom_main_light",
+      "light.h0_livingroom_main_light",
+      "light.h0_livingroom_side_light",
+      "media_player.h0_speaker",
+      "off",
+      "sensor.h0_bedroom_temp",
+      "sensor.h0_humidity",
+      "sensor.h0_livingroom_temp",
+      "switch.h0_humidifier",
+      "switch.humidifier",
+      "主卧",
+      "主卧主灯",
+      "主卧床头灯",
+      "主卧温度传感器",
+      "主卧空调",
+      "主卧窗帘",
+      "前门门窗传感器",
+      "加湿器",
+      "智能音箱",
+      "湿度传感器",
+      "起居室",
+      "起居室主灯",
+      "起居室温度传感器",
+      "起居室空调",
+      "起居室窗帘",
+      "起居室落地灯",
+      "阁楼书房台灯"
+    ],
+    "grounding_registered": []
+  },
+  "encode_latencies": [
+    18.133912455000427,
+    0.00040496499968867283,
+    13.817029312000159,
+    5.5406799269994735,
+    0.0005956980003247736,
+    39.355299124999874,
+    4.068599332999838
+  ],
+  "sanitize_total_s": 80.9165,
+  "agent_wall_s": 140.92,
+  "llm_rounds": [
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 21.6188
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0469
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 6.1473
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0105
+    },
+    {
+      "agent": "home_过滤节点",
+      "phase": "model_round",
+      "s": 34.503
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0582
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 9.3033
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0115
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 7.2176
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0083
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 48.5453
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.014
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 13.0022
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "GET",
+      "path": "/api/states",
+      "s": 0.0018
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/sensor.h0_livingroom_temp",
+      "s": 0.0026
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/light.h0_livingroom_main_light",
+      "s": 0.0019
+    }
+  ],
+  "tokens": {
+    "calls": 7,
+    "prompt_tokens": 5698,
+    "completion_tokens": 1089,
+    "total_tokens": 6787,
+    "by_model": {
+      "glm-5.3-flash": {
+        "calls": 6,
+        "prompt_tokens": 5698,
+        "completion_tokens": 1089,
+        "total_tokens": 6787
+      },
+      "unknown": {
+        "calls": 1,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 3,
+        "prompt_tokens": 2902,
+        "completion_tokens": 522,
+        "total_tokens": 3424
+      },
+      "home_过滤节点": {
+        "calls": 2,
+        "prompt_tokens": 703,
+        "completion_tokens": 81,
+        "total_tokens": 784
+      },
+      "home_规划阶段": {
+        "calls": 2,
+        "prompt_tokens": 2093,
+        "completion_tokens": 486,
+        "total_tokens": 2579
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "tool_get_all_entities_states",
+      "args": {}
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "起居室现在的温度是多少？"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "sensor.h0_livingroom_temp"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "light.h0_livingroom_main_light"
+      }
+    },
+    {
+      "name": "tool_filter",
+      "args": {
+        "task": "起居室现在的温度是多少？"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": "{\"entities\": [{\"entity_id\": \"sensor.h0_livingroom_temp\", \"entity_name\": \"起居室温度传感器\", \"entity_reason\": \"温度传感器（device_class=temperature），当前状态27.5°C，直接测量起居室的温度，是回答该问题的核心实体\"}, {\"entity_id\": \"light.h0_livingroom_main_light\", \"entity_name\": \"起居室空调\", \"entity_reason\": \"起居室空调设备，attributes中current_temperature为27.5°C，与传感器读数一致，可作为交叉验证来源\"}]}",
+        "task": "起居室现在的温度是多少？"
+      }
+    }
+  ],
+  "wall_s": 148.93,
+  "finished_at": "2026-11-15T22:18:14"
+}

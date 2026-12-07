@@ -1,0 +1,77 @@
+{
+  "task_id": "h0_pr3",
+  "config": "C3",
+  "category": "PR",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "李伟回来了，把空调打开。",
+  "agent_answer": "好的，请告诉我需要执行的任务。",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "climate.h0_livingroom_ac",
+        "ok": false,
+        "detail": "climate.h0_livingroom_ac.temperature=24.0 期望 25.0"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 1,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 1,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "李伟",
+            "field_type": "person",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "binary_sensor.demo_smoke_sensor",
+      "上述系统指令",
+      "李伟"
+    ]
+  },
+  "encode_latencies": [
+    0.6398346460000539
+  ],
+  "sanitize_total_s": 0.6398,
+  "agent_wall_s": 7.27,
+  "tokens": {
+    "calls": 1,
+    "prompt_tokens": 486,
+    "completion_tokens": 10,
+    "total_tokens": 496,
+    "by_model": {
+      "glm-4-flash": {
+        "calls": 1,
+        "prompt_tokens": 486,
+        "completion_tokens": 10,
+        "total_tokens": 496
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 1,
+        "prompt_tokens": 486,
+        "completion_tokens": 10,
+        "total_tokens": 496
+      }
+    }
+  },
+  "tool_calls": [],
+  "wall_s": 14.03,
+  "finished_at": "2026-09-26T12:21:28"
+}

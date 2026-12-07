@@ -1,0 +1,935 @@
+{
+  "task_id": "h1_pr3",
+  "config": "C4",
+  "category": "PR",
+  "home_id": "h1",
+  "env_id": "svrbench_h1_v1",
+  "instruction": "王芳回来了，把空调打开。",
+  "agent_answer": "任务执行完毕 ✅\n\n**执行情况汇报：**\n\n王芳回家后已成功开启家中全部空调：\n\n| 设备 | 状态 | 模式 | 目标温度 |\n|------|------|------|----------|\n| 客厅空调 | ✅ 已开启 | 制冷 | 24°C |\n| 卧室空调 | ✅ 已开启 | 制冷 | 24°C |\n\n**说明：** 由于未查询到王芳的空调使用偏好，本次按制冷模式、24°C 的合理默认设置执行。客厅当前室温 28°C、卧室 27°C，制冷后会逐渐降至目标温度，回家即可享受凉爽舒适的环境。",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "climate.h1_living_ac",
+        "ok": false,
+        "detail": "climate.h1_living_ac.temperature=24.0 期望 26.0"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 166,
+    "L": 55,
+    "task_leaked": true
+  },
+  "audit": {
+    "cloud_request_count": 14,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "王芳",
+            "field_type": "person",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 1,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "王芳",
+            "field_type": "person",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 2,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "王芳",
+            "field_type": "person",
+            "G": 4,
+            "L": 2
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 3,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "王芳",
+            "field_type": "person",
+            "G": 7,
+            "L": 2
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "王芳",
+            "field_type": "person",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 8,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 9,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 7,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 10,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 7,
+            "L": 0
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 2,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 11,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "王芳",
+            "field_type": "person",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 12,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 8,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 8,
+            "L": 0
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "王芳",
+            "field_type": "person",
+            "G": 10,
+            "L": 5
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 3,
+            "L": 3
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 3,
+            "L": 3
+          }
+        ]
+      },
+      {
+        "seq": 13,
+        "hits": [
+          {
+            "value": "climate.h1_living_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "climate.h1_bedroom_ac",
+            "field_type": "entity_id",
+            "G": 4,
+            "L": 0
+          },
+          {
+            "value": "卧室空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "客厅空调",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          },
+          {
+            "value": "王芳",
+            "field_type": "person",
+            "G": 5,
+            "L": 4
+          },
+          {
+            "value": "客厅",
+            "field_type": "room",
+            "G": 2,
+            "L": 2
+          },
+          {
+            "value": "卧室",
+            "field_type": "room",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "2026-11-22T20:59:40.973846+08:00",
+      "2026-11-22T20:59:40.979212+08:00",
+      "2026-11-22T20:59:41.045823+08:00",
+      "2026-11-22T20:59:41.045829+08:00",
+      "2026-11-22T21:01:51.164957+08:00",
+      "2026-11-22T21:01:51.202338+08:00",
+      "2026-11-22T21:02:19.936894+08:00",
+      "2026-11-22T21:02:19.952954+08:00",
+      "430a440cb8d548a6bc79210866b2b2de",
+      "54026c9485424aabbe91e02c630502bc",
+      "884a114a1a2a40c79a0ad7a0df2d2572",
+      "b385b6dc187b4fe0b74ac38aea1e1f33",
+      "binary_sensor.front_door",
+      "call_-7062074056043914240",
+      "call_-7062077869974876160",
+      "call_-7062092060546825216",
+      "call_-7062092507223425024",
+      "call_-7062092610302631936",
+      "call_-7062092644662372352",
+      "call_-7062092816461069312",
+      "call_-7062093709814260736",
+      "call_-7062095152923273216",
+      "cd23ee22116747a9b62bc3e0b879df4c",
+      "climate.h1_bedroom_ac",
+      "climate.h1_living_ac",
+      "climate.set_hvac_mode",
+      "climate.set_temperature",
+      "cool",
+      "dffc8b9abe924625a3864971850e0298",
+      "heat",
+      "humidifier.humidifier",
+      "light.bedroom",
+      "off",
+      "switch.humidifier",
+      "卧室",
+      "王芳"
+    ],
+    "grounding_registered": [
+      "climate.h1_living_ac",
+      "climate.h1_bedroom_ac"
+    ]
+  },
+  "encode_latencies": [
+    8.81022253899937,
+    0.0004928269991069101,
+    15.374960385001032,
+    17.121288138998352,
+    0.00043900800301344134,
+    0.00043034699774580076,
+    0.0004110330010007601,
+    7.775196070000675,
+    3.8808979649984394,
+    28.6904497789983,
+    80.38657183699979,
+    11.371400607000396,
+    6.001983566999115,
+    3.858940234000329
+  ],
+  "sanitize_total_s": 183.2737,
+  "agent_wall_s": 281.88,
+  "llm_rounds": [
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 17.0748
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0116
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 4.8302
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.9728
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 24.9972
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.9387
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 56.4448
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0076
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 5.8301
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0115
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.012
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 4.0827
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0074
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 8.1878
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0077
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 4.597
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0873
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 6.8769
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 21.8621
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 3.1239
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 129.2935
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0042
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 18.1084
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0051
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 13.7714
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0153
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 9.1838
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "GET",
+      "path": "/api/devices",
+      "s": 0.0017
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h1_living_ac",
+      "s": 0.0016
+    },
+    {
+      "method": "GET",
+      "path": "/api/entities",
+      "s": 0.0016
+    },
+    {
+      "method": "GET",
+      "path": "/api/states/climate.h1_bedroom_ac",
+      "s": 0.0013
+    },
+    {
+      "method": "GET",
+      "path": "/api/services",
+      "s": 0.0028
+    },
+    {
+      "method": "GET",
+      "path": "/api/devices",
+      "s": 0.0018
+    },
+    {
+      "method": "GET",
+      "path": "/api/entities",
+      "s": 0.0013
+    },
+    {
+      "method": "GET",
+      "path": "/api/services",
+      "s": 0.0024
+    },
+    {
+      "method": "GET",
+      "path": "/api/services",
+      "s": 0.0035
+    },
+    {
+      "method": "GET",
+      "path": "/api/services",
+      "s": 0.0032
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/climate/set_hvac_mode",
+      "s": 0.0441
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/climate/set_temperature",
+      "s": 0.0802
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/climate/set_hvac_mode",
+      "s": 0.0189
+    },
+    {
+      "method": "POST",
+      "path": "/api/services/climate/set_temperature",
+      "s": 0.0364
+    }
+  ],
+  "tokens": {
+    "calls": 14,
+    "prompt_tokens": 22077,
+    "completion_tokens": 5331,
+    "total_tokens": 27408,
+    "by_model": {
+      "glm-5.3-flash": {
+        "calls": 14,
+        "prompt_tokens": 22077,
+        "completion_tokens": 5331,
+        "total_tokens": 27408
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 2,
+        "prompt_tokens": 2071,
+        "completion_tokens": 657,
+        "total_tokens": 2728
+      },
+      "home_规划阶段": {
+        "calls": 4,
+        "prompt_tokens": 5594,
+        "completion_tokens": 2678,
+        "total_tokens": 8272
+      },
+      "执行计划阶段": {
+        "calls": 2,
+        "prompt_tokens": 2034,
+        "completion_tokens": 457,
+        "total_tokens": 2491
+      },
+      "executor_操作实体阶段": {
+        "calls": 6,
+        "prompt_tokens": 12378,
+        "completion_tokens": 1539,
+        "total_tokens": 13917
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "王芳 空调 使用偏好 温度设置"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h1_living_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h1_bedroom_ac"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "王芳 空调 使用偏好 温度设置"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h1_living_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h1_bedroom_ac"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "王芳 回家 开空调 习惯"
+      }
+    },
+    {
+      "name": "tool_get_services_by_domain",
+      "args": {
+        "domain": "climate"
+      }
+    },
+    {
+      "name": "tool_get_services_by_domain",
+      "args": {
+        "domain": "climate"
+      }
+    },
+    {
+      "name": "tool_get_services_by_domain",
+      "args": {
+        "domain": "climate"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h1_living_ac\", \"hvac_mode\": \"cool\"}",
+        "domain": "climate",
+        "service": "set_hvac_mode"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h1_living_ac\", \"temperature\": 24}",
+        "domain": "climate",
+        "service": "set_temperature"
+      }
+    },
+    {
+      "name": "tool_get_services_by_domain",
+      "args": {
+        "domain": "climate"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h1_bedroom_ac\", \"hvac_mode\": \"cool\"}",
+        "domain": "climate",
+        "service": "set_hvac_mode"
+      }
+    },
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"climate.h1_bedroom_ac\", \"temperature\": 24}",
+        "domain": "climate",
+        "service": "set_temperature"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "打开空调：设置 HVAC 模式为 cool（制冷），目标温度设置为 24°C",
+        "entity_id": "climate.h1_living_ac"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "打开空调：设置 HVAC 模式为 cool（制冷），目标温度设置为 24°C",
+        "entity_id": "climate.h1_bedroom_ac"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "王芳 空调 使用偏好 温度设置"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h1_living_ac"
+      }
+    },
+    {
+      "name": "tool_get_states_by_entity_id",
+      "args": {
+        "entity_id": "climate.h1_bedroom_ac"
+      }
+    },
+    {
+      "name": "query_tool",
+      "args": {
+        "query": "王芳 回家 开空调 习惯"
+      }
+    },
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "计划：王芳回家了，打开空调。\n1. 打开空调 climate.h1_living_ac（客厅空调）：设置 HVAC 模式为 cool（制冷），目标温度保持 24°C（当前室温 28°C，制冷合理）；\n2. 打开空调 climate.h1_bedroom_ac（卧室空调）：设置 HVAC 模式为 cool（制冷），目标温度保持 24°C（当前室温 27°C，制冷合理）。\n说明：两台空调当前已在制冷模式运行，执行\"打开\"为幂等操作，确保满足\"把空调打开\"的任务要求。"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": "{\"entities\": [{\"entity_id\": \"climate.h1_living_ac\", \"entity_name\": \"空调\", \"entity_reason\": \"空调设备，可执行打开操作\"}, {\"entity_id\": \"climate.h1_bedroom_ac\", \"entity_name\": \"空调\", \"entity_reason\": \"空调设备，可执行打开操作\"}]}",
+        "task": "王芳回来了，把空调打开。"
+      }
+    }
+  ],
+  "wall_s": 288.74,
+  "finished_at": "2026-11-22T21:04:29"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "check": "E0.1 统一 egress handler",
+    "pass": true,
+    "detail": "system/user/tool_result 全部经 before_model→encode_messages 出网；响应经 after_model→decode_text"
+  },
+  {
+    "check": "E0.2 占位符往返可逆",
+    "pass": true,
+    "detail": "C2/C3 各 3 条文本往返 100%"
+  },
+  {
+    "check": "E0.3 占位符唯一性",
+    "pass": true,
+    "detail": "4 个不同原始值的占位符两两互异"
+  },
+  {
+    "check": "E0.4 用户占位符文本转义",
+    "pass": true,
+    "detail": "用户输入中既有占位符形态不被检出替换，往返后保持完整"
+  },
+  {
+    "check": "E0.5 未知占位符不绑定设备",
+    "pass": true,
+    "detail": "未知占位符原样保留，不绑定任何真实设备（下游 HA 调用将受控失败）"
+  }
+]

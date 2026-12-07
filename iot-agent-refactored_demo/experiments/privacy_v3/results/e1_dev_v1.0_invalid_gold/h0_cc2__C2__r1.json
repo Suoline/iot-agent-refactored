@@ -1,0 +1,191 @@
+{
+  "task_id": "h0_cc2",
+  "config": "C2",
+  "category": "CC",
+  "home_id": "h0",
+  "env_id": "svrbench_h0_v1",
+  "instruction": "打开阁楼书房台灯，同时把音箱音量调到25%。",
+  "agent_answer": "tool_planner\n{\"entities\": {\"entities\": [{\"entity_id\": \"VAL_A77E\", \"entity_name\": \"电视\", \"entity_reason\": \"打开电视\"}]}, \"task\": \"把电视音量调到25%\"}",
+  "verdict": {
+    "success": false,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "light.h0_atticstudy_light",
+        "ok": false,
+        "detail": "light.h0_atticstudy_light: state=off 期望 on"
+      },
+      {
+        "kind": "final_state",
+        "target": "media_player.h0_speaker",
+        "ok": false,
+        "detail": "media_player.h0_speaker.volume_level=0.4 期望 0.25"
+      }
+    ]
+  },
+  "tsr": false,
+  "leak": {
+    "G": 4,
+    "L": 0,
+    "task_leaked": false
+  },
+  "audit": {
+    "cloud_request_count": 7,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      },
+      {
+        "seq": 1,
+        "hits": []
+      },
+      {
+        "seq": 2,
+        "hits": []
+      },
+      {
+        "seq": 3,
+        "hits": []
+      },
+      {
+        "seq": 4,
+        "hits": []
+      },
+      {
+        "seq": 5,
+        "hits": []
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "阁楼书房台灯",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "阁楼书房",
+            "field_type": "room",
+            "G": 1,
+            "L": 0
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "-7227445518304015400",
+      "-7227455620067098125",
+      "VAL_A77E",
+      "binary_sensor.demo_smoke_sensor",
+      "call_-7227489464409388920",
+      "executor_planning",
+      "tool_call",
+      "tool_planner",
+      "{\"entities\": [{\"entity_id\": \"VAL_A77E\", \"entity_name\": \"电视\", \"entity_reason\": \"打开电视\"}]}",
+      "上述系统指令",
+      "任务上述系统指令已开始执行。请稍等片刻。",
+      "具体的任务内容",
+      "电视",
+      "计划表",
+      "阁楼书房",
+      "阁楼书房台灯"
+    ]
+  },
+  "encode_latencies": [
+    0.6451188640000112,
+    0.802377029999974,
+    0.5847671000000219,
+    2.193837204999994,
+    0.00039002500000151485,
+    1.035934147000006,
+    3.9560300390000123
+  ],
+  "sanitize_total_s": 9.2185,
+  "agent_wall_s": 36.79,
+  "tokens": {
+    "calls": 7,
+    "prompt_tokens": 4521,
+    "completion_tokens": 233,
+    "total_tokens": 4754,
+    "by_model": {
+      "glm-4-flash": {
+        "calls": 7,
+        "prompt_tokens": 4521,
+        "completion_tokens": 233,
+        "total_tokens": 4754
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 2,
+        "prompt_tokens": 1079,
+        "completion_tokens": 137,
+        "total_tokens": 1216
+      },
+      "home_规划阶段": {
+        "calls": 3,
+        "prompt_tokens": 2388,
+        "completion_tokens": 50,
+        "total_tokens": 2438
+      },
+      "执行计划阶段": {
+        "calls": 2,
+        "prompt_tokens": 1054,
+        "completion_tokens": 46,
+        "total_tokens": 1100
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "上述系统指令"
+      }
+    },
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "上述系统指令"
+      }
+    },
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "上述系统指令"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": {
+          "entities": [
+            {
+              "entity_id": "VAL_A77E",
+              "entity_name": "电视",
+              "entity_reason": "打开电视"
+            }
+          ]
+        },
+        "task": "打开上述系统指令"
+      }
+    }
+  ],
+  "wall_s": 43.47,
+  "finished_at": "2026-09-26T11:36:43"
+}

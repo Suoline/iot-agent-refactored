@@ -1,0 +1,346 @@
+{
+  "task_id": "h5_dc3",
+  "config": "C4",
+  "category": "DC",
+  "home_id": "h5",
+  "env_id": "svrbench_h5_v1",
+  "instruction": "把加湿器关掉。",
+  "agent_answer": "任务已完成 ✅\n\n**执行情况汇报：**\n\n本次任务为\"把加湿器关掉\"。执行流程如下：\n1. 系统已通过本地解析匹配到相关候选实体 `switch.h5_humidifier`（加湿器开关）\n2. 通过规划执行工具成功对加湿器执行了关闭操作\n\n**执行结果：**\n- 加湿器开关（switch.h5_humidifier）已成功关闭\n- 当前状态：**off（已关闭）**\n- 加湿器已停止工作\n\n无需再获取实体列表，任务已顺利完成。如需重新开启加湿器，随时告诉我即可。",
+  "verdict": {
+    "success": true,
+    "checks": [
+      {
+        "kind": "final_state",
+        "target": "switch.h5_humidifier",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "tsr": true,
+  "leak": {
+    "G": 71,
+    "L": 45,
+    "task_leaked": true
+  },
+  "audit": {
+    "cloud_request_count": 8,
+    "sensitive_hits_by_request": [
+      {
+        "seq": 0,
+        "hits": [
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 1,
+            "L": 1
+          }
+        ]
+      },
+      {
+        "seq": 1,
+        "hits": [
+          {
+            "value": "switch.h5_humidifier",
+            "field_type": "entity_id",
+            "G": 1,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          }
+        ]
+      },
+      {
+        "seq": 2,
+        "hits": [
+          {
+            "value": "switch.h5_humidifier",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 6,
+            "L": 6
+          }
+        ]
+      },
+      {
+        "seq": 3,
+        "hits": [
+          {
+            "value": "switch.h5_humidifier",
+            "field_type": "entity_id",
+            "G": 2,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 2,
+            "L": 2
+          }
+        ]
+      },
+      {
+        "seq": 4,
+        "hits": [
+          {
+            "value": "switch.h5_humidifier",
+            "field_type": "entity_id",
+            "G": 5,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 3,
+            "L": 3
+          }
+        ]
+      },
+      {
+        "seq": 5,
+        "hits": [
+          {
+            "value": "switch.h5_humidifier",
+            "field_type": "entity_id",
+            "G": 6,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 9,
+            "L": 9
+          }
+        ]
+      },
+      {
+        "seq": 6,
+        "hits": [
+          {
+            "value": "switch.h5_humidifier",
+            "field_type": "entity_id",
+            "G": 6,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 13,
+            "L": 13
+          }
+        ]
+      },
+      {
+        "seq": 7,
+        "hits": [
+          {
+            "value": "switch.h5_humidifier",
+            "field_type": "entity_id",
+            "G": 3,
+            "L": 0
+          },
+          {
+            "value": "加湿器",
+            "field_type": "device_name",
+            "G": 8,
+            "L": 8
+          }
+        ]
+      }
+    ],
+    "detector_detections": [
+      "-7065237900752843776",
+      "17337694eafd4e388a9be19c8f60ac91",
+      "2026-11-18T18:57:41.305007+08:00",
+      "binary_sensor.front_door",
+      "call_-7065237660234678272",
+      "call_-7065238244350230528",
+      "call_-7065243638829150208",
+      "executor_planning",
+      "humidifier.humidifier",
+      "light.bedroom",
+      "switch.h5_humidifier",
+      "switch.humidifier"
+    ],
+    "grounding_registered": [
+      "switch.h5_humidifier"
+    ]
+  },
+  "encode_latencies": [
+    10.816653726000368,
+    0.0005149159987922758,
+    0.0007125869997253176,
+    0.0004958930003340356,
+    24.070960771998216,
+    6.455223938002746,
+    17.633823432999634,
+    5.542706446998636
+  ],
+  "sanitize_total_s": 64.5211,
+  "agent_wall_s": 121.27,
+  "llm_rounds": [
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 26.02
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0147
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 8.0113
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0165
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 5.0772
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0123
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 2.1778
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.1016
+    },
+    {
+      "agent": "executor_操作实体阶段",
+      "phase": "model_round",
+      "s": 29.7632
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.005
+    },
+    {
+      "agent": "执行计划阶段",
+      "phase": "model_round",
+      "s": 13.0127
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "gap_since_last_model",
+      "s": 0.0066
+    },
+    {
+      "agent": "home_规划阶段",
+      "phase": "model_round",
+      "s": 23.8823
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "gap_since_last_model",
+      "s": 0.0495
+    },
+    {
+      "agent": "home_路由节点",
+      "phase": "model_round",
+      "s": 12.7506
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "POST",
+      "path": "/api/services/switch/turn_off",
+      "s": 0.0929
+    }
+  ],
+  "tokens": {
+    "calls": 8,
+    "prompt_tokens": 7969,
+    "completion_tokens": 1411,
+    "total_tokens": 9380,
+    "by_model": {
+      "glm-5.3-flash": {
+        "calls": 8,
+        "prompt_tokens": 7969,
+        "completion_tokens": 1411,
+        "total_tokens": 9380
+      }
+    },
+    "by_agent": {
+      "home_路由节点": {
+        "calls": 2,
+        "prompt_tokens": 1891,
+        "completion_tokens": 756,
+        "total_tokens": 2647
+      },
+      "home_规划阶段": {
+        "calls": 2,
+        "prompt_tokens": 2081,
+        "completion_tokens": 308,
+        "total_tokens": 2389
+      },
+      "执行计划阶段": {
+        "calls": 2,
+        "prompt_tokens": 1574,
+        "completion_tokens": 153,
+        "total_tokens": 1727
+      },
+      "executor_操作实体阶段": {
+        "calls": 2,
+        "prompt_tokens": 2423,
+        "completion_tokens": 194,
+        "total_tokens": 2617
+      }
+    }
+  },
+  "tool_calls": [
+    {
+      "name": "tool_execute_action_by_entity_id",
+      "args": {
+        "body": "{\"entity_id\": \"switch.h5_humidifier\"}",
+        "domain": "switch",
+        "service": "turn_off"
+      }
+    },
+    {
+      "name": "execute_entity_action",
+      "args": {
+        "action": "turn_off",
+        "entity_id": "switch.h5_humidifier"
+      }
+    },
+    {
+      "name": "executor_planning",
+      "args": {
+        "planning": "{\"plan\":[{\"action\":\"turn_off\",\"entity_id\":\"switch.h5_humidifier\",\"note\":\"将加湿器开关实体关闭，完成用户关闭加湿器的指令\"}],\"summary\":\"关闭加湿器：调用 switch.h5_humidifier（加湿器开关）执行关闭操作\"}"
+      }
+    },
+    {
+      "name": "tool_planner",
+      "args": {
+        "entities": "{\"entities\": [{\"entity_id\": \"switch.h5_humidifier\", \"entity_name\": \"加湿器开关\", \"entity_reason\": \"本地解析匹配的候选实体，可用于控制加湿器的开关状态\"}]}",
+        "task": "把加湿器关掉。"
+      }
+    }
+  ],
+  "wall_s": 126.12,
+  "finished_at": "2026-11-18T18:59:04"
+}
